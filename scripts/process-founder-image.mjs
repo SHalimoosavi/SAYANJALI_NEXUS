@@ -42,11 +42,21 @@ async function savePair(key,buffer,width,height){
  await save(key+"-webp",buffer,width,height,"webp");
  await save(key+"-jpeg",buffer,width,height,"jpeg");
 }
-const square800=await sharp(oriented).resize(800,800,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
+async function squareCanvas(size){
+ const crop=await sharp(oriented).resize({width:sourceMeta.width,height:sourceMeta.width,fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
+ const background=await sharp(crop).resize(size,size,{fit:"cover"}).blur(26).png().toBuffer();
+ const foreground=await sharp(crop).resize({width:sourceMeta.width,height:sourceMeta.width,fit:"inside",withoutEnlargement:true}).png().toBuffer();
+ const fg=await sharp(foreground).metadata();
+ return sharp({create:{width:size,height:size,channels:3,background:"#0A0A0A"}}).composite([
+  {input:background,left:0,top:0},
+  {input:foreground,left:Math.round((size-fg.width)/2),top:Math.round((size-fg.height)/2)}
+ ]).png().toBuffer();
+}
+const square800=await squareCanvas(800);
 const square400=await sharp(oriented).resize(400,400,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
 await savePair("square-800",square800,800,800);
 await savePair("square-400",square400,400,400);
-const wide=await sharp(oriented).resize(1015,571,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
+const wideWidth=sourceMeta.width,wideHeight=Math.round(wideWidth*9/16);\nconst wide=await sharp(oriented).resize(wideWidth,wideHeight,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
 const wideMeta=await sharp(wide).metadata();
 if(wideMeta.width>sourceMeta.width||wideMeta.height>sourceMeta.height)throw new Error("Photo foreground was enlarged");
 async function canvas(width,height){

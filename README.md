@@ -139,7 +139,7 @@ The local test simulates Apps Script services and verifies accepted payload hand
 
 ## Founder image and entity SEO checklist
 
-The founder image is generated in GitHub Actions from the source file in `source-assets/`. The workflow detects its format from the bytes, auto-orients it, removes metadata, creates WebP and JPEG variants, and writes dimensions and byte sizes to `assets/img/founder-image-manifest.json`. The wide and Open Graph variants use a blurred charcoal background canvas because the source is 1015 × 1020 px; the foreground photograph is never enlarged beyond its source dimensions.
+The founder image is generated in GitHub Actions from the source file in `source-assets/`. The workflow detects its format from the bytes, auto-orients it, removes metadata, creates WebP and JPEG variants, and writes dimensions and byte sizes to `assets/img/founder-image-manifest.json`. The wide and Open Graph variants use a blurred charcoal background canvas when the requested export dimensions exceed the source; the foreground photograph is never enlarged beyond its source dimensions.
 
 After merge and successful GitHub Pages deployment:
 
