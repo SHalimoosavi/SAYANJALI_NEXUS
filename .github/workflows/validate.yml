@@ -39,6 +39,8 @@ jobs:
         run: node scripts/build.mjs
       - name: Validate founder image assets and entity data
         run: node scripts/validate-founder-assets.mjs
+      - name: Validate image sitemap XML
+        run: python3 scripts/validate-sitemap.py
       - name: Test Careers form and Apps Script payload handling
         run: node scripts/test-careers.mjs
       - name: Validate metadata, links, schema and budgets
@@ -58,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json assets/img index.html about/index.html careers/index.html sitemap.xml robots.txt llms.txt llms-full.txt
+          git add -- ':(glob)**/*.html' ':(top)index.html' package-lock.json assets/img sitemap.xml robots.txt llms.txt llms-full.txt
           if ! git diff --cached --quiet; then
             git commit -m "build: generate founder images and profile pages"
             git push origin Founder-profile-photo

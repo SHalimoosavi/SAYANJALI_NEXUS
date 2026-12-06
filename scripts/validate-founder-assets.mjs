@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import http from "node:http";
 const root=process.cwd(),base="https://shalimoosavi.github.io/SAYANJALI_NEXUS/";
 const data=JSON.parse(fs.readFileSync("data/founder.json","utf8"));
 const manifest=JSON.parse(fs.readFileSync("assets/img/founder-image-manifest.json","utf8"));
 const errors=[],fail=x=>errors.push(x);
+if(manifest.images.length!==8)fail("Expected eight founder image variants");
 for(const item of manifest.images){
  const file=path.join(root,item.filename);
  if(!fs.existsSync(file)){fail("Missing image "+item.filename);continue;}
@@ -15,6 +17,24 @@ for(const item of manifest.images){
  if(bytes.length>=150*1024)fail("File exceeds 150 KB: "+item.filename);
  if(bytes.length!==item.bytes||meta.width!==item.width||meta.height!==item.height)fail("Manifest mismatch: "+item.filename);
 }
+const mime={jpeg:"image/jpeg",webp:"image/webp"};
+const server=http.createServer((req,res)=>{
+ const rel=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname.slice(1));
+ const item=manifest.images.find(x=>x.filename===rel);
+ if(!item){res.writeHead(404).end();return;}
+ fs.readFile(path.join(root,rel),(error,bytes)=>{
+  if(error){res.writeHead(404).end();return;}
+  res.writeHead(200,{"content-type":mime[item.format]}).end(bytes);
+ });
+});
+await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(4180,"127.0.0.1",resolve);});
+try{
+ for(const item of manifest.images){
+  const response=await fetch("http://127.0.0.1:4180/"+item.filename);
+  if(response.status!==200)fail("Built image URL did not return HTTP 200: "+item.filename+" ("+response.status+")");
+  if(!response.headers.get("content-type")?.includes(item.mime))fail("Built image URL returned wrong MIME: "+item.filename);
+ }
+}finally{await new Promise(resolve=>server.close(resolve));}
 for(const route of ["index.html","about/index.html","careers/index.html"]){
  const html=fs.readFileSync(route,"utf8");
  for(const m of html.matchAll(/<img\b[^>]*>/gi)){
@@ -31,6 +51,8 @@ for(const route of ["index.html","about/index.html","careers/index.html"]){
  for(const block of blocks){try{JSON.parse(block[1]);}catch(e){fail(route+" invalid JSON-LD: "+e.message);}}
 }
 const about=fs.readFileSync("about/index.html","utf8");
+for(const route of ["index.html","about/index.html","careers/index.html"]){const html=fs.readFileSync(route,"utf8");for(const fact of [data.name,data.title,data.bio])if(!html.includes(fact))fail(route+" visible founder fact missing: "+fact);}
+if(!about.includes('alt="'+data.alt+'"'))fail("About image alt text does not exactly match founder data");
 const caption=data.name+" — "+data.title;
 for(const value of [data.name,data.title,data.bio,caption])if(!about.includes(value))fail("About visible founder fact missing: "+value);
 const json=JSON.parse((about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}");
