@@ -32,6 +32,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
+      - name: Audit Careers with Lighthouse (90+ targets)
+        run: node scripts/lighthouse-careers.mjs
       - name: Commit generated static pages on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
