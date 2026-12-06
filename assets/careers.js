@@ -10,7 +10,8 @@ function validateResume(file){
   const name=String(file.name||"").toLowerCase();
   const ext=name.slice(name.lastIndexOf("."));
   const inferred={".pdf":"application/pdf",".doc":"application/msword",".docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[ext]||"";
-  const mime=String(file.type||inferred).toLowerCase();
+  const supplied=String(file.type||"").toLowerCase();
+  const mime=(!supplied||supplied==="application/octet-stream")?inferred:supplied;
   if(!ALLOWED[mime]||!ALLOWED[mime].includes(ext))return {ok:false,message:"CV must be a PDF, DOC or DOCX file."};
   if(file.size>MAX_BYTES)return {ok:false,message:"CV must be no larger than 5 MB."};
   if(file.size===0)return {ok:false,message:"The selected CV file is empty."};
@@ -44,7 +45,7 @@ form.addEventListener("submit",async event=>{
  let receiptUncertain=false;
  submit.disabled=true;submit.textContent="Sending application…";show("Sending your application securely…","loading");
  try{
-  const payload={fullName:form.elements.fullName.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),location:form.elements.location.value.trim(),position:position.options[position.selectedIndex].textContent.trim(),experience:form.elements.experience.value.trim(),portfolio:form.elements.portfolio.value.trim(),availability:form.elements.availability.value.trim(),message:form.elements.message.value.trim(),consent:form.elements.consent.checked,honeypot:form.elements.website.value,cvName:file.name,cvMime:file.type||({"pdf":"application/pdf","doc":"application/msword","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[file.name.toLowerCase().split(".").pop()]||""),cvBase64:await base64(file)};
+  const payload={fullName:form.elements.fullName.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),location:form.elements.location.value.trim(),position:position.options[position.selectedIndex].textContent.trim(),experience:form.elements.experience.value.trim(),portfolio:form.elements.portfolio.value.trim(),availability:form.elements.availability.value.trim(),message:form.elements.message.value.trim(),consent:form.elements.consent.checked,honeypot:form.elements.website.value,cvName:file.name,cvMime:(!file.type||file.type==="application/octet-stream")?({"pdf":"application/pdf","doc":"application/msword","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[file.name.toLowerCase().split(".").pop()]||""):file.type,cvBase64:await base64(file)};
   const response=await fetch(config.appsScriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),redirect:"follow"});
   const result=await response.json().catch(()=>null);
   if(result&&result.ok===false){if(/recent application.*already received/i.test(String(result.error||""))){receiptUncertain=true;show("A recent application from this email address may already have been received. Please check your inbox and spam folder for the acknowledgement before taking further action. If you cannot find it, contact "+email+" and explain that you may have submitted already.","error");return;}show(String(result.error||"The server could not accept this application. Please check the details and contact "+email+" if the problem continues."),"error");return;}
