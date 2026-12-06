@@ -19,3 +19,8 @@
 .honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
 .site-footer a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
+
+.form-grid select{width:100%;min-width:0;max-width:100%;min-height:46px;padding:.75rem;border:1px solid #7c8da4;border-radius:8px;background:#061b34;color:#fff;font:inherit}
+.form-grid input,.form-grid textarea{min-width:0;max-width:100%}
+@media(prefers-color-scheme:light){.form-grid select{background:#fff;color:#162235}}
+.site-footer .footer-grid>div{min-width:0;overflow-wrap:anywhere}
