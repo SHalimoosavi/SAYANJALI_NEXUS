@@ -53,7 +53,7 @@ const missing={...payload,email:"missing@example.org",fullName:""};
 assert.equal(post(missing).ok,false);
 console.log("Careers tests: client file validation PASS; Apps Script payload simulation PASS; primary email + acknowledgement mock PASS; invalid/oversized/honeypot/duplicate cases PASS.");
 
-function makeFormContext(appsScriptUrl){
+function makeFormContext(appsScriptUrl,fetchImpl){
  const handlers={};let selectedIndex=0;const options=[{value:"GENERAL",textContent:"General application"},{value:"SYJ-BD-001",textContent:"Remote Freelance Business Development / Lead Generation Associate"}];
  const position={options};Object.defineProperty(position,"value",{get:()=>options[selectedIndex].value,set:v=>{selectedIndex=options.findIndex(o=>o.value===v);}});Object.defineProperty(position,"selectedIndex",{get:()=>selectedIndex});
  const status={textContent:"",dataset:{},hidden:true},submit={disabled:false,textContent:"Submit application"},file={name:"resume.pdf",type:"application/pdf",size:1024};
@@ -63,7 +63,7 @@ function makeFormContext(appsScriptUrl){
  const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},location:{search:"?position=SYJ-BD-001"}};
  const document={querySelector:()=>form};
  const requests=[];
- const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};}};
+ const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:fetchImpl||async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};}};
  vm.createContext(context);vm.runInContext(client,context);
  return {handlers,position,status,submit,requests};
 }
@@ -80,3 +80,33 @@ const fallbackForm=makeFormContext("");
 await fallbackForm.handlers.submit({preventDefault(){}});
 assert.equal(fallbackForm.requests.length,0);
 assert.match(fallbackForm.status.textContent,/careers\.sayanjali@gmail\.com/);
+assert.match(fallbackForm.status.textContent,/not configured/i,"offline endpoint must not claim applications are being sent");
+assert.equal(fallbackForm.status.dataset.state,"error");
+const uncertainForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>{throw new TypeError("Failed to fetch");});
+await uncertainForm.handlers.submit({preventDefault(){}});
+assert.match(uncertainForm.status.textContent,/check your inbox and spam folder/i);
+assert.match(uncertainForm.status.textContent,/acknowledgement/i);
+assert.match(uncertainForm.status.textContent,/careers\\.sayanjali@gmail\\.com/);
+assert.match(uncertainForm.status.textContent,/ten minutes/i);
+assert.equal(uncertainForm.submit.disabled,true,"ambiguous delivery must block immediate retry");
+const duplicateForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:false,error:"A recent application from this email address was already received. Please wait before trying again."})}));
+await duplicateForm.handlers.submit({preventDefault(){}});
+assert.match(duplicateForm.status.textContent,/check your inbox/i);
+assert.equal(duplicateForm.submit.disabled,true,"server duplicate guard response must not invite retry");
+const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url),"utf8");
+assert.match(generated,/Online applications are not yet available/i);
+assert.match(generated,/careers\\.sayanjali@gmail\\.com/);
+assert.doesNotMatch(generated,/Your application is emailed to the recruitment inbox after server-side validation/i);
+const jobData=JSON.parse(fs.readFileSync(new URL("../data/jobs.json",import.meta.url),"utf8"))[0];
+const jobHtml=fs.readFileSync(new URL("../careers/"+jobData.slug+"/index.html",import.meta.url),"utf8");
+const marker='<script type="application/ld+json">',schemaStart=jobHtml.indexOf(marker),schemaEnd=jobHtml.indexOf("</script>",schemaStart);
+const graph=JSON.parse(jobHtml.slice(schemaStart+marker.length,schemaEnd))["@graph"];
+const posting=graph.find(x=>x["@type"]==="JobPosting");
+assert.equal(posting.datePosted,jobData.datePosted);
+assert.equal(posting.validThrough,jobData.validThrough);
+assert.match(jobHtml,/7 December 2026/);
+assert.match(jobHtml,/7 March 2027/);
+const sitemap=fs.readFileSync(new URL("../sitemap.xml",import.meta.url),"utf8");
+const jobUrl="https://shalimoosavi.github.io/SAYANJALI_NEXUS/careers/"+jobData.slug+"/";
+assert.ok(sitemap.includes("<loc>"+jobUrl+"</loc><lastmod>"+jobData.datePosted+"</lastmod>"),"job sitemap lastmod must match its initial publication date");
+
