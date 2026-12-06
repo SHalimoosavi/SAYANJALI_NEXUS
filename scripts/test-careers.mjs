@@ -51,3 +51,31 @@ assert.equal(post(oversized).ok,false);
 const missing={...payload,email:"missing@example.org",fullName:""};
 assert.equal(post(missing).ok,false);
 console.log("Careers tests: client file validation PASS; Apps Script payload simulation PASS; primary email + acknowledgement mock PASS; invalid/oversized/honeypot/duplicate cases PASS.");
+
+function makeFormContext(appsScriptUrl){
+ const handlers={};let selectedIndex=0;const options=[{value:"GENERAL",textContent:"General application"},{value:"SYJ-BD-001",textContent:"Remote Freelance Business Development / Lead Generation Associate"}];
+ const position={options};Object.defineProperty(position,"value",{get:()=>options[selectedIndex].value,set:v=>{selectedIndex=options.findIndex(o=>o.value===v);}});Object.defineProperty(position,"selectedIndex",{get:()=>selectedIndex});
+ const status={textContent:"",dataset:{},hidden:true},submit={disabled:false,textContent:"Submit application"},file={name:"resume.pdf",type:"application/pdf",size:1024};
+ const fileInput={files:[file],value:"",addEventListener:()=>{}},fileHelp={textContent:""};
+ const fields={fullName:{value:"Test Candidate"},email:{value:"candidate@example.org"},phone:{value:"+91 9876543210"},location:{value:"Hyderabad, India"},experience:{value:"Two years in lead generation"},portfolio:{value:""},availability:{value:"Immediate"},message:{value:"Please consider my application."},consent:{checked:true},website:{value:""}};
+ const form={elements:fields,reportValidity:()=>true,reset:()=>{},addEventListener:(name,fn)=>{handlers[name]=fn;},querySelector:q=>({"[data-application-status]":status,"[type=submit]":submit,"#cv-file":fileInput,"#cv-help":fileHelp,"#position":position}[q]||null)};
+ const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},location:{search:"?position=SYJ-BD-001"}};
+ const document={querySelector:()=>form};
+ const requests=[];
+ const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};}};
+ vm.createContext(context);vm.runInContext(client,context);
+ return {handlers,position,status,submit,requests};
+}
+const liveForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec");
+assert.equal(liveForm.position.value,"SYJ-BD-001","job apply link should preselect its position");
+await liveForm.handlers.submit({preventDefault(){}});
+assert.equal(liveForm.requests.length,1);
+assert.equal(liveForm.requests[0].options.headers["Content-Type"],"text/plain;charset=UTF-8");
+assert.equal(liveForm.requests[0].options.redirect,"follow");
+assert.equal(JSON.parse(liveForm.requests[0].options.body).position,"Remote Freelance Business Development / Lead Generation Associate");
+assert.equal(liveForm.status.dataset.state,"success");
+assert.equal(liveForm.submit.disabled,false);
+const fallbackForm=makeFormContext("");
+await fallbackForm.handlers.submit({preventDefault(){}});
+assert.equal(fallbackForm.requests.length,0);
+assert.match(fallbackForm.status.textContent,/careers\.sayanjali@gmail\.com/);
