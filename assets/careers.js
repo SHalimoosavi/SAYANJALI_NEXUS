@@ -9,7 +9,8 @@ function validateResume(file){
   if(!file)return {ok:false,message:"Please attach your CV."};
   const name=String(file.name||"").toLowerCase();
   const ext=name.slice(name.lastIndexOf("."));
-  const mime=String(file.type||"").toLowerCase();
+  const inferred={".pdf":"application/pdf",".doc":"application/msword",".docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[ext]||"";
+  const mime=String(file.type||inferred).toLowerCase();
   if(!ALLOWED[mime]||!ALLOWED[mime].includes(ext))return {ok:false,message:"CV must be a PDF, DOC or DOCX file."};
   if(file.size>MAX_BYTES)return {ok:false,message:"CV must be no larger than 5 MB."};
   if(file.size===0)return {ok:false,message:"The selected CV file is empty."};
@@ -41,7 +42,7 @@ form.addEventListener("submit",async event=>{
  }
  submit.disabled=true;submit.textContent="Sending application…";show("Sending your application securely…","loading");
  try{
-  const payload={fullName:form.elements.fullName.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),location:form.elements.location.value.trim(),position:position.value,experience:form.elements.experience.value.trim(),portfolio:form.elements.portfolio.value.trim(),availability:form.elements.availability.value.trim(),message:form.elements.message.value.trim(),consent:form.elements.consent.checked,honeypot:form.elements.website.value,cvName:file.name,cvMime:file.type,cvBase64:await base64(file)};
+  const payload={fullName:form.elements.fullName.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),location:form.elements.location.value.trim(),position:position.value,experience:form.elements.experience.value.trim(),portfolio:form.elements.portfolio.value.trim(),availability:form.elements.availability.value.trim(),message:form.elements.message.value.trim(),consent:form.elements.consent.checked,honeypot:form.elements.website.value,cvName:file.name,cvMime:file.type||({"pdf":"application/pdf","doc":"application/msword","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[file.name.toLowerCase().split(".").pop()]||""),cvBase64:await base64(file)};
   const response=await fetch(config.appsScriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),redirect:"follow"});
   const result=await response.json();
   if(!result||result.ok!==true)throw new Error(result&&result.error?result.error:"The application endpoint did not confirm receipt.");
