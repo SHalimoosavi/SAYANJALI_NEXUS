@@ -112,6 +112,8 @@ Run the static generator and validator, then the focused form/backend simulation
 node scripts/build.mjs
 node scripts/validate.mjs
 node scripts/test-careers.mjs
+# Optional CI-equivalent Lighthouse audit after installing Playwright and Chromium
+node scripts/lighthouse-careers.mjs
 ```
 
 The local test simulates Apps Script services and verifies accepted payload handling, email/attachment composition, acknowledgement attempt, duplicate protection, missing fields, invalid email, wrong file type/signature, honeypot and oversized CV rejection. It does not deploy the Apps Script project or prove real Gmail delivery or browser CORS behaviour.
