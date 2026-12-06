@@ -51,6 +51,8 @@ Change the single `siteUrl` value in `data/site.json`. The builder uses it for c
 
 GitHub Pages serves static files only. Contact and demo enquiries compose an email in the visitor's email application. The Careers form is designed to post to the owner-deployed Google Apps Script endpoint and email applications/CVs to the recruitment inbox once the endpoint is configured in data/careers-config.json. With an empty endpoint setting, the page clearly states that online applications are unavailable and directs candidates to the recruitment email; it does not write applications to a site database or spreadsheet. The site has no analytics, tracking scripts or cookies.
 
+The post-merge Actions workflow stages generated HTML, sitemap, robots and LLM text outputs only; it never stages `data/` or other source configuration. Its generated commit uses the GitHub Actions bot identity, which the workflow excludes from its own job to prevent a run loop. If a concurrent manual commit changes source configuration while generation is running, the normal non-fast-forward push is rejected rather than overwriting that commit.
+
 GitHub Pages does not provide a server-side application backend or configurable HTTP security headers. Open-source software remains governed by the licence in each repository. Repository test figures are labelled as README-reported unless independently rerun.
 
 
