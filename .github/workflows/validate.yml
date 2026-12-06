@@ -9,6 +9,10 @@ on:
       - main
 permissions:
   contents: write
+
+concurrency:
+  group: careers-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     if: github.actor != 'github-actions[bot]'
