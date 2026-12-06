@@ -19,6 +19,7 @@ function validateResume(file){
 window.SAYANJALI_CAREERS={validateResume:validateResume,maxBytes:MAX_BYTES};
 const form=document.querySelector("#career-application");
 if(!form)return;
+form.hidden=false;
 const status=form.querySelector("[data-application-status]");
 const submit=form.querySelector("[type=submit]");
 const fileInput=form.querySelector("#cv-file");
