@@ -49,7 +49,7 @@ Change the single `siteUrl` value in `data/site.json`. The builder uses it for c
 
 ## Hosting and limitations
 
-GitHub Pages serves static files only. Contact and demo links compose an email in the visitor's email application; the website does not submit to a server or store form data. The site has no analytics, tracking scripts or cookies.
+GitHub Pages serves static files only. Contact and demo enquiries compose an email in the visitor's email application. The Careers form posts to the owner-deployed Google Apps Script endpoint and emails applications/CVs to the recruitment inbox; it does not write applications to a site database or spreadsheet. The site has no analytics, tracking scripts or cookies.
 
 GitHub Pages does not provide a server-side application backend or configurable HTTP security headers. Open-source software remains governed by the licence in each repository. Repository test figures are labelled as README-reported unless independently rerun.
 
