@@ -35,7 +35,7 @@ async function save(key,buffer,width,height,format){
  const filename=path.basename(founder.images[key]);
  fs.writeFileSync(path.join(outputDir,filename),bytes);
  const meta=await sharp(bytes).metadata();
- if(meta.width!==width||meta.height!==height||meta.format!==format)throw new Error("Unexpected output format/dimensions: "+filename);
+ if(meta.width!==width||meta.height!==height||meta.format!==format)throw new Error("Unexpected output format/dimensions: "+filename+" "+JSON.stringify({actual:{width:meta.width,height:meta.height,format:meta.format},expected:{width,height,format}}));
  images.push({key,filename:"assets/img/"+filename,width:meta.width,height:meta.height,format,mime:format==="jpeg"?"image/jpeg":"image/webp",bytes:bytes.length});
 }
 async function savePair(key,buffer,width,height){
