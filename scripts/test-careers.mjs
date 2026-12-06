@@ -52,7 +52,7 @@ const oversized={...payload,email:"large@example.org",cvBase64:Buffer.alloc(5*10
 assert.equal(post(oversized).ok,false);
 const missing={...payload,email:"missing@example.org",fullName:""};
 assert.equal(post(missing).ok,false);
-console.log("Careers tests: client file validation PASS; Apps Script payload simulation PASS; primary email + acknowledgement mock PASS; invalid/oversized/honeypot/duplicate cases PASS.");
+
 
 function makeFormContext(appsScriptUrl,fetchImpl){
  const handlers={};let selectedIndex=0;const options=[{value:"GENERAL",textContent:"General application"},{value:"SYJ-BD-001",textContent:"Remote Freelance Business Development / Lead Generation Associate"}];
@@ -111,3 +111,5 @@ const sitemap=fs.readFileSync(new URL("../sitemap.xml",import.meta.url),"utf8");
 const jobUrl="https://shalimoosavi.github.io/SAYANJALI_NEXUS/careers/"+jobData.slug+"/";
 assert.ok(sitemap.includes("<loc>"+jobUrl+"</loc><lastmod>"+jobData.datePosted+"</lastmod>"),"job sitemap lastmod must match its initial publication date");
 
+
+console.log("Careers tests: client validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; offline fallback and ambiguous-delivery safeguards PASS; JobPosting dates and sitemap lastmod PASS.");
