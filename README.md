@@ -62,7 +62,7 @@ The public recruitment pages are generated from `data/jobs.json`:
 - Careers index: `/careers/`
 - Individual role pages: `/careers/<job-slug>/`
 - Add or update roles in `data/jobs.json`. Each posting must have an ISO `datePosted` and a future ISO `validThrough`; the build fails for missing required JobPosting fields or expired dates.
-- The Apps Script URL is configured once in `data/careers-config.json` under `appsScriptUrl`. It is intentionally empty until the owner deploys the script.
+- The Apps Script URL is configured once in `data/careers-config.json` under `appsScriptUrl`. The production configuration contains the owner-deployed `/exec` URL; keep this as the single source of truth and do not duplicate the endpoint in page or script source.
 
 ### Deploy the Google Apps Script email endpoint
 
