@@ -56,7 +56,8 @@ const square800=await squareCanvas(800);
 const square400=await sharp(oriented).resize(400,400,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
 await savePair("square-800",square800,800,800);
 await savePair("square-400",square400,400,400);
-const wideWidth=sourceMeta.width,wideHeight=Math.round(wideWidth*9/16);\nconst wide=await sharp(oriented).resize(wideWidth,wideHeight,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
+const wideWidth=sourceMeta.width,wideHeight=Math.round(wideWidth*9/16);
+const wide=await sharp(oriented).resize(wideWidth,wideHeight,{fit:"cover",position:"attention",withoutEnlargement:true}).png().toBuffer();
 const wideMeta=await sharp(wide).metadata();
 if(wideMeta.width>sourceMeta.width||wideMeta.height>sourceMeta.height)throw new Error("Photo foreground was enlarged");
 async function canvas(width,height){
