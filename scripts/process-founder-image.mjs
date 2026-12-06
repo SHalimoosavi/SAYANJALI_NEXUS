@@ -73,7 +73,7 @@ await savePair("wide-16x9",await canvas(1200,675),1200,675);
 await savePair("og-1200x630",await canvas(1200,630),1200,630);
 const manifest={
  source:{path:founder.source,detectedFormat:detected,width:sourceMeta.width,height:sourceMeta.height,autoOriented:true,metadataStripped:true},
- canvasTreatment:"The source is 1015 × 1020 px. Wide and Open Graph files use a blurred charcoal background canvas. The foreground photo is never enlarged beyond source dimensions.",
+ canvasTreatment:"The source is "+sourceMeta.width+" × "+sourceMeta.height+" px. Wide and Open Graph files use a blurred charcoal background canvas. The foreground photo is never enlarged beyond source dimensions.",
  maxBytes,
  images
 };
