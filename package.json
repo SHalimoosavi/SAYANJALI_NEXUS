@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "devDependencies": { "sharp": "^0.34.5" }
+  "devDependencies": { "sharp": "^0.35.6" }
 }
