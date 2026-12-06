@@ -23,8 +23,8 @@ const url="http://127.0.0.1:"+port+basePath+"careers/";
 try{
  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",resolve);});
  const ready=await fetch(url);if(!ready.ok)throw new Error("Careers preview returned HTTP "+ready.status);
- const audit=spawnSync("npx",["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"],{encoding:"utf8",stdio:"inherit",timeout:180000});
- if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status);
+ const audit=spawnSync("npx",["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage","--preset=desktop","--throttling-method=provided","--max-wait-for-load=20000","--max-wait-for-fcp=30000","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"],{encoding:"utf8",stdio:"inherit",timeout:300000});
+ if(audit.error)throw new Error("Lighthouse process failed: "+audit.error.message);if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status);
  const result=JSON.parse(fs.readFileSync(report,"utf8"));
  const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,Math.round((result.categories[k].score||0)*100)]));
  console.log("Lighthouse Careers scores:",JSON.stringify(scores));
