@@ -3,6 +3,8 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 const root=process.cwd(),port=8765,report="/tmp/sayanjali-careers-lighthouse.json";
+const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
+const localBase="http://127.0.0.1:"+port+"/SAYANJALI_NEXUS/";
 const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
 if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found.");
 const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".json":"application/json"};
@@ -13,7 +15,7 @@ const server=http.createServer((req,res)=>{
   let filePath=relative||"index.html";if(filePath.endsWith("/"))filePath+="index.html";
   const file=path.resolve(root,filePath);
   if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
-  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end("Not found");return;}res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(data);});
+  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end("Not found");return;}const body=path.extname(file)===".html"?Buffer.from(data.toString("utf8").split(site.siteUrl).join(localBase)):data;res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(body);});
  }catch{res.writeHead(400).end("Bad request");}
 });
 const url="http://127.0.0.1:"+port+basePath+"careers/";
