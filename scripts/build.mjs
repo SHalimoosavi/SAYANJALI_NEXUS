@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {buildCareersPages} from "./careers-build.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),"utf8"));
-const site=read("data/site.json"), verticals=read("data/verticals.json"), products=read("data/products.json"), faqs=read("data/faq.json"), repos=read("data/repos.json");
+const site=read("data/site.json"), verticals=read("data/verticals.json"), products=read("data/products.json"), faqs=read("data/faq.json"), repos=read("data/repos.json"), jobs=read("data/jobs.json"), careersConfig=read("data/careers-config.json");
 const SITE_URL=site.siteUrl, date=site.verifiedDate;
 const pageTemplate=fs.readFileSync(path.join(root,"templates/page.html"),"utf8");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -63,7 +64,7 @@ for(const [path,[k,t,l,b]] of Object.entries(generic)){let c=hero(k,t,l)+factsSe
 let contact=hero("Contact","Contact SAYANJALI NEXUS","Contact the company in Hyderabad, Telangana, India for software enquiries, product demonstrations, partnerships and security disclosures.");contact+=factsSection([["Location",esc(site.location)],["Phones",site.phones.map(x=>'<a href="tel:'+x.replace(/\s/g,"")+'">'+esc(x)+'</a>').join("<br>")],["Emails",site.emails.map(x=>'<a href="mailto:'+x+'">'+x+'</a>').join("<br>")],["WhatsApp",a("WhatsApp",site.whatsapp)],["Security disclosure",'<a href="mailto:'+site.securityEmail+'">'+site.securityEmail+'</a>']]);contact+=section("Contact or request a demo",'<p>This opens your email app. The static website does not send form data to a server.</p><form class="form-grid" data-mailto-form data-recipient="info@sayanjalinexus.com"><label for="contact-name">Full name</label><input id="contact-name" name="name" autocomplete="name" required><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" required><label for="contact-type">Enquiry type</label><select id="contact-type" name="type"><option>General enquiry</option><option>Request a demo</option><option>Partnership</option><option>Software project</option></select><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" required><label for="contact-message">Message</label><textarea id="contact-message" name="message" required></textarea><button class="button" type="submit">Compose email</button></form><noscript><p>JavaScript is disabled. Send your message directly to <a href="mailto:info@sayanjalinexus.com">info@sayanjalinexus.com</a> or request a demo at <a href="mailto:ceo@sayanjalinexus.com">ceo@sayanjalinexus.com</a>.</p></noscript><p class="notice">Privacy: this form composes an email in your email app. The website does not transmit or store the entered details.</p>');out["/contact/"]=shell("/contact/","","",contact);
 for(const p of products)out["/products/"+p.slug+"/"]=productPage(p);
 return out;}
-const built=pages();
+const built=pages();Object.assign(built,buildCareersPages({site,jobs,careersConfig}));
 for(const [route,html] of Object.entries(built)){const rel=route==="/ "?"index.html":route==="/ "?"index.html":route==="/"?"index.html":route.slice(1)+"index.html";const dest=path.join(root,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);}
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(built).map(p=>'  <url><loc>'+abs(p)+'</loc><lastmod>'+date+'</lastmod></url>').join("\n")+'\n</urlset>\n';
 fs.writeFileSync(path.join(root,"sitemap.xml"),sitemap);
