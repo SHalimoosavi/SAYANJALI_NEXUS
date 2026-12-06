@@ -41,6 +41,17 @@ jobs:
         run: node scripts/validate-founder-assets.mjs
       - name: Validate image sitemap XML
         run: python3 scripts/validate-sitemap.py
+      - name: Verify Pages artifact excludes the source image
+        run: |
+          mkdir -p /tmp/sayanjali-pages-preview
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='source-assets/' --exclude='node_modules/' --exclude='_site/' ./ /tmp/sayanjali-pages-preview/
+          test ! -e /tmp/sayanjali-pages-preview/source-assets
+          test -f /tmp/sayanjali-pages-preview/assets/img/founder-image-manifest.json
+      - name: Report dependency audit findings
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const a=require("/tmp/npm-audit.json"); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2)); console.log(Object.keys(a.vulnerabilities || {}));'
+
       - name: Test Careers form and Apps Script payload handling
         run: node scripts/test-careers.mjs
       - name: Validate metadata, links, schema and budgets
