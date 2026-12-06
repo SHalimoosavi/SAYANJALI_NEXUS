@@ -1,4 +1,4 @@
-import {spawnSync} from "node:child_process";
+import {spawn,spawnSync} from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -23,8 +23,9 @@ const url="http://127.0.0.1:"+port+basePath+"careers/";
 try{
  await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",resolve);});
  const ready=await fetch(url);if(!ready.ok)throw new Error("Careers preview returned HTTP "+ready.status);
- const audit=spawnSync("npx",["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage","--preset=desktop","--throttling-method=provided","--max-wait-for-load=20000","--max-wait-for-fcp=30000","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"],{encoding:"utf8",stdio:"inherit",timeout:300000});
- if(audit.error)throw new Error("Lighthouse process failed: "+audit.error.message);if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status);
+ const args=["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage","--preset=desktop","--throttling-method=provided","--max-wait-for-load=20000","--max-wait-for-fcp=30000","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"];
+ const audit=await new Promise((resolve,reject)=>{const child=spawn("npx",args,{stdio:"inherit"});const timer=setTimeout(()=>{child.kill("SIGTERM");reject(new Error("Lighthouse audit exceeded 300 seconds"));},300000);child.once("error",error=>{clearTimeout(timer);reject(error);});child.once("close",(code,signal)=>{clearTimeout(timer);resolve({status:code,signal});});});
+ if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status+" (signal: "+audit.signal+")");
  const result=JSON.parse(fs.readFileSync(report,"utf8"));
  const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,Math.round((result.categories[k].score||0)*100)]));
  console.log("Lighthouse Careers scores:",JSON.stringify(scores));
