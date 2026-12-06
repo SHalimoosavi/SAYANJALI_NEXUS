@@ -40,16 +40,19 @@ form.addEventListener("submit",async event=>{
  if(!config.appsScriptUrl||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.appsScriptUrl)){
   show("Online applications are not configured yet. Please email your CV and application details to "+email+".","error");return;
  }
+ let receiptUncertain=false;
  submit.disabled=true;submit.textContent="Sending application…";show("Sending your application securely…","loading");
  try{
   const payload={fullName:form.elements.fullName.value.trim(),email:form.elements.email.value.trim(),phone:form.elements.phone.value.trim(),location:form.elements.location.value.trim(),position:position.options[position.selectedIndex].textContent.trim(),experience:form.elements.experience.value.trim(),portfolio:form.elements.portfolio.value.trim(),availability:form.elements.availability.value.trim(),message:form.elements.message.value.trim(),consent:form.elements.consent.checked,honeypot:form.elements.website.value,cvName:file.name,cvMime:file.type||({"pdf":"application/pdf","doc":"application/msword","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}[file.name.toLowerCase().split(".").pop()]||""),cvBase64:await base64(file)};
   const response=await fetch(config.appsScriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),redirect:"follow"});
-  const result=await response.json();
-  if(!result||result.ok!==true)throw new Error(result&&result.error?result.error:"The application endpoint did not confirm receipt.");
+  const result=await response.json().catch(()=>null);
+  if(result&&result.ok===false&&/recent application.*already received/i.test(String(result.error||""))){receiptUncertain=true;show("A recent application from this email address may already have been received. Please check your inbox and spam folder for the acknowledgement before taking further action. If you cannot find it, contact "+email+" and explain that you may have submitted already.","error");return;}
+  if(!result||result.ok!==true)throw new Error("The endpoint did not return a readable receipt confirmation.");
   form.reset();fileHelp.textContent="PDF, DOC or DOCX · maximum 5 MB";
   show("Thank you. Your application has been received by SAYANJALI NEXUS."+(result.acknowledgementSent===false?" The automatic acknowledgement could not be sent; your application email was received.":""),"success");
  }catch(error){
-  show("We could not confirm online delivery; the request may still have reached recruitment. Before retrying, email the team at "+email+". Error: "+String(error.message||"network or response error"),"error");
- }finally{submit.disabled=false;submit.textContent="Submit application";}
+  receiptUncertain=true;
+  show("We could not confirm whether the application was received. A browser network or CORS error can occur even after the server has sent the email. Please check your inbox and spam folder for an acknowledgement before attempting another submission. If no acknowledgement arrives, email your CV and application details to "+email+". Please do not immediately resubmit; the server also blocks recent duplicate submissions for ten minutes.","error");
+ }finally{if(!receiptUncertain){submit.disabled=false;submit.textContent="Submit application";}else{submit.disabled=true;submit.textContent="Check email before retrying";}}
 });
 })();
