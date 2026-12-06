@@ -10,7 +10,7 @@ const pageTemplate=fs.readFileSync(path.join(root,"templates/page.html"),"utf8")
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const abs=p=>SITE_URL+p.replace(/^\//,"");
 const nav=[["Products","/products/"],["Ecosystem","/ecosystem/"],["Blockchain","/blockchain/"],["Docs","/docs/"],["Open Source","/open-source/"],["Careers","/careers/"],["About","/about/"],["Contact","/contact/"]];
-const footer=[["About","/about/"],["Ecosystem","/ecosystem/"],["Products","/products/"],["Blockchain","/blockchain/"],["SYJ Token","/syj-token/"],["Open Source","/open-source/"],["Docs","/docs/"],["Engineering","/engineering/"],["Roadmap","/roadmap/"],["Changelog","/changelog/"],["FAQ","/faq/"],["Contact","/contact/"],["Careers","/careers/"],["Press","/press/"],["Privacy","/privacy/"],["Terms","/terms/"],["Security","/security/"]];
+const footer=[["About","/about/"],["Careers","/careers/"],["Ecosystem","/ecosystem/"],["Products","/products/"],["Blockchain","/blockchain/"],["SYJ Token","/syj-token/"],["Open Source","/open-source/"],["Docs","/docs/"],["Engineering","/engineering/"],["Roadmap","/roadmap/"],["Changelog","/changelog/"],["FAQ","/faq/"],["Contact","/contact/"],["Press","/press/"],["Privacy","/privacy/"],["Terms","/terms/"],["Security","/security/"]];
 const a=(label,url,cls="")=>{const target=url.startsWith("/")?abs(url):url;return '<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(target)+'">'+esc(label)+'</a>';};
 const linkList=items=>'<ul class="footer-links">'+items.map(([t,u])=>'<li>'+a(t,u)+'</li>').join("")+'</ul>';
 function facts(items){return '<dl class="facts">'+items.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+v+'</dd>').join("")+'</dl>';}
