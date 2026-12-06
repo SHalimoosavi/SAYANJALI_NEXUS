@@ -20,7 +20,7 @@ for(const route of routes){
   const title=decode((html.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]||"");
   const desc=decode((html.match(/<meta name="description" content="([^"]*)"/i)||[])[1]||"");
  if(title.length>60)errors.push(route+" title length "+title.length);if(titles.has(title))errors.push(route+" duplicate title: "+title);titles.add(title);
- if(desc.length<140||desc.length>160)errors.push(route+" description length "+desc.length);if(descriptions.has(desc))errors.push(route+" duplicate description");descriptions.add(desc);
+ if(desc.length<140||desc.length>160)errors.push(route+" description length "+desc.length);if(route.startsWith("/careers/")&&desc.length>155)errors.push(route+" Careers description exceeds 155 characters");if(descriptions.has(desc))errors.push(route+" duplicate description");descriptions.add(desc);
  if((html.match(/<h1\b/gi)||[]).length!==1)errors.push(route+" must have exactly one H1");
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
