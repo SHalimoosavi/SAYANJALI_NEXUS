@@ -46,7 +46,8 @@ try {
   fs.mkdirSync(path.join(root,"artifacts","screenshots"),{recursive:true});
   const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
   const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
-  const routes=[...Object.keys(site.pageMeta),...products.map(product=>"/products/"+product.slug+"/")];
+  const jobs=JSON.parse(fs.readFileSync(path.join(root,"data/jobs.json"),"utf8"));
+  const routes=[...Object.keys(site.pageMeta),...products.map(product=>"/products/"+product.slug+"/"),...jobs.map(job=>"/careers/"+job.slug+"/")];
   for(const width of [320,375,768,1024,1440]){
     await page.setViewportSize({width,height:900});
     for(const route of routes){
