@@ -49,7 +49,7 @@ form.addEventListener("submit",async event=>{
   form.reset();fileHelp.textContent="PDF, DOC or DOCX · maximum 5 MB";
   show("Thank you. Your application has been received by SAYANJALI NEXUS."+(result.acknowledgementSent===false?" The automatic acknowledgement could not be sent; your application email was received.":""),"success");
  }catch(error){
-  show("We could not confirm online delivery. Your application may not have been received. Please email your CV and details to "+email+". Error: "+String(error.message||"network or response error"),"error");
+  show("We could not confirm online delivery; the request may still have reached recruitment. Before retrying, email the team at "+email+". Error: "+String(error.message||"network or response error"),"error");
  }finally{submit.disabled=false;submit.textContent="Submit application";}
 });
 })();
