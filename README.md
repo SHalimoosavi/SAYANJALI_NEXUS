@@ -62,7 +62,7 @@ The public recruitment pages are generated from `data/jobs.json`:
 - Careers index: `/careers/`
 - Individual role pages: `/careers/<job-slug>/`
 - Add or update roles in `data/jobs.json`. Each posting must have an ISO `datePosted` and a future ISO `validThrough`; the build fails for missing required JobPosting fields or expired dates.
-- The Apps Script URL is configured once in `data/careers-config.json` under `appsScriptUrl`. It is intentionally empty until the owner deploys the script.
+- The Apps Script URL is configured once in `data/careers-config.json` under `appsScriptUrl`. The production configuration contains the owner-deployed `/exec` URL; keep this as the single source of truth and do not duplicate the endpoint in page or script source.
 
 ### Deploy the Google Apps Script email endpoint
 
@@ -77,7 +77,7 @@ Use a browser on Linux, macOS, Windows or Android; these steps do not depend on 
 7. Set **Who has access** to **Anyone**. This is necessary for applicants who are not signed in to Google.
 8. Select **Deploy**. Review the requested Gmail permissions and authorize the script while signed in as careers.sayanjali@gmail.com.
 9. Copy the deployed Web app URL ending in `/exec`. Do not use the editor's test URL ending in `/dev`.
-10. Open `data/careers-config.json` in the GitHub repository editor (or a local text editor) and replace the empty `appsScriptUrl` value with the exact deployed `/exec` URL. Keep it as a JSON string; do not add a second endpoint setting elsewhere.
+10. Open `data/careers-config.json` in the GitHub repository editor (or a local text editor) and set or update the `appsScriptUrl` value with the exact deployed `/exec` URL. Keep it as a JSON string; do not add a second endpoint setting elsewhere.
 11. Commit the configuration change, then run `node scripts/build.mjs` and `node scripts/validate.mjs`. After GitHub Pages publishes the change, submit a real test application with a small test CV and verify both the recruitment email with its attachment and the candidate acknowledgement.
 
 The browser sends JSON using the simple-request `text/plain;charset=UTF-8` content type to avoid an OPTIONS preflight and sets `redirect: "follow"` for the Content Service redirect to `script.googleusercontent.com`. Apps Script Content Service does not expose a supported way to set arbitrary CORS response headers. Google does not guarantee that every browser/deployment combination will permit JavaScript to read the redirected response. Therefore, **the live form must be tested from the published GitHub Pages origin after deployment**. If the browser reports a CORS/network error, the endpoint may have processed the email even though the page could not read the response; check the recruitment inbox before retrying. The short-lived duplicate guard helps prevent immediate duplicate sends. If CORS blocks response reading consistently, a same-origin server/edge relay or a different form transport is required; do not treat the form as operational until the live test passes.
@@ -134,4 +134,4 @@ node scripts/test-careers.mjs
 node scripts/lighthouse-careers.mjs
 ```
 
-The local test simulates Apps Script services and verifies accepted payload handling, email/attachment composition, acknowledgement attempt, duplicate protection, missing fields, invalid email, wrong file type/signature, honeypot and oversized CV rejection. It does not deploy the Apps Script project or prove real Gmail delivery or browser CORS behaviour.
+The local test simulates Apps Script services and verifies accepted payload handling, email/attachment composition, acknowledgement attempt, duplicate protection, missing fields, invalid email, wrong file type/signature, honeypot and oversized CV rejection. It tests both the configured production Careers page and an isolated unconfigured page without modifying the production config, including each state's form availability and recruitment email fallback. It also checks ambiguous network/CORS acknowledgement guidance and disabled retry. It does not deploy the Apps Script project or prove real Gmail delivery or browser CORS behaviour.

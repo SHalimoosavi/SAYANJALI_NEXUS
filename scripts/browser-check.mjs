@@ -16,7 +16,7 @@ const basePath="/SAYANJALI_NEXUS/";
 const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".json":"application/json"};
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,"http://127.0.0.1");
-    let relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
+  let relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
   if(!relative)relative="index.html";
   if(relative.endsWith("/"))relative+="index.html";
   const file=path.resolve(root,relative);
@@ -47,6 +47,7 @@ try {
   const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
   const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
   const jobs=JSON.parse(fs.readFileSync(path.join(root,"data/jobs.json"),"utf8"));
+  const careersConfig=JSON.parse(fs.readFileSync(path.join(root,"data/careers-config.json"),"utf8"));
   const routes=[...Object.keys(site.pageMeta),...products.map(product=>"/products/"+product.slug+"/"),...jobs.map(job=>"/careers/"+job.slug+"/")];
   for(const width of [320,375,768,1024,1440]){
     await page.setViewportSize({width,height:900});
@@ -60,6 +61,13 @@ try {
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
       const dimensions=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
       if(dimensions.scrollWidth>dimensions.width)errors.push("Horizontal overflow at "+width+"px on "+route+": "+dimensions.scrollWidth);
+      if(route==="/careers/"&&careersConfig.appsScriptUrl&&width===375){
+        const status=await page.locator("main").innerText();
+        if(!/Online application submission is configured/i.test(status))errors.push("Configured Careers status missing");
+        if(!/careers\.sayanjali@gmail\.com/i.test(status))errors.push("Configured Careers email fallback missing");
+        if(!await page.locator("#career-application").isVisible())errors.push("Configured Careers application form is not visible after client initialization");
+        if(!await page.locator("#career-application [type=submit]").isVisible())errors.push("Configured Careers submit control is not visible");
+      }
       if(route==="/"&&width===375){
         const toggle=page.locator("[data-menu-toggle]");
         await toggle.click();
@@ -72,7 +80,7 @@ try {
   }
   await browser.close();
   browser=null;
-  console.log(JSON.stringify({widths:[320,375,768,1024,1440],routes:routes.length,navigations:routes.length*5,errors},null,2));
+  console.log(JSON.stringify({widths:[320,375,768,1024,1440],routes:routes.length,navigations:routes.length*5,careersConfigured:Boolean(careersConfig.appsScriptUrl),errors},null,2));
   if(errors.length)process.exitCode=1;
 } finally {
   if(browser)await browser.close();
