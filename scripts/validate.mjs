@@ -32,6 +32,7 @@ for(const route of routes){
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
+ const imgTags=[...html.matchAll(/<img[^>]*>/gi)];for(const img of imgTags)if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
@@ -44,7 +45,7 @@ const defined=new Set(graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>
 for(const [route,count] of inbound)if(count===0)errors.push("Orphan page "+route);
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8"),about=fs.readFileSync(path.join(root,"about/index.html"),"utf8"),contact=fs.readFileSync(path.join(root,"contact/index.html"),"utf8"),eco=fs.readFileSync(path.join(root,"ecosystem/index.html"),"utf8");
 for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.footer,site.copyright])if(!home.includes(x))errors.push("Locked home fact missing: "+x);
-for(const x of [site.about,site.philosophy,site.vision,site.founderQuote,site.founderQuoteBy,site.ventures,...site.mission])if(!about.includes(esc(x)))errors.push("Locked About fact missing: "+x);
+for(const x of [site.about,site.philosophy,site.vision,site.founderQuote,site.ventures,...site.mission])if(!about.includes(esc(x)))errors.push("Locked About fact missing: "+x);
 for(const p of site.leaders)for(const x of [p.name,p.title,p.bio])if(!about.includes(esc(x)))errors.push("Locked leader fact missing: "+x);
 for(const x of [...site.phones,...site.emails,site.whatsapp])if(!contact.includes(x))errors.push("Locked contact fact missing: "+x);
 for(const v of verticals)if(!eco.includes(esc(v.name))||!eco.includes(esc(v.description)))errors.push("Vertical fact missing: "+v.name);

@@ -1,0 +1,23 @@
+{
+  "name": "Syed Ali Hasan Moosavi",
+  "title": "Founder and Managing Director",
+  "bio": "Works across AI product development, blockchain infrastructure, enterprise software, cybersecurity and automation.",
+  "city": "Hyderabad, India",
+  "company": "SAYANJALI NEXUS PRIVATE LIMITED",
+  "alt": "Syed Ali Hasan Moosavi, Founder and Managing Director of SAYANJALI NEXUS",
+  "source": "source-assets/founder-syed-ali-hasan-moosavi.png",
+  "profileLinks": [
+    "https://github.com/SHalimoosavi",
+    "https://shalimoosavi.github.io/moosavi/"
+  ],
+  "images": {
+    "square-800-webp": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-800.webp",
+    "square-800-jpeg": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-800.jpg",
+    "square-400-webp": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-400.webp",
+    "square-400-jpeg": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-400.jpg",
+    "wide-16x9-webp": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-wide-16x9.webp",
+    "wide-16x9-jpeg": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-wide-16x9.jpg",
+    "og-1200x630-webp": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.webp",
+    "og-1200x630-jpeg": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg"
+  }
+}

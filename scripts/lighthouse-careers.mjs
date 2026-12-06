@@ -8,7 +8,7 @@ const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
 const localBase="http://127.0.0.1:"+port+"/SAYANJALI_NEXUS/";
 const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
 if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found.");
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".json":"application/json"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".json":"application/json"};
 const basePath="/SAYANJALI_NEXUS/";
 const server=http.createServer((req,res)=>{
  try{
