@@ -17,3 +17,5 @@
 .form-status[data-state=error]{border-color:#c66}
 .form-status[data-state=loading]{border-color:var(--gold)}
 .honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+.site-footer a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
