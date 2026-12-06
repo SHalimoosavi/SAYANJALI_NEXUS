@@ -52,7 +52,7 @@ export function buildCareersPages({site,jobs,careersConfig}){
   content+=section("Responsibilities",'<ul class="list">'+j.responsibilities.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>");
   content+=section("Who can apply",'<p>'+esc(j.qualifications)+'</p>',true);
   content+=section("Compensation and engagement",'<p>'+esc(j.compensation)+'</p><p>This is a freelance, commission-only engagement. It does not include a fixed monthly salary.</p>');
-  out[route]=render(route,jobTitle,jobDesc,content,[posting,{"@type":"WebPage","@id":abs(route)+"#webpage","url":abs(route),"name":jobTitle,"isPartOf":{"@id":abs("/careers/")+"#webpage"},"about":{"@id":base+"#organization"}}]);
+  out[route]=render(route,jobTitle,jobDesc,content,[{"@type":"CollectionPage","@id":abs("/careers/")+"#webpage","url":abs("/careers/"),"name":"Careers | SAYANJALI NEXUS Hyderabad","isPartOf":{"@id":base+"#website"}},posting,{"@type":"WebPage","@id":abs(route)+"#webpage","url":abs(route),"name":jobTitle,"isPartOf":{"@id":abs("/careers/")+"#webpage"},"about":{"@id":base+"#organization"}}]);
  }
  return out;
 }
