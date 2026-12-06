@@ -5,10 +5,6 @@
  */
 var CAREERS_INBOX = "careers.sayanjali@gmail.com";
 var MAX_CV_BYTES = 5 * 1024 * 1024;
-var ALLOWED_POSITIONS = {
-  "SYJ-BD-001": "Remote Freelance Business Development / Lead Generation Associate",
-  "GENERAL": "General application"
-};
 var ALLOWED_FILES = {
   "application/pdf": [".pdf"],
   "application/msword": [".doc"],
@@ -63,10 +59,10 @@ function validatePayload_(p) {
   var fullName = clean_(p.fullName, 120), email = clean_(p.email, 254).toLowerCase();
   var phone = clean_(p.phone, 40), location = clean_(p.location, 120);
   var experience = clean_(p.experience, 1500), availability = clean_(p.availability, 120);
-  var message = clean_(p.message, 3000), positionId = clean_(p.position, 80);
+  var message = clean_(p.message, 3000), position = clean_(p.position, 160);
   if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid name and email address.");
   if (phone.length < 7 || location.length < 2 || experience.length < 2 || availability.length < 2 || message.length < 2) throw new Error("Please check the required application fields.");
-  if (!ALLOWED_POSITIONS[positionId]) throw new Error("Please select a valid position.");
+  if (!position) throw new Error("Please select a position.");
   var portfolio = clean_(p.portfolio || "", 500);
   if (portfolio && !/^https:\/\//i.test(portfolio)) throw new Error("Portfolio links must start with https://.");
   var fileName = clean_(p.cvName, 180), mime = clean_(p.cvMime, 100).toLowerCase();
@@ -78,7 +74,7 @@ function validatePayload_(p) {
   if (!bytes || bytes.length === 0 || bytes.length > MAX_CV_BYTES) throw new Error("CV must be no larger than 5 MB.");
   if (!validFileSignature_(bytes, mime)) throw new Error("The uploaded file contents do not match the selected CV format.");
   if (p.consent !== true && p.consent !== "true") throw new Error("Please confirm the application privacy consent.");
-  return { fullName: fullName, email: email, phone: phone, location: location, position: ALLOWED_POSITIONS[positionId], positionId: positionId, experience: experience, portfolio: portfolio, availability: availability, message: message, cvName: fileName, cvMime: mime, cvBytes: bytes };
+  return { fullName: fullName, email: email, phone: phone, location: location, position: position, experience: experience, portfolio: portfolio, availability: availability, message: message, cvName: fileName, cvMime: mime, cvBytes: bytes };
 }
 
 function validFileSignature_(b, mime) {
