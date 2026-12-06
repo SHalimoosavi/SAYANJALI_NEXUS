@@ -45,7 +45,7 @@ for(const [route,count] of inbound)if(count===0)errors.push("Orphan page "+route
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8"),about=fs.readFileSync(path.join(root,"about/index.html"),"utf8"),contact=fs.readFileSync(path.join(root,"contact/index.html"),"utf8"),eco=fs.readFileSync(path.join(root,"ecosystem/index.html"),"utf8");
 for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.footer,site.copyright])if(!home.includes(x))errors.push("Locked home fact missing: "+x);
 for(const x of [site.about,site.philosophy,site.vision,site.founderQuote,site.ventures,...site.mission])if(!about.includes(esc(x)))errors.push("Locked About fact missing: "+x);
-for(const p of site.leaders.slice(1))for(const x of [p.name,p.title,p.bio])if(!about.includes(esc(x)))errors.push("Locked leader fact missing: "+x);
+for(const p of site.leaders)for(const x of [p.name,p.title,p.bio])if(!about.includes(esc(x)))errors.push("Locked leader fact missing: "+x);
 for(const x of [...site.phones,...site.emails,site.whatsapp])if(!contact.includes(x))errors.push("Locked contact fact missing: "+x);
 for(const v of verticals)if(!eco.includes(esc(v.name))||!eco.includes(esc(v.description)))errors.push("Vertical fact missing: "+v.name);
 if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");if(!home.includes("careers.sayanjali@gmail.com"))errors.push("Homepage recruitment email missing");if(!about.includes("careers.sayanjali@gmail.com"))errors.push("About page recruitment email missing");if(!contact.includes("careers.sayanjali@gmail.com")||!contact.includes(esc(site.about)))errors.push("Contact page recruitment facts missing");
