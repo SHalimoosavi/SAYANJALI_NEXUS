@@ -1,19 +1,25 @@
-import {spawn,spawnSync} from "node:child_process";
+import {spawnSync} from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
+import http from "node:http";
 import path from "node:path";
-const port=8765,report="/tmp/sayanjali-careers-lighthouse.json";
+const root=process.cwd(),port=8765,report="/tmp/sayanjali-careers-lighthouse.json";
 const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
 if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found.");
-const previewRoot=fs.mkdtempSync(path.join(os.tmpdir(),"sayanjali-pages-"));
-fs.symlinkSync(process.cwd(),path.join(previewRoot,"SAYANJALI_NEXUS"),"dir");
-const server=spawn("python3",["-m","http.server",String(port),"--bind","127.0.0.1","--directory",previewRoot],{stdio:"ignore"});
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const url="http://127.0.0.1:"+port+"/SAYANJALI_NEXUS/careers/";
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".json":"application/json"};
+const basePath="/SAYANJALI_NEXUS/";
+const server=http.createServer((req,res)=>{
+ try{
+  const url=new URL(req.url,"http://127.0.0.1"),relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
+  let filePath=relative||"index.html";if(filePath.endsWith("/"))filePath+="index.html";
+  const file=path.resolve(root,filePath);
+  if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end("Not found");return;}res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(data);});
+ }catch{res.writeHead(400).end("Bad request");}
+});
+const url="http://127.0.0.1:"+port+basePath+"careers/";
 try{
- let ready=false;
- for(let i=0;i<30;i++){try{const r=await fetch(url);if(r.ok){ready=true;break;}}catch{}await sleep(500);}
- if(!ready)throw new Error("Static preview server did not become ready.");
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",resolve);});
+ const ready=await fetch(url);if(!ready.ok)throw new Error("Careers preview returned HTTP "+ready.status);
  const audit=spawnSync("npx",["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"],{encoding:"utf8",stdio:"inherit",timeout:180000});
  if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status);
  const result=JSON.parse(fs.readFileSync(report,"utf8"));
@@ -21,4 +27,4 @@ try{
  console.log("Lighthouse Careers scores:",JSON.stringify(scores));
  for(const [category,score] of Object.entries(scores))if(score<90)console.error("Target missed:",category,score,"(target 90+)");
  if(Object.values(scores).some(score=>score<90))process.exitCode=1;
-}finally{server.kill("SIGTERM");fs.rmSync(previewRoot,{recursive:true,force:true});}
+}finally{await new Promise(resolve=>server.close(resolve));}
