@@ -1,6 +1,13 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import {fileURLToPath} from "node:url";
+import {buildCareersPages} from "./careers-build.mjs";
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const readJson=name=>JSON.parse(fs.readFileSync(path.join(root,name),"utf8"));
 const client=fs.readFileSync(new URL("../assets/careers.js",import.meta.url),"utf8");
 const browser={window:{},document:{querySelector:()=>null},URLSearchParams};
 vm.runInNewContext(client,browser);
@@ -14,6 +21,7 @@ assert.equal(validate({name:"resume.exe",type:"application/pdf",size:1024}).ok,f
 assert.equal(validate({name:"resume.pdf",type:"application/pdf",size:5*1024*1024+1}).ok,false);
 assert.equal(validate({name:"resume.pdf",type:"application/pdf",size:0}).ok,false);
 assert.equal(validate(null).ok,false);
+
 const source=fs.readFileSync(new URL("../careers/Code.gs",import.meta.url),"utf8");
 const sent=[],cache=new Map();
 const context={
@@ -53,7 +61,6 @@ assert.equal(post(oversized).ok,false);
 const missing={...payload,email:"missing@example.org",fullName:""};
 assert.equal(post(missing).ok,false);
 
-
 function makeFormContext(appsScriptUrl,fetchImpl){
  const handlers={};let selectedIndex=0;const options=[{value:"GENERAL",textContent:"General application"},{value:"SYJ-BD-001",textContent:"Remote Freelance Business Development / Lead Generation Associate"}];
  const position={options};Object.defineProperty(position,"value",{get:()=>options[selectedIndex].value,set:v=>{selectedIndex=options.findIndex(o=>o.value===v);}});Object.defineProperty(position,"selectedIndex",{get:()=>selectedIndex});
@@ -68,6 +75,7 @@ function makeFormContext(appsScriptUrl,fetchImpl){
  vm.createContext(context);vm.runInContext(client,context);
  return {handlers,position,status,submit,requests};
 }
+
 const liveForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec");
 assert.equal(liveForm.position.value,"SYJ-BD-001","job apply link should preselect its position");
 await liveForm.handlers.submit({preventDefault(){}});
@@ -77,12 +85,14 @@ assert.equal(liveForm.requests[0].options.redirect,"follow");
 assert.equal(JSON.parse(liveForm.requests[0].options.body).position,"Remote Freelance Business Development / Lead Generation Associate");
 assert.equal(liveForm.status.dataset.state,"success");
 assert.equal(liveForm.submit.disabled,false);
+
 const fallbackForm=makeFormContext("");
 await fallbackForm.handlers.submit({preventDefault(){}});
 assert.equal(fallbackForm.requests.length,0);
 assert.match(fallbackForm.status.textContent,/careers\.sayanjali@gmail\.com/);
 assert.match(fallbackForm.status.textContent,/not configured/i,"offline endpoint must not claim applications are being sent");
 assert.equal(fallbackForm.status.dataset.state,"error");
+
 const uncertainForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>{throw new TypeError("Failed to fetch");});
 await uncertainForm.handlers.submit({preventDefault(){}});
 assert.match(uncertainForm.status.textContent,/check your inbox and spam folder/i);
@@ -90,15 +100,47 @@ assert.match(uncertainForm.status.textContent,/acknowledgement/i);
 assert.match(uncertainForm.status.textContent,/careers\.sayanjali@gmail\.com/);
 assert.match(uncertainForm.status.textContent,/ten minutes/i);
 assert.equal(uncertainForm.submit.disabled,true,"ambiguous delivery must block immediate retry");
+
 const duplicateForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:false,error:"A recent application from this email address was already received. Please wait before trying again."})}));
 await duplicateForm.handlers.submit({preventDefault(){}});
 assert.match(duplicateForm.status.textContent,/check your inbox/i);
 assert.equal(duplicateForm.submit.disabled,true,"server duplicate guard response must not invite retry");
+
+// Test the real configured production config and generated Careers page.
+const site=readJson("data/site.json");
+const jobs=readJson("data/jobs.json");
+const configuredConfig=readJson("data/careers-config.json");
+assert.match(configuredConfig.appsScriptUrl,/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,"production config must contain a valid Apps Script /exec URL");
 const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url),"utf8");
-assert.match(generated,/Online applications are not yet available/i);
-assert.match(generated,/careers\.sayanjali@gmail\.com/);
-assert.doesNotMatch(generated,/Your application is emailed to the recruitment inbox after server-side validation/i);
-const jobData=JSON.parse(fs.readFileSync(new URL("../data/jobs.json",import.meta.url),"utf8"))[0];
+assert.match(generated,/Online application submission is configured/i,"configured Careers page must show its live endpoint status");
+assert.match(generated,/id="career-application"/,"configured Careers page must contain the application form");
+assert.match(generated,/careers\.sayanjali@gmail\.com/,"configured Careers page must retain the visible recruitment email fallback");
+assert.match(generated,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":"https:\/\/script\.google\.com\/macros\/s\//,"generated page must pass the configured endpoint to the client form");
+
+// Build an unconfigured Careers page in an isolated temporary directory.
+// The checked-in production config is read-only and is never changed by this test.
+const tempDir=fs.mkdtempSync(path.join(os.tmpdir(),"sayanjali-careers-offline-"));
+try {
+ const offlinePages=buildCareersPages({
+  site,
+  jobs,
+  careersConfig:{...configuredConfig,appsScriptUrl:""}
+ });
+ const offlineHtml=offlinePages["/careers/"];
+ assert.ok(offlineHtml,"offline Careers page should be generated");
+ assert.match(offlineHtml,/Online applications are not yet available/i);
+ assert.match(offlineHtml,/careers\.sayanjali@gmail\.com/,"offline page must retain the recruitment email fallback");
+ assert.match(offlineHtml,/<form[^>]*id="career-application"[^>]*hidden/i,"offline form must remain hidden until its client guard initializes");
+ assert.match(offlineHtml,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":""\}/,"offline page must not contain a configured endpoint");
+ assert.doesNotMatch(offlineHtml,/Online application submission is configured/i);
+ fs.mkdirSync(path.join(tempDir,"careers"),{recursive:true});
+ fs.writeFileSync(path.join(tempDir,"careers","index.html"),offlineHtml);
+ assert.ok(fs.existsSync(path.join(tempDir,"careers","index.html")),"offline build output should exist only in the temporary directory");
+} finally {
+ fs.rmSync(tempDir,{recursive:true,force:true});
+}
+
+const jobData=jobs[0];
 const jobHtml=fs.readFileSync(new URL("../careers/"+jobData.slug+"/index.html",import.meta.url),"utf8");
 const marker='<script type="application/ld+json">',schemaStart=jobHtml.indexOf(marker),schemaEnd=jobHtml.indexOf("</script>",schemaStart);
 const graph=JSON.parse(jobHtml.slice(schemaStart+marker.length,schemaEnd))["@graph"];
@@ -111,5 +153,4 @@ const sitemap=fs.readFileSync(new URL("../sitemap.xml",import.meta.url),"utf8");
 const jobUrl="https://shalimoosavi.github.io/SAYANJALI_NEXUS/careers/"+jobData.slug+"/";
 assert.ok(sitemap.includes("<loc>"+jobUrl+"</loc><lastmod>"+jobData.datePosted+"</lastmod>"),"job sitemap lastmod must match its initial publication date");
 
-
-console.log("Careers tests: client validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; offline fallback and ambiguous-delivery safeguards PASS; JobPosting dates and sitemap lastmod PASS.");
+console.log("Careers tests: client CV validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; configured production page PASS; isolated unconfigured page PASS; offline form guard and email fallback PASS; ambiguous network/CORS acknowledgement guidance and disabled retry PASS; duplicate response handling PASS; JobPosting dates and sitemap lastmod PASS.");
