@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /assets/
 
 Sitemap: https://shalimoosavi.github.io/SAYANJALI_NEXUS/sitemap.xml

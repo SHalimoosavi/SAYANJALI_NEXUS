@@ -2,6 +2,15 @@
 
 > SAYANJALI NEXUS PRIVATE LIMITED is a technology-driven enterprise based in Hyderabad, Telangana, India, building AI products, blockchain infrastructure, enterprise software and developer tools.
 
+## Founder
+- Name: Syed Ali Hasan Moosavi
+- Title: Founder and Managing Director
+- Company: SAYANJALI NEXUS PRIVATE LIMITED
+- City: Hyderabad, India
+- About: https://shalimoosavi.github.io/SAYANJALI_NEXUS/about/
+- GitHub: https://github.com/SHalimoosavi
+- Portfolio: https://shalimoosavi.github.io/moosavi/
+
 ## Company
 - Location: Hyderabad, Telangana, India
 - Tagline: The Giver

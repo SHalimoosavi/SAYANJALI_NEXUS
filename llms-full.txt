@@ -4,6 +4,15 @@ SAYANJALI NEXUS PRIVATE LIMITED is a technology-driven enterprise building acros
 
 To become a globally respected innovation ecosystem that transforms industries through technology, sustainability, healthcare, agriculture, and public impact.
 
+## Founder
+- Name: Syed Ali Hasan Moosavi
+- Title: Founder and Managing Director
+- Company: SAYANJALI NEXUS PRIVATE LIMITED
+- City: Hyderabad, India
+- About: https://shalimoosavi.github.io/SAYANJALI_NEXUS/about/
+- GitHub: https://github.com/SHalimoosavi
+- Portfolio: https://shalimoosavi.github.io/moosavi/
+
 ## Products
 ### NexusIntel AI
 A multi-tenant SaaS foundation for CRM, organization management, subscriptions, role-based access control and executive intelligence.
