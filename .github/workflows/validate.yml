@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Generate pages
         run: node scripts/build.mjs
+      - name: Test Careers form and Apps Script payload handling
+        run: node scripts/test-careers.mjs
       - name: Validate metadata, links, schema and budgets
         run: node scripts/validate.mjs --external
       - name: Install Playwright Chromium
