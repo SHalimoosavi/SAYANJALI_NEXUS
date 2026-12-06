@@ -63,7 +63,7 @@ function makeFormContext(appsScriptUrl,fetchImpl){
  const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},location:{search:"?position=SYJ-BD-001"}};
  const document={querySelector:()=>form};
  const requests=[];
- const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:fetchImpl||async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};}};
+ const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:fetchImpl || (async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};})};
  vm.createContext(context);vm.runInContext(client,context);
  return {handlers,position,status,submit,requests};
 }
