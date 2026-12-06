@@ -7,6 +7,7 @@ vm.runInNewContext(client,browser);
 const validate=browser.window.SAYANJALI_CAREERS.validateResume;
 assert.equal(validate({name:"resume.pdf",type:"application/pdf",size:1024}).ok,true);
 assert.equal(validate({name:"resume.pdf",type:"",size:1024}).ok,true,"extension fallback should support browsers without a MIME type");
+assert.equal(validate({name:"resume.pdf",type:"application/octet-stream",size:1024}).ok,true,"Android generic MIME should fall back to the allowed file extension");
 assert.equal(validate({name:"resume.doc",type:"application/msword",size:1024}).ok,true);
 assert.equal(validate({name:"resume.docx",type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",size:1024}).ok,true);
 assert.equal(validate({name:"resume.exe",type:"application/pdf",size:1024}).ok,false);
