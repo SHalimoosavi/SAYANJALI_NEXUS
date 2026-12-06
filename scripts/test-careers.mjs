@@ -30,7 +30,7 @@ const context={
 };
 vm.createContext(context);vm.runInContext(source,context);
 const pdf=Buffer.from("%PDF-1.7 test").toString("base64");
-const payload={fullName:"Test Candidate",email:"candidate@example.org",phone:"+91 9876543210",location:"Hyderabad, India",position:"SYJ-BD-001",experience:"Two years in lead generation",portfolio:"",availability:"Immediate",message:"I would like to apply.",consent:true,honeypot:"",cvName:"resume.pdf",cvMime:"application/pdf",cvBase64:pdf};
+const payload={fullName:"Test Candidate",email:"candidate@example.org",phone:"+91 9876543210",location:"Hyderabad, India",position:"Remote Freelance Business Development / Lead Generation Associate",experience:"Two years in lead generation",portfolio:"",availability:"Immediate",message:"I would like to apply.",consent:true,honeypot:"",cvName:"resume.pdf",cvMime:"application/pdf",cvBase64:pdf};
 function post(p){return JSON.parse(context.doPost({postData:{contents:JSON.stringify(p)}}).text);}
 assert.equal(post(payload).ok,true);
 assert.equal(sent.length,2);
