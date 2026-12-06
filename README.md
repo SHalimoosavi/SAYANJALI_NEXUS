@@ -135,3 +135,18 @@ node scripts/lighthouse-careers.mjs
 ```
 
 The local test simulates Apps Script services and verifies accepted payload handling, email/attachment composition, acknowledgement attempt, duplicate protection, missing fields, invalid email, wrong file type/signature, honeypot and oversized CV rejection. It tests both the configured production Careers page and an isolated unconfigured page without modifying the production config, including each state's form availability and recruitment email fallback. It also checks ambiguous network/CORS acknowledgement guidance and disabled retry. It does not deploy the Apps Script project or prove real Gmail delivery or browser CORS behaviour.
+
+
+## Founder image and entity SEO checklist
+
+The founder image is generated in GitHub Actions from the source file in `source-assets/`. The workflow detects its format from the bytes, auto-orients it, removes metadata, creates WebP and JPEG variants, and writes dimensions and byte sizes to `assets/img/founder-image-manifest.json`. The wide and Open Graph variants use a blurred charcoal background canvas because the source is 1015 × 1020 px; the foreground photograph is never enlarged beyond its source dimensions.
+
+After merge and successful GitHub Pages deployment:
+
+1. On Linux, macOS, Windows or Android, open Google Search Console, select the verified site property and submit `https://shalimoosavi.github.io/SAYANJALI_NEXUS/sitemap.xml`.
+2. Use URL Inspection to request indexing for `https://shalimoosavi.github.io/SAYANJALI_NEXUS/about/`.
+3. Run the About page URL through Google's Rich Results Test and review any reported structured-data issues. Valid markup does not guarantee a rich result.
+4. On public profiles you control, use the same real name and the same current photo on GitHub, LinkedIn, the Google Business Profile (if applicable) and other genuine profiles. Link those profiles back to the About page. Do not create profiles or credentials solely for markup.
+5. Keep the name, title, company, city and profile links consistent whenever a profile or the website changes; rerun the build and validation workflow.
+
+Image indexing and Knowledge Panels take time and cannot be guaranteed. The site can make the image and founder facts crawlable through visible content, structured data and sitemap references, but Google decides what to index and display.

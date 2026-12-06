@@ -2,6 +2,7 @@ name: Validate company website
 on:
   push:
     branches:
+      - Founder-profile-photo
       - build/company-site-v2
       - main
   pull_request:
@@ -9,9 +10,8 @@ on:
       - main
 permissions:
   contents: write
-
 concurrency:
-  group: careers-validation-${{ github.event.pull_request.number || github.ref }}
+  group: founder-site-validation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
@@ -20,32 +20,46 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate pages
+      - name: Create lockfile on first feature-branch run
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts
+          fi
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Process founder image
+        run: node scripts/process-founder-image.mjs
+      - name: Generate static pages
         run: node scripts/build.mjs
+      - name: Validate founder image assets and entity data
+        run: node scripts/validate-founder-assets.mjs
       - name: Test Careers form and Apps Script payload handling
         run: node scripts/test-careers.mjs
       - name: Validate metadata, links, schema and budgets
         run: node scripts/validate.mjs --external
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium and Lighthouse
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
-      - name: Audit Careers with Lighthouse (90+ targets)
+      - name: Audit Careers with Lighthouse
         run: node scripts/lighthouse-careers.mjs
-      - name: Commit generated static pages on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Audit About with Lighthouse
+        run: node scripts/lighthouse-founder.mjs
+      - name: Commit generated image assets, lockfile and static pages to feature branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/Founder-profile-photo'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Stage generated site output only. Never stage data/ or source configuration.
-          git add -- ':(glob)**/*.html' ':(top)index.html' ':(top)sitemap.xml' ':(top)robots.txt' ':(top)llms.txt' ':(top)llms-full.txt'
+          git add package-lock.json assets/img index.html about/index.html careers/index.html sitemap.xml robots.txt llms.txt llms-full.txt
           if ! git diff --cached --quiet; then
-            git commit -m "build: generate Careers and job pages"
-            git push origin main
+            git commit -m "build: generate founder images and profile pages"
+            git push origin Founder-profile-photo
           fi
