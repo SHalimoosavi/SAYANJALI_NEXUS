@@ -4,7 +4,9 @@ import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const template=fs.readFileSync(path.join(root,"templates/page.html"),"utf8");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-export function buildCareersPages({site,jobs,careersConfig,founder,founderManifest}){
+export function buildCareersPages({site,jobs,careersConfig,founder:founderInput,founderManifest:manifestInput}){
+ const founder=founderInput||JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"utf8"));
+ const founderManifest=manifestInput||JSON.parse(fs.readFileSync(path.join(root,"assets/img/founder-image-manifest.json"),"utf8"));
  const base=site.siteUrl,abs=p=>base+p.replace(/^\//,"");
  const image=key=>{const item=founderManifest.images.find(x=>x.key===key);if(!item)throw new Error("Missing founder image "+key);return item;};
  const founderPic=()=>{const webp400=image("square-400-webp"),webp800=image("square-800-webp"),jpg400=image("square-400-jpeg"),jpg800=image("square-800-jpeg");return '<picture class="founder-picture"><source type="image/webp" srcset="'+abs(webp400.filename)+' 400w, '+abs(webp800.filename)+' 800w" sizes="(max-width: 640px) 80vw, 280px"><img src="'+abs(jpg400.filename)+'" srcset="'+abs(jpg400.filename)+' 400w, '+abs(jpg800.filename)+' 800w" sizes="(max-width: 640px) 80vw, 280px" width="'+jpg400.width+'" height="'+jpg400.height+'" alt="'+esc(founder.alt)+'" decoding="async" loading="lazy"></picture>';};
