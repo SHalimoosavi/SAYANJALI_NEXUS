@@ -86,7 +86,7 @@ const uncertainForm=makeFormContext("https://script.google.com/macros/s/TEST_DEP
 await uncertainForm.handlers.submit({preventDefault(){}});
 assert.match(uncertainForm.status.textContent,/check your inbox and spam folder/i);
 assert.match(uncertainForm.status.textContent,/acknowledgement/i);
-assert.match(uncertainForm.status.textContent,/careers\\.sayanjali@gmail\\.com/);
+assert.match(uncertainForm.status.textContent,/careers\.sayanjali@gmail\.com/);
 assert.match(uncertainForm.status.textContent,/ten minutes/i);
 assert.equal(uncertainForm.submit.disabled,true,"ambiguous delivery must block immediate retry");
 const duplicateForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:false,error:"A recent application from this email address was already received. Please wait before trying again."})}));
@@ -95,7 +95,7 @@ assert.match(duplicateForm.status.textContent,/check your inbox/i);
 assert.equal(duplicateForm.submit.disabled,true,"server duplicate guard response must not invite retry");
 const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url),"utf8");
 assert.match(generated,/Online applications are not yet available/i);
-assert.match(generated,/careers\\.sayanjali@gmail\\.com/);
+assert.match(generated,/careers\.sayanjali@gmail\.com/);
 assert.doesNotMatch(generated,/Your application is emailed to the recruitment inbox after server-side validation/i);
 const jobData=JSON.parse(fs.readFileSync(new URL("../data/jobs.json",import.meta.url),"utf8"))[0];
 const jobHtml=fs.readFileSync(new URL("../careers/"+jobData.slug+"/index.html",import.meta.url),"utf8");
