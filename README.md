@@ -49,7 +49,7 @@ Change the single `siteUrl` value in `data/site.json`. The builder uses it for c
 
 ## Hosting and limitations
 
-GitHub Pages serves static files only. Contact and demo enquiries compose an email in the visitor's email application. The Careers form posts to the owner-deployed Google Apps Script endpoint and emails applications/CVs to the recruitment inbox; it does not write applications to a site database or spreadsheet. The site has no analytics, tracking scripts or cookies.
+GitHub Pages serves static files only. Contact and demo enquiries compose an email in the visitor's email application. The Careers form is designed to post to the owner-deployed Google Apps Script endpoint and email applications/CVs to the recruitment inbox once the endpoint is configured in data/careers-config.json. With an empty endpoint setting, the page clearly states that online applications are unavailable and directs candidates to the recruitment email; it does not write applications to a site database or spreadsheet. The site has no analytics, tracking scripts or cookies.
 
 GitHub Pages does not provide a server-side application backend or configurable HTTP security headers. Open-source software remains governed by the licence in each repository. Repository test figures are labelled as README-reported unless independently rerun.
 
@@ -87,9 +87,25 @@ The browser sends JSON using the simple-request `text/plain;charset=UTF-8` conte
 - Apps Script uses GmailApp. Daily sending quotas and account limits apply and can change. If a quota is exhausted, applications may fail to send; monitor the recruitment mailbox and Apps Script execution status without recording candidate content in logs.
 - Apps Script ContentService returns an application-level JSON `ok` value; HTTP status codes cannot reliably represent application errors. The browser must inspect the JSON body.
 - The script sends the application and CV to careers.sayanjali@gmail.com and attempts a brief acknowledgement to the applicant. Candidate details are not written to Sheets, Drive, a database, GitHub or application logs. CacheService temporarily stores only a hashed email key for duplicate protection; cache entries expire after ten minutes. Gmail retains the received messages and attachments under the mailbox's normal retention and access controls.
-- The application form's direct-email fallback is available when the endpoint is not configured or cannot be reached. A browser-side failure does not prove that the endpoint failed before sending; check the inbox before resubmitting.
+- The application form's direct-email fallback is visible when the endpoint is not configured or cannot be reached. A browser-side network/CORS failure does not prove that the endpoint failed before sending; the form tells candidates to check their inbox and spam folder for an acknowledgement before taking further action, disables immediate retry after ambiguous delivery, and offers the recruitment email. The server-side CacheService duplicate guard blocks repeat submissions from the same email for up to ten minutes after the primary application email is sent.
 - The initial opening is a remote, work-from-home freelance contractor role. Compensation is 35% project-based commission on successfully secured projects; there is no fixed monthly salary. The JobPosting schema intentionally has no baseSalary.
 - The initial posting date is 7 December 2026 and its review/expiry date is 7 March 2027. Update `datePosted` and `validThrough` in `data/jobs.json` when the opening is renewed or closed. Do not leave expired JobPosting data published.
+
+### Go-live test checklist
+
+Follow these steps in a browser on Linux, macOS, Windows or Android. The operating system does not change the deployment or browser test.
+
+1. Sign in to [Google Apps Script](https://script.google.com/) as **careers.sayanjali@gmail.com**. Create or open the recruitment-owned project, paste the complete contents of `careers/Code.gs` into `Code.gs`, save, choose **Deploy → New deployment → Web app**, set **Execute as: Me** and **Who has access: Anyone**, deploy, and authorize the requested Gmail permissions.
+2. Copy the deployed Web app URL ending in `/exec`. In the GitHub repository, edit `data/careers-config.json` and set `appsScriptUrl` to that exact URL. Commit the change and wait for GitHub Pages to publish it.
+3. Open the **published GitHub Pages URL** on a phone or computer: `https://shalimoosavi.github.io/SAYANJALI_NEXUS/careers/`. Do not use localhost or a local preview for the delivery test.
+4. Submit a test application using a real, non-sensitive PDF CV of less than 5 MB and an email address you can access. Use a clearly identifiable test name/message.
+5. Verify in `careers.sayanjali@gmail.com` that the application email arrived, the PDF is attached and opens, and the message's **Reply-To** is the candidate email address.
+6. Verify that the candidate receives the automatic acknowledgement. Check the inbox and spam/junk folder.
+7. Submit again using the same candidate email within ten minutes. Confirm the server reports a recent duplicate and does not send a second application email. If the browser reports a network/CORS error, check the recruitment inbox and acknowledgement before attempting another submission; do not immediately retry.
+8. Try an oversized file (more than 5 MB) and a disallowed file type (for example, `.txt`). Confirm the browser rejects both before sending. The Apps Script endpoint independently validates size, extension, MIME type and file signature.
+9. After testing, remove or clearly identify the test application in the recruitment mailbox according to your normal mailbox retention practice. Do not use a real candidate's CV for testing.
+
+The endpoint URL is public in the static website source. The duplicate guard is a short-lived abuse/duplicate control, not authentication or a guarantee against all automated submissions. Gmail and Apps Script quotas apply. Do not announce online applications as operational until this published-site test passes end to end.
 
 ### SEO post-deployment checklist
 
