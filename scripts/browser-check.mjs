@@ -54,7 +54,7 @@ try {
       const target="http://127.0.0.1:4173"+basePath+route.slice(1);
       let loaded=false,lastError="";
       for(let attempt=1;attempt<=3;attempt++){
-        try{await page.goto(target,{waitUntil:"networkidle",timeout:30000});loaded=true;break;}
+        try{await page.goto(target,{waitUntil:"load",timeout:20000});loaded=true;break;}
         catch(error){lastError=error.message;}
       }
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
