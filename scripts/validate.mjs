@@ -3,12 +3,12 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),"utf8"));
-const site=read("data/site.json"),products=read("data/products.json"),verticals=read("data/verticals.json"),repoData=read("data/repos.json");
-const routes=[...Object.keys(site.pageMeta),...products.map(p=>"/products/"+p.slug+"/")];
+const site=read("data/site.json"),products=read("data/products.json"),verticals=read("data/verticals.json"),repoData=read("data/repos.json"),jobs=read("data/jobs.json");
+const routes=[...Object.keys(site.pageMeta),...products.map(p=>"/products/"+p.slug+"/"),...jobs.map(j=>"/careers/"+j.slug+"/")];
 const abs=p=>site.siteUrl+p.replace(/^\//,"");
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const fileFor=p=>path.join(root,p==="/"?"index.html":p.slice(1)+"index.html");
-const errors=[],external=new Set(),inbound=new Map(routes.map(p=>[p,0]));
+const errors=[],external=new Set(),inbound=new Map(routes.map(p=>[p,0])),titles=new Set(),descriptions=new Set();
 const banned=["TODO","lorem","REPO-NAME","example.com","Termux","mobile-first","L1 Blockchain Live","Platform Ready","production reliability","99.9%"];
 const contrast=(a,b)=>{const lum=h=>{const v=h.replace("#","");const c=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
 const pairs=[["#F7F8FA","#041e3f"],["#b9c4d3","#041e3f"],["#e8b84b","#041e3f"],["#ffe3a0","#08264a"],["#dce5f1","#03172f"],["#162235","#f5f7fb"],["#526175","#f5f7fb"],["#7a5200","#f5f7fb"],["#142033","#D4A12A"],["#203047","#e8eef6"]];
@@ -19,15 +19,15 @@ for(const route of routes){
   const decode=x=>String(x).replaceAll("&amp;","&").replaceAll("&quot;",String.fromCharCode(34)).replaceAll("&#39;",String.fromCharCode(39)).replaceAll("&lt;","<").replaceAll("&gt;",">");
   const title=decode((html.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]||"");
   const desc=decode((html.match(/<meta name="description" content="([^"]*)"/i)||[])[1]||"");
- if(title.length>60)errors.push(route+" title length "+title.length);
- if(desc.length<140||desc.length>160)errors.push(route+" description length "+desc.length);
+ if(title.length>60)errors.push(route+" title length "+title.length);if(titles.has(title))errors.push(route+" duplicate title: "+title);titles.add(title);
+ if(desc.length<140||desc.length>160)errors.push(route+" description length "+desc.length);if(route.startsWith("/careers/")&&desc.length>155)errors.push(route+" Careers description exceeds 155 characters");if(descriptions.has(desc))errors.push(route+" duplicate description");descriptions.add(desc);
  if((html.match(/<h1\b/gi)||[]).length!==1)errors.push(route+" must have exactly one H1");
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
- if(!html.includes('name="robots" content="index, follow, max-image-preview:large"'))errors.push(route+" robots meta missing");
+ if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
- if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");
+ if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(!html.includes('hreflang="en-IN"'))errors.push(route+" hreflang missing");
  if(!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
- if(!html.includes("Last updated: 17 November 2026"))errors.push(route+" visible update date missing");
+ if(!html.includes("Last updated: 7 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
@@ -35,7 +35,8 @@ for(const route of routes){
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
- const defined=new Set(graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>x["@id"]));
+ if(route.startsWith("/careers/")&&route!=="/careers/"){const jobNode=graph.find(x=>x["@type"]==="JobPosting");if(!jobNode)errors.push(route+" JobPosting schema missing");else{for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(!jobNode[key])errors.push(route+" JobPosting missing "+key);if(jobNode.validThrough&&Date.parse(jobNode.validThrough+"T23:59:59Z")<Date.now())errors.push(route+" JobPosting is expired");if(jobNode.baseSalary)errors.push(route+" must not publish an unverified baseSalary");}}
+const defined=new Set(graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>x["@id"]));
  for(const node of graph){for(const m of JSON.stringify(node).matchAll(/"@id":"([^"]+)"/g)){if(!defined.has(m[1]))errors.push(route+" unresolved schema @id "+m[1]);}}
  for(const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){const href=m[1];if(href.startsWith("mailto:")||href.startsWith("tel:"))continue;if(href.startsWith("#")){if(!html.includes('id="'+href.slice(1)+'"'))errors.push(route+" broken anchor "+href);continue;}if(href.startsWith(site.siteUrl)){const u=new URL(href);let target="/"+u.pathname.slice(new URL(site.siteUrl).pathname.length);if(!target.endsWith("/")&&!path.extname(target))target+="/";if(routes.includes(target))inbound.set(target,(inbound.get(target)||0)+1);else if(!["/favicon.svg","/favicon.ico","/apple-touch-icon.png","/site.webmanifest","/assets/site.css","/assets/site.js","/og/default.png"].includes(target))errors.push(route+" internal link not registered "+target);}else if(href.startsWith("http://")||href.startsWith("https://"))external.add(href);}
  if(fs.statSync(file).size>60*1024)errors.push(route+" HTML exceeds 60 KB");
@@ -47,7 +48,7 @@ for(const x of [site.about,site.philosophy,site.vision,site.founderQuote,site.fo
 for(const p of site.leaders)for(const x of [p.name,p.title,p.bio])if(!about.includes(esc(x)))errors.push("Locked leader fact missing: "+x);
 for(const x of [...site.phones,...site.emails,site.whatsapp])if(!contact.includes(x))errors.push("Locked contact fact missing: "+x);
 for(const v of verticals)if(!eco.includes(esc(v.name))||!eco.includes(esc(v.description)))errors.push("Vertical fact missing: "+v.name);
-if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");
+if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");if(!home.includes("careers.sayanjali@gmail.com"))errors.push("Homepage recruitment email missing");if(!about.includes("careers.sayanjali@gmail.com"))errors.push("About page recruitment email missing");if(!contact.includes("careers.sayanjali@gmail.com")||!contact.includes(esc(site.about)))errors.push("Contact page recruitment facts missing");
 const ogFile=path.join(root,"og/default.png");if(!fs.existsSync(ogFile))errors.push("OG PNG missing");let og=null;if(fs.existsSync(ogFile)){const b=fs.readFileSync(ogFile);og={width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length};if(og.width!==1200||og.height!==630)errors.push("OG PNG dimensions incorrect");}
 for(const f of ["favicon.svg","favicon.ico","apple-touch-icon.png","site.webmanifest"])if(!fs.existsSync(path.join(root,f)))errors.push("Missing asset "+f);
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);

@@ -1,0 +1,34 @@
+import {spawn,spawnSync} from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import os from "node:os";
+const root=process.cwd(),port=8765,report=path.join(os.tmpdir(),"sayanjali-careers-lighthouse.json");
+const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
+const localBase="http://127.0.0.1:"+port+"/SAYANJALI_NEXUS/";
+const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
+if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found.");
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".json":"application/json"};
+const basePath="/SAYANJALI_NEXUS/";
+const server=http.createServer((req,res)=>{
+ try{
+  const url=new URL(req.url,"http://127.0.0.1"),relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
+  let filePath=relative||"index.html";if(filePath.endsWith("/"))filePath+="index.html";
+  const file=path.resolve(root,filePath);
+  if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end("Not found");return;}const body=path.extname(file)===".html"?Buffer.from(data.toString("utf8").split(site.siteUrl).join(localBase)):data;res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(body);});
+ }catch{res.writeHead(400).end("Bad request");}
+});
+const url="http://127.0.0.1:"+port+basePath+"careers/";
+try{
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",resolve);});
+ const ready=await fetch(url);if(!ready.ok)throw new Error("Careers preview returned HTTP "+ready.status);
+ const args=["--yes","lighthouse",url,"--chrome-path="+chrome.stdout.trim(),"--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage","--preset=desktop","--throttling-method=provided","--max-wait-for-load=20000","--max-wait-for-fcp=30000","--only-categories=performance,accessibility,best-practices,seo","--output=json","--output-path="+report,"--quiet"];
+ const audit=await new Promise((resolve,reject)=>{const child=spawn("npx",args,{stdio:"inherit"});const timer=setTimeout(()=>{child.kill("SIGTERM");reject(new Error("Lighthouse audit exceeded 300 seconds"));},300000);child.once("error",error=>{clearTimeout(timer);reject(error);});child.once("close",(code,signal)=>{clearTimeout(timer);resolve({status:code,signal});});});
+ if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status+" (signal: "+audit.signal+")");
+ const result=JSON.parse(fs.readFileSync(report,"utf8"));
+ const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,Math.round((result.categories[k].score||0)*100)]));
+ console.log("Lighthouse Careers scores:",JSON.stringify(scores));
+ for(const [category,score] of Object.entries(scores))if(score<90)console.error("Target missed:",category,score,"(target 90+)");
+ if(Object.values(scores).some(score=>score<90))process.exitCode=1;
+}finally{await new Promise(resolve=>server.close(resolve));}

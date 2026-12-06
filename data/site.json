@@ -1,7 +1,7 @@
 {
   "siteUrl": "https://shalimoosavi.github.io/SAYANJALI_NEXUS/",
-  "verifiedDate": "2026-11-17",
-  "verificationLabel": "Verified 17 November 2026",
+  "verifiedDate": "2026-12-07",
+  "verificationLabel": "Verified 7 December 2026",
   "company": "SAYANJALI NEXUS PRIVATE LIMITED",
   "heroLocation": "Hyderabad, India",
   "location": "Hyderabad, Telangana, India",
@@ -133,7 +133,7 @@
     },
     "/privacy/": {
       "title": "Privacy Policy | SAYANJALI NEXUS",
-      "description": "Learn how the static SAYANJALI NEXUS website handles visits, email links, contact details, cookies and analytics, and what information it does not store."
+      "description": "Learn how SAYANJALI NEXUS handles website visits and recruitment applications, including CV email delivery, limited duplicate protection and privacy."
     },
     "/terms/": {
       "title": "Terms of Use | SAYANJALI NEXUS",
@@ -142,6 +142,10 @@
     "/security/": {
       "title": "Security and Vulnerability Disclosure | SAYANJALI NEXUS",
       "description": "Learn how to report a security vulnerability to SAYANJALI NEXUS, what technical details to include, and the current scope of security disclosures."
+    },
+    "/careers/": {
+      "title": "Careers | SAYANJALI NEXUS Hyderabad",
+      "description": "Explore careers at SAYANJALI NEXUS in Hyderabad, India. View current remote freelance opportunities and apply online with your CV for consideration."
     }
   }
 }

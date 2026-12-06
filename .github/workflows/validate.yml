@@ -3,13 +3,19 @@ on:
   push:
     branches:
       - build/company-site-v2
+      - main
   pull_request:
     branches:
       - main
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: careers-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -20,6 +26,8 @@ jobs:
           node-version: 22
       - name: Generate pages
         run: node scripts/build.mjs
+      - name: Test Careers form and Apps Script payload handling
+        run: node scripts/test-careers.mjs
       - name: Validate metadata, links, schema and budgets
         run: node scripts/validate.mjs --external
       - name: Install Playwright Chromium
@@ -28,3 +36,16 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
+      - name: Audit Careers with Lighthouse (90+ targets)
+        run: node scripts/lighthouse-careers.mjs
+      - name: Commit generated static pages on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Stage generated site output only. Never stage data/ or source configuration.
+          git add -- ':(glob)**/*.html' ':(top)index.html' ':(top)sitemap.xml' ':(top)robots.txt' ':(top)llms.txt' ':(top)llms-full.txt'
+          if ! git diff --cached --quiet; then
+            git commit -m "build: generate Careers and job pages"
+            git push origin main
+          fi
