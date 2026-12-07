@@ -103,8 +103,8 @@ assert.equal(uncertainForm.submit.disabled,true,"ambiguous delivery must block i
 
 const duplicateForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:false,error:"A recent application from this email address was already received. Please wait before trying again."})}));
 await duplicateForm.handlers.submit({preventDefault(){}});
-assert.match(duplicateForm.status.textContent,/check your inbox/i);
-assert.equal(duplicateForm.submit.disabled,true,"server duplicate guard response must not invite retry");
+assert.doesNotMatch(duplicateForm.status.textContent,/check your inbox|acknowledgement/i,"definite server rejection must not use ambiguous-delivery guidance");
+assert.equal(duplicateForm.submit.disabled,false,"definite server rejection is not an ambiguous network failure");
 
 // Test the real configured production config and generated Careers page.
 const site=readJson("data/site.json");
@@ -112,10 +112,18 @@ const jobs=readJson("data/jobs.json");
 const configuredConfig=readJson("data/careers-config.json");
 assert.match(configuredConfig.appsScriptUrl,/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,"production config must contain a valid Apps Script /exec URL");
 const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url),"utf8");
-assert.match(generated,/Online application submission is configured/i,"configured Careers page must show its live endpoint status");
+assert.match(generated,/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./,"configured Careers page must use the approved form introduction");
+assert.doesNotMatch(generated,/Online applications are not yet available/i,"configured Careers page must not show the offline notice");
+assert.doesNotMatch(generated,/Application status/i,"public Application status section must be removed");
+assert.doesNotMatch(generated,/founder-card|#founder-image/i,"Careers page must not contain founder content or schema");
 assert.match(generated,/id="career-application"/,"configured Careers page must contain the application form");
 assert.match(generated,/careers\.sayanjali@gmail\.com/,"configured Careers page must retain the visible recruitment email fallback");
 assert.match(generated,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":"https:\/\/script\.google\.com\/macros\/s\//,"generated page must pass the configured endpoint to the client form");
+const generatedSchemaStart=generated.indexOf('<script type="application/ld+json">'),generatedSchemaEnd=generated.indexOf("</script>",generatedSchemaStart);
+const generatedGraph=JSON.parse(generated.slice(generatedSchemaStart+'<script type="application/ld+json">'.length,generatedSchemaEnd))["@graph"];
+assert.equal(generatedGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"Careers schema must not include Person or ImageObject nodes");
+const careersOrganization=generatedGraph.find(x=>x["@type"]==="Organization");
+assert.equal(careersOrganization.founder?.["@id"],site.siteUrl+"#person-syed-ali-hasan-moosavi","Careers Organization must retain the shared founder reference without embedding a Person node");
 
 // Build an unconfigured Careers page in an isolated temporary directory.
 // The checked-in production config is read-only and is never changed by this test.
@@ -128,11 +136,19 @@ try {
  });
  const offlineHtml=offlinePages["/careers/"];
  assert.ok(offlineHtml,"offline Careers page should be generated");
+ assert.match(offlineHtml,/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./,"unconfigured Careers page must use the approved form introduction");
  assert.match(offlineHtml,/Online applications are not yet available/i);
+ assert.doesNotMatch(offlineHtml,/Application status/i);
+ assert.doesNotMatch(offlineHtml,/founder-card|#founder-image/i);
  assert.match(offlineHtml,/careers\.sayanjali@gmail\.com/,"offline page must retain the recruitment email fallback");
  assert.match(offlineHtml,/<form[^>]*id="career-application"[^>]*hidden/i,"offline form must remain hidden until its client guard initializes");
  assert.match(offlineHtml,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":""\}/,"offline page must not contain a configured endpoint");
  assert.doesNotMatch(offlineHtml,/Online application submission is configured/i);
+ const offlineMarker='<script type="application/ld+json">',offlineSchemaStart=offlineHtml.indexOf(offlineMarker),offlineSchemaEnd=offlineHtml.indexOf("</script>",offlineSchemaStart);
+ const offlineGraph=JSON.parse(offlineHtml.slice(offlineSchemaStart+offlineMarker.length,offlineSchemaEnd))["@graph"];
+ assert.equal(offlineGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"unconfigured Careers schema must not include founder nodes");
+ const offlineOrganization=offlineGraph.find(x=>x["@type"]==="Organization");
+ assert.equal(offlineOrganization.founder?.["@id"],site.siteUrl+"#person-syed-ali-hasan-moosavi","unconfigured Careers Organization must retain the shared founder reference");
  fs.mkdirSync(path.join(tempDir,"careers"),{recursive:true});
  fs.writeFileSync(path.join(tempDir,"careers","index.html"),offlineHtml);
  assert.ok(fs.existsSync(path.join(tempDir,"careers","index.html")),"offline build output should exist only in the temporary directory");
