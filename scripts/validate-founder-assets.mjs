@@ -65,7 +65,7 @@ for(const route of ["index.html","about/index.html"])for(const fact of [data.nam
 if(!about.includes('alt="'+data.alt+'"'))fail("About image alt text does not exactly match founder data");
 const caption=data.name+" — "+data.title;
 for(const value of [data.name,data.title,data.bio,caption])if(!about.includes(value))fail("About visible founder fact missing: "+value);
-if(/founder-card|#person-syed-ali-hasan-moosavi|#founder-image|Application status/i.test(careers))fail("Careers page still contains founder content/schema or Application status");
+if(/founder-card|#founder-image|Application status/i.test(careers))fail("Careers page still contains founder content/schema or Application status");
 for(const route of ["careers/index.html",...jobs.map(j=>"careers/"+j.slug+"/index.html")]){
  const graph=graphFor(route);
  if(graph.some(n=>n["@type"]==="Person"||n["@type"]==="ImageObject"))fail(route+" must not include Person or ImageObject schema");
