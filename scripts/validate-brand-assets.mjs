@@ -23,7 +23,7 @@ check(manifest.images.length===expected.size+2,"Brand manifest must contain all 
 const seen=new Set();
 for(const item of manifest.images){
   seen.add(item.key);
-  const rel=item.filename.replace(/^\\//,""),file=path.join(root,rel);
+  const rel=item.filename.replace(/^\//,""),file=path.join(root,rel);
   if(!fs.existsSync(file)){fail.push("Missing brand output: "+item.filename);continue;}
   const bytes=fs.readFileSync(file);
   check(bytes.length===item.bytes,"Manifest byte count mismatch: "+item.filename);
@@ -66,7 +66,7 @@ for(const [size,src] of [[192,"assets/brand/sayanjali-nexus-mark-icon-192.png"],
   check(!!item,"site.webmanifest missing "+size+"x"+size+" PNG icon");
 }
 if(manifest.svg?.included){
-  const svgPath=path.join(root,manifest.svg.filename.replace(/^\\//,""));
+  const svgPath=path.join(root,manifest.svg.filename.replace(/^\//,""));
   check(fs.existsSync(svgPath),"Optimized mark SVG missing");
   if(fs.existsSync(svgPath)){
     const svg=fs.readFileSync(svgPath);
