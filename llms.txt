@@ -15,6 +15,12 @@
 - Location: Hyderabad, Telangana, India
 - Tagline: The Giver
 - Website: https://shalimoosavi.github.io/SAYANJALI_NEXUS/
+- Brand logo: https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-logo-full-512.png
+- Brand emblem: https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-mark-512.png
+
+## Brand assets
+- Full logo: https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-logo-full-512.png
+- Emblem: https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-mark-512.png
 
 ## Products
 - NexusIntel AI: A multi-tenant SaaS foundation for CRM, organization management, subscriptions, role-based access control and executive intelligence. https://shalimoosavi.github.io/SAYANJALI_NEXUS/products/nexusintel-ai/

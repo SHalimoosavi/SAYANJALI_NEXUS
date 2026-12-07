@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/process-brand-assets.mjs",
+  "source": {
+    "full": {
+      "filename": "source-assets/sayanjali-nexus-logo-full.png",
+      "width": 1083,
+      "height": 1226,
+      "hasAlpha": true,
+      "sha256": "b543d510c3eb47afc60f32ea247e3556bc098bd300b8ba8ab93478a9f4a7b3b2"
+    },
+    "mark": {
+      "filename": "source-assets/sayanjali-nexus-mark.png",
+      "width": 852,
+      "height": 870,
+      "hasAlpha": true,
+      "sha256": "f53ef528d0d396322c91f4785c8a0bed696406feb3e48e09dac0219f509c9428"
+    },
+    "openGraph": {
+      "filename": "source-assets/sayanjali-nexus-og-1200x630.png",
+      "width": 1200,
+      "height": 630,
+      "sha256": "104858fe2f7ea022d726be88cb404772f9f712f1db99aedb2bd044092b15ce9a"
+    }
+  },
+  "images": [
+    {
+      "key": "full-512-png",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 580,
+      "bytes": 83690,
+      "sha256": "7db351fffc1360be0b84508ef558d70e3744e5c090289e2676e76333792319a5"
+    },
+    {
+      "key": "full-512-webp",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-512.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 580,
+      "bytes": 98452,
+      "sha256": "5fdfdaa60ed73ee42e5ea61b867982260abdecd1443397579aa631d0f0b626c6"
+    },
+    {
+      "key": "full-256-png",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-256.png",
+      "format": "png",
+      "width": 256,
+      "height": 290,
+      "bytes": 29110,
+      "sha256": "6ad153a546056f01f312c8a40174534ebf91ac8f991e9baef0790e2821b5958c"
+    },
+    {
+      "key": "full-256-webp",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-256.webp",
+      "format": "webp",
+      "width": 256,
+      "height": 290,
+      "bytes": 41830,
+      "sha256": "b002ed597f3fce6de29f1703e7037b093d8d7b5993d3b8079fb9ab95841d3fb2"
+    },
+    {
+      "key": "full-112-png",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-112.png",
+      "format": "png",
+      "width": 112,
+      "height": 127,
+      "bytes": 8615,
+      "sha256": "1a67c610aec3e87f07be4babda6e12f14dbebefc1d007621d37300cdc5bc43cd"
+    },
+    {
+      "key": "full-112-webp",
+      "filename": "/assets/brand/sayanjali-nexus-logo-full-112.webp",
+      "format": "webp",
+      "width": 112,
+      "height": 127,
+      "bytes": 13354,
+      "sha256": "cce241d5c960d03b7531b71015a45c3e5abfd8e1ab8d659a69838a41570e3b2e"
+    },
+    {
+      "key": "mark-512-png",
+      "filename": "/assets/brand/sayanjali-nexus-mark-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 523,
+      "bytes": 99008,
+      "sha256": "cfe7ba66c89f640761a982def6c8c17b6af82061dc96be91f6081d333c5ca8c1"
+    },
+    {
+      "key": "mark-512-webp",
+      "filename": "/assets/brand/sayanjali-nexus-mark-512.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 523,
+      "bytes": 91294,
+      "sha256": "9910b12eff671a0406c11ad9464655e7785b97f28b48904ca380f85a02addc69"
+    },
+    {
+      "key": "mark-256-png",
+      "filename": "/assets/brand/sayanjali-nexus-mark-256.png",
+      "format": "png",
+      "width": 256,
+      "height": 261,
+      "bytes": 31689,
+      "sha256": "3c06766842f72512fc0ae1fce494a940e51a084c5dbe30433727403166cc0f3c"
+    },
+    {
+      "key": "mark-256-webp",
+      "filename": "/assets/brand/sayanjali-nexus-mark-256.webp",
+      "format": "webp",
+      "width": 256,
+      "height": 261,
+      "bytes": 38344,
+      "sha256": "88b9c5959df75d36c2730967e6da1465271674b4f56d9a3ab011344e9cd6cd55"
+    },
+    {
+      "key": "mark-112-png",
+      "filename": "/assets/brand/sayanjali-nexus-mark-112.png",
+      "format": "png",
+      "width": 112,
+      "height": 114,
+      "bytes": 8961,
+      "sha256": "88bec66caea5b79d8607dd0f904b4d59df4224d4ea6f47dc176531e7fdab0763"
+    },
+    {
+      "key": "mark-112-webp",
+      "filename": "/assets/brand/sayanjali-nexus-mark-112.webp",
+      "format": "webp",
+      "width": 112,
+      "height": 114,
+      "bytes": 12676,
+      "sha256": "f7a69831acf346912b9830e0977a1ab20acd2281db10512b2081dafd6b81a2f0"
+    },
+    {
+      "key": "mark-icon-192",
+      "filename": "/assets/brand/sayanjali-nexus-mark-icon-192.png",
+      "format": "png",
+      "width": 192,
+      "height": 192,
+      "bytes": 19792,
+      "sha256": "710017314592d69dc2c7db35b616c22dc801c16bf48810d7cbba7a7197ca4206"
+    },
+    {
+      "key": "mark-icon-512",
+      "filename": "/assets/brand/sayanjali-nexus-mark-icon-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "bytes": 96628,
+      "sha256": "67a83b7a4601b3d1442d88bcb9e8e399d47ca6bd687cd751078e7ee18bb44fe3"
+    },
+    {
+      "key": "apple-touch-icon",
+      "filename": "/apple-touch-icon.png",
+      "format": "png",
+      "width": 180,
+      "height": 180,
+      "bytes": 28137,
+      "sha256": "bce99f1d15662236db166cdbc43e269f39edda1e356c78d5cfc91d65fb49c5e2"
+    },
+    {
+      "key": "favicon-ico",
+      "filename": "/favicon.ico",
+      "format": "ico",
+      "width": 48,
+      "height": 48,
+      "frames": [
+        16,
+        32,
+        48
+      ],
+      "bytes": 6126,
+      "sha256": "eca540deaef9160fc1ef046c307db57b98cb7a4d443bc3d2065c775e221cd37f"
+    },
+    {
+      "key": "open-graph",
+      "filename": "/assets/brand/sayanjali-nexus-og-1200x630.png",
+      "format": "png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 248425,
+      "sha256": "104858fe2f7ea022d726be88cb404772f9f712f1db99aedb2bd044092b15ce9a",
+      "sourceSha256": "104858fe2f7ea022d726be88cb404772f9f712f1db99aedb2bd044092b15ce9a",
+      "copiedUnchanged": true,
+      "metadata": {
+        "exif": false,
+        "iptc": false,
+        "xmp": false
+      }
+    }
+  ],
+  "svg": {
+    "included": false,
+    "reason": "SVGO output is 165262 bytes, above the 40 KB publishing limit.",
+    "optimizedBytes": 165262
+  }
+}
