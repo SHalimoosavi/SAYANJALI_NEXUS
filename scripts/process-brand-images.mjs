@@ -64,7 +64,8 @@ for(const size of [192,512]){
 const appleMark=await sharp(mark).resize(140,140,{fit:"contain",background:{r:255,g:255,b:255,alpha:0},withoutEnlargement:true}).png().toBuffer();
 const apple=await sharp({create:{width:180,height:180,channels:3,background:"#ffffff"}}).composite([{input:appleMark,left:20,top:20}]).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
 await writeImage("apple-touch-icon","/apple-touch-icon.png",apple,"png",180,180,false);
-const ico=await pngToIco([16,32,48].map(async size=>iconPng(size)));
+const icoFrames=await Promise.all([16,32,48].map(size=>iconPng(size)));
+const ico=await pngToIco(icoFrames);
 const icoBytes=Buffer.from(ico);
 if(icoBytes.length>=maxBytes||icoBytes.readUInt16LE(0)!==0||icoBytes.readUInt16LE(2)!==1||icoBytes.readUInt16LE(4)!==3)throw new Error("favicon.ico must be a valid three-frame ICO under 150 KB");
 const icoPath=path.join(root,"favicon.ico");fs.writeFileSync(icoPath,icoBytes);generated.add(icoPath);
