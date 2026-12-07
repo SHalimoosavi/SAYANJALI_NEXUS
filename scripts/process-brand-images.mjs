@@ -44,7 +44,8 @@ async function makeLogo(prefix,source,sourceMeta){
  for(const width of [512,256,112]){
   const resized=await sharp(source).resize({width,fit:"inside",withoutEnlargement:true,kernel:"lanczos3"}).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
   const meta=await sharp(resized).metadata();
-  if(meta.width!==width||meta.height>width)throw new Error(prefix+" "+width+" px resize dimensions are invalid");
+  const expectedHeight=Math.round(sourceMeta.height*width/sourceMeta.width);
+  if(meta.width!==width||Math.abs(meta.height-expectedHeight)>1)throw new Error(prefix+" "+width+" px resize dimensions are invalid: "+meta.width+"x"+meta.height+" expected "+width+"x"+expectedHeight);
   const stem=prefix==="full"?"sayanjali-nexus-logo-full":"sayanjali-nexus-mark";
   await writeImage(prefix+"-"+width+"-png","/assets/brand/"+stem+"-"+width+".png",resized,"png",meta.width,meta.height,true);
   const webp=await sharp(source).resize({width,fit:"inside",withoutEnlargement:true,kernel:"lanczos3"}).webp({quality:88,effort:6,alphaQuality:100}).toBuffer();
