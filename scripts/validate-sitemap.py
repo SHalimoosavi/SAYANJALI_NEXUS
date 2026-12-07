@@ -18,7 +18,7 @@ if about.findtext("sm:lastmod", namespaces=ns) != site["verifiedDate"]:
     raise SystemExit("About sitemap lastmod does not match site verifiedDate")
 images = about.findall("image:image", ns)
 if len(images) < 3:
-    raise SystemExit("Expected square, wide and Open Graph founder image entries")
+    raise SystemExit("Expected 507px square, 400px square and Open Graph founder image entries")
 for image in images:
     loc = image.findtext("image:loc", namespaces=ns)
     if not loc or not loc.startswith("https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/img/"):
