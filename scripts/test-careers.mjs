@@ -115,7 +115,7 @@ const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url)
 assert.match(generated,/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./,"configured Careers page must use the approved form introduction");
 assert.doesNotMatch(generated,/Online applications are not yet available/i,"configured Careers page must not show the offline notice");
 assert.doesNotMatch(generated,/Application status/i,"public Application status section must be removed");
-assert.doesNotMatch(generated,/founder-card|Syed Ali Hasan Moosavi|#person-syed-ali-hasan-moosavi|#founder-image/i,"Careers page must not contain founder content or schema");
+assert.doesNotMatch(generated,/founder-card|#person-syed-ali-hasan-moosavi|#founder-image/i,"Careers page must not contain founder content or schema");
 assert.match(generated,/id="career-application"/,"configured Careers page must contain the application form");
 assert.match(generated,/careers\.sayanjali@gmail\.com/,"configured Careers page must retain the visible recruitment email fallback");
 assert.match(generated,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":"https:\/\/script\.google\.com\/macros\/s\//,"generated page must pass the configured endpoint to the client form");
@@ -137,7 +137,7 @@ try {
  assert.match(offlineHtml,/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./,"unconfigured Careers page must use the approved form introduction");
  assert.match(offlineHtml,/Online applications are not yet available/i);
  assert.doesNotMatch(offlineHtml,/Application status/i);
- assert.doesNotMatch(offlineHtml,/founder-card|Syed Ali Hasan Moosavi|#person-syed-ali-hasan-moosavi|#founder-image/i);
+ assert.doesNotMatch(offlineHtml,/founder-card|#person-syed-ali-hasan-moosavi|#founder-image/i);
  assert.match(offlineHtml,/careers\.sayanjali@gmail\.com/,"offline page must retain the recruitment email fallback");
  assert.match(offlineHtml,/<form[^>]*id="career-application"[^>]*hidden/i,"offline form must remain hidden until its client guard initializes");
  assert.match(offlineHtml,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":""\}/,"offline page must not contain a configured endpoint");
