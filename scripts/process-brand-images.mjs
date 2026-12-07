@@ -42,7 +42,7 @@ async function writeImage(key,filename,bytes,format,width,height,sourceHasAlpha=
 }
 async function makeLogo(prefix,source,sourceMeta){
  for(const width of [512,256,112]){
-  const resized=await sharp(source).resize({width,fit:"inside",withoutEnlargement:true,kernel:"lanczos3"}).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
+  const resized=await sharp(source).resize({width,fit:"inside",withoutEnlargement:true,kernel:"lanczos3"}).png({palette:true,quality:90,effort:10,dither:0}).toBuffer();
   const meta=await sharp(resized).metadata();
   const expectedHeight=Math.round(sourceMeta.height*width/sourceMeta.width);
   if(meta.width!==width||Math.abs(meta.height-expectedHeight)>1)throw new Error(prefix+" "+width+" px resize dimensions are invalid: "+meta.width+"x"+meta.height+" expected "+width+"x"+expectedHeight);
@@ -56,14 +56,14 @@ async function makeLogo(prefix,source,sourceMeta){
 await makeLogo("full",full,fullMeta);
 await makeLogo("mark",mark,markMeta);
 async function iconPng(size){
- return sharp(mark).resize(size,size,{fit:"contain",background:{r:0,g:0,b:0,alpha:0},withoutEnlargement:true}).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
+ return sharp(mark).resize(size,size,{fit:"contain",background:{r:0,g:0,b:0,alpha:0},withoutEnlargement:true}).png({palette:true,quality:90,effort:10,dither:0}).toBuffer();
 }
 for(const size of [192,512]){
  const bytes=await iconPng(size);
  await writeImage("mark-icon-"+size,"/assets/brand/sayanjali-nexus-mark-icon-"+size+".png",bytes,"png",size,size,true);
 }
 const appleMark=await sharp(mark).resize(140,140,{fit:"contain",background:{r:255,g:255,b:255,alpha:0},withoutEnlargement:true}).png().toBuffer();
-const apple=await sharp({create:{width:180,height:180,channels:3,background:"#ffffff"}}).composite([{input:appleMark,left:20,top:20}]).png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
+const apple=await sharp({create:{width:180,height:180,channels:3,background:"#ffffff"}}).composite([{input:appleMark,left:20,top:20}]).png({palette:true,quality:90,effort:10,dither:0}).toBuffer();
 await writeImage("apple-touch-icon","/apple-touch-icon.png",apple,"png",180,180,false);
 const icoFrames=await Promise.all([16,32,48].map(size=>iconPng(size)));
 const ico=await pngToIco(icoFrames);
