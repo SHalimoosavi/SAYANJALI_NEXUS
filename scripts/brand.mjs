@@ -17,7 +17,7 @@ export function brandLockup(siteUrl,manifest){
 export function brandIconLinks(siteUrl,manifest){
   const mark=brandImage(manifest,"mark-icon-192");
   const parts=[];
-  if(manifest.svg?.included)parts.push('<link rel="icon" href="'+siteUrl+manifest.svg.filename.replace(/^\\//,"")+'" type="image/svg+xml">');
+  if(manifest.svg?.included)parts.push('<link rel="icon" href="'+siteUrl+manifest.svg.filename.replace("/","") + '" type="image/svg+xml">');
   parts.push('<link rel="icon" href="'+siteUrl+'favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">');
   parts.push('<link rel="icon" href="'+siteUrl+mark.filename.replace(/^\//,"")+'" type="image/png" sizes="192x192">');
   parts.push('<link rel="apple-touch-icon" href="'+siteUrl+'apple-touch-icon.png" sizes="180x180">');
