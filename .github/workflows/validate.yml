@@ -6,6 +6,7 @@ on:
       - build/company-site-v2
       - main
       - careers-founder-photo-polish
+      - brand-logo-favicon
   pull_request:
     branches:
       - main
@@ -16,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish'
+    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/brand-logo-favicon'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,10 +34,14 @@ jobs:
         run: npm ci
       - name: Process founder image
         run: node scripts/process-founder-image.mjs
+      - name: Process supplied brand logo and favicon assets
+        run: node scripts/process-brand-assets.mjs
       - name: Generate static pages
         run: node scripts/build.mjs
       - name: Validate founder image assets and entity data
         run: node scripts/validate-founder-assets.mjs
+      - name: Validate brand image and favicon assets
+        run: node scripts/validate-brand-assets.mjs
       - name: Validate image sitemap XML
         run: python3 scripts/validate-sitemap.py
       - name: Verify Pages artifact excludes the source image
@@ -64,13 +69,15 @@ jobs:
         run: node scripts/lighthouse-careers.mjs
       - name: Audit About with Lighthouse
         run: node scripts/lighthouse-founder.mjs
-      - name: Commit generated image assets, lockfile and static pages to feature branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/careers-founder-photo-polish'
+      - name: Audit homepage with Lighthouse
+        run: node scripts/lighthouse-home.mjs
+      - name: Commit generated brand assets, lockfile and static pages to feature branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/brand-logo-favicon'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- ':(glob)**/*.html' ':(top)index.html' package-lock.json assets/img sitemap.xml robots.txt llms.txt llms-full.txt
+          git add -- ':(glob)**/*.html' ':(top)index.html' package-lock.json assets/img assets/brand sitemap.xml robots.txt llms.txt llms-full.txt favicon.svg favicon.ico apple-touch-icon.png site.webmanifest
           if ! git diff --cached --quiet; then
-            git commit -m "build: generate founder images and Careers pages"
-            git push origin careers-founder-photo-polish
+            git commit -m "build: generate brand assets and static pages"
+            git push origin brand-logo-favicon
           fi
