@@ -1,6 +1,7 @@
 {
-  "schemaVersion": 1,
-  "generatedBy": "scripts/process-brand-assets.mjs",
+  "schemaVersion": 2,
+  "generatedBy": "scripts/process-brand-images.mjs",
+  "maxBytes": 153600,
   "source": {
     "full": {
       "filename": "source-assets/sayanjali-nexus-logo-full.png",
@@ -30,8 +31,8 @@
       "format": "png",
       "width": 512,
       "height": 580,
-      "bytes": 83690,
-      "sha256": "7db351fffc1360be0b84508ef558d70e3744e5c090289e2676e76333792319a5"
+      "bytes": 72062,
+      "sha256": "bfb3f4908404270bfb46ad25c4c1c298311573103efb3ca679b9406883885389"
     },
     {
       "key": "full-512-webp",
@@ -39,8 +40,8 @@
       "format": "webp",
       "width": 512,
       "height": 580,
-      "bytes": 98452,
-      "sha256": "5fdfdaa60ed73ee42e5ea61b867982260abdecd1443397579aa631d0f0b626c6"
+      "bytes": 92904,
+      "sha256": "1770697a7edaa5ba0a4fde4d3ca825400204cc20afdb860dd92d3eb1cd74bbfa"
     },
     {
       "key": "full-256-png",
@@ -48,8 +49,8 @@
       "format": "png",
       "width": 256,
       "height": 290,
-      "bytes": 29110,
-      "sha256": "6ad153a546056f01f312c8a40174534ebf91ac8f991e9baef0790e2821b5958c"
+      "bytes": 25448,
+      "sha256": "95951a7066d64c6bb70e55ab6d0b65d06c5789c07182b2e7a12337a4b7233c5e"
     },
     {
       "key": "full-256-webp",
@@ -57,8 +58,8 @@
       "format": "webp",
       "width": 256,
       "height": 290,
-      "bytes": 41830,
-      "sha256": "b002ed597f3fce6de29f1703e7037b093d8d7b5993d3b8079fb9ab95841d3fb2"
+      "bytes": 39512,
+      "sha256": "9ca929caad394da881177331bcadd972f55d3fbedcdb3cd65ce4a701cca6d150"
     },
     {
       "key": "full-112-png",
@@ -66,8 +67,8 @@
       "format": "png",
       "width": 112,
       "height": 127,
-      "bytes": 8615,
-      "sha256": "1a67c610aec3e87f07be4babda6e12f14dbebefc1d007621d37300cdc5bc43cd"
+      "bytes": 8061,
+      "sha256": "94bcd4ead95d8a5f78830ef48fd6a4970e24636d55f0c96990b547ed17514d13"
     },
     {
       "key": "full-112-webp",
@@ -75,8 +76,8 @@
       "format": "webp",
       "width": 112,
       "height": 127,
-      "bytes": 13354,
-      "sha256": "cce241d5c960d03b7531b71015a45c3e5abfd8e1ab8d659a69838a41570e3b2e"
+      "bytes": 12316,
+      "sha256": "260ae8972aa5d82ebec418435ed6cae70596f2759fa6503764d532c068518e9d"
     },
     {
       "key": "mark-512-png",
@@ -84,8 +85,8 @@
       "format": "png",
       "width": 512,
       "height": 523,
-      "bytes": 99008,
-      "sha256": "cfe7ba66c89f640761a982def6c8c17b6af82061dc96be91f6081d333c5ca8c1"
+      "bytes": 86920,
+      "sha256": "378028ffd88237eadeab41da6002b18063b4a82217edefef402b7f6a3ebcd404"
     },
     {
       "key": "mark-512-webp",
@@ -93,8 +94,8 @@
       "format": "webp",
       "width": 512,
       "height": 523,
-      "bytes": 91294,
-      "sha256": "9910b12eff671a0406c11ad9464655e7785b97f28b48904ca380f85a02addc69"
+      "bytes": 84682,
+      "sha256": "7b5719673439879a8df5cb880d249e43b8d2077e6c58848cc599cb1a6b9b4925"
     },
     {
       "key": "mark-256-png",
@@ -102,8 +103,8 @@
       "format": "png",
       "width": 256,
       "height": 261,
-      "bytes": 31689,
-      "sha256": "3c06766842f72512fc0ae1fce494a940e51a084c5dbe30433727403166cc0f3c"
+      "bytes": 28771,
+      "sha256": "a2447d46fe90e6bf4b533a162c18bddb331cafd6443e3a75a89fae204c8611d7"
     },
     {
       "key": "mark-256-webp",
@@ -111,8 +112,8 @@
       "format": "webp",
       "width": 256,
       "height": 261,
-      "bytes": 38344,
-      "sha256": "88b9c5959df75d36c2730967e6da1465271674b4f56d9a3ab011344e9cd6cd55"
+      "bytes": 35804,
+      "sha256": "097e0efffe14275cd682aa5709a58d6c1574f6642e62467c49e02f0385770fe1"
     },
     {
       "key": "mark-112-png",
@@ -120,8 +121,8 @@
       "format": "png",
       "width": 112,
       "height": 114,
-      "bytes": 8961,
-      "sha256": "88bec66caea5b79d8607dd0f904b4d59df4224d4ea6f47dc176531e7fdab0763"
+      "bytes": 8418,
+      "sha256": "03563746d54562fb6712531654b5d3c131de063a417f13f4a01f1c9e97fd612c"
     },
     {
       "key": "mark-112-webp",
@@ -129,8 +130,8 @@
       "format": "webp",
       "width": 112,
       "height": 114,
-      "bytes": 12676,
-      "sha256": "f7a69831acf346912b9830e0977a1ab20acd2281db10512b2081dafd6b81a2f0"
+      "bytes": 11738,
+      "sha256": "bf9aca8babd4a29daa92c38af8efe0f7156f7b62b1e552acd6538ed5978f43eb"
     },
     {
       "key": "mark-icon-192",
@@ -138,8 +139,8 @@
       "format": "png",
       "width": 192,
       "height": 192,
-      "bytes": 19792,
-      "sha256": "710017314592d69dc2c7db35b616c22dc801c16bf48810d7cbba7a7197ca4206"
+      "bytes": 18342,
+      "sha256": "5e3024fa7887b197472e69d8129f8ce72ec0134bf45576e45b9cc5c8b34417e7"
     },
     {
       "key": "mark-icon-512",
@@ -147,8 +148,8 @@
       "format": "png",
       "width": 512,
       "height": 512,
-      "bytes": 96628,
-      "sha256": "67a83b7a4601b3d1442d88bcb9e8e399d47ca6bd687cd751078e7ee18bb44fe3"
+      "bytes": 84362,
+      "sha256": "9bae7d6a79e5b3c702e32dbef0bcf52509604425e1f4d7b80c75255ee86d4747"
     },
     {
       "key": "apple-touch-icon",
@@ -156,8 +157,8 @@
       "format": "png",
       "width": 180,
       "height": 180,
-      "bytes": 28137,
-      "sha256": "bce99f1d15662236db166cdbc43e269f39edda1e356c78d5cfc91d65fb49c5e2"
+      "bytes": 9759,
+      "sha256": "bd4e57c1fef05b3993b508706cdbf29620d151873c3c047ddfa14bd964adb94e"
     },
     {
       "key": "favicon-ico",
@@ -170,8 +171,8 @@
         32,
         48
       ],
-      "bytes": 6126,
-      "sha256": "eca540deaef9160fc1ef046c307db57b98cb7a4d443bc3d2065c775e221cd37f"
+      "bytes": 15086,
+      "sha256": "a88e402e2d0eb72ae48da44d72bb8eda43293ec06a25d551b111cac8be7c02d2"
     },
     {
       "key": "open-graph",
@@ -182,17 +183,19 @@
       "bytes": 248425,
       "sha256": "104858fe2f7ea022d726be88cb404772f9f712f1db99aedb2bd044092b15ce9a",
       "sourceSha256": "104858fe2f7ea022d726be88cb404772f9f712f1db99aedb2bd044092b15ce9a",
-      "copiedUnchanged": true,
-      "metadata": {
-        "exif": false,
-        "iptc": false,
-        "xmp": false
-      }
+      "copiedUnchanged": true
     }
   ],
   "svg": {
     "included": false,
-    "reason": "SVGO output is 165262 bytes, above the 40 KB publishing limit.",
-    "optimizedBytes": 165262
+    "filename": null,
+    "optimizedBytes": 165253,
+    "renderedWidth": 1704,
+    "renderedHeight": 1740,
+    "reason": "SVGO output exceeds the 40 KB publishing limit; source remains in source-assets/ and is not shipped."
+  },
+  "excluded": {
+    "tracedLogoSvg": "source-assets/sayanjali-nexus-logo.svg",
+    "reason": "The traced full-logo SVG is never shipped."
   }
 }
