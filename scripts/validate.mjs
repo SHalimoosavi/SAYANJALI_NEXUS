@@ -3,9 +3,13 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),"utf8"));
-const site=read("data/site.json"),products=read("data/products.json"),verticals=read("data/verticals.json"),repoData=read("data/repos.json"),jobs=read("data/jobs.json");
+const site=read("data/site.json"),products=read("data/products.json"),verticals=read("data/verticals.json"),repoData=read("data/repos.json"),jobs=read("data/jobs.json"),brandManifest=read("assets/brand/brand-image-manifest.json"),founderManifest=read("assets/img/founder-image-manifest.json");
 const routes=[...Object.keys(site.pageMeta),...products.map(p=>"/products/"+p.slug+"/"),...jobs.map(j=>"/careers/"+j.slug+"/")];
 const abs=p=>site.siteUrl+p.replace(/^\//,"");
+const brandItem=key=>brandManifest.images.find(x=>x.key===key);
+const brandOgUrl=abs(brandItem("open-graph").filename);
+const aboutOgUrl=abs(founderManifest.images.find(x=>x.key==="og-1200x630-jpeg").filename);
+let canonicalOrganization=null;
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const fileFor=p=>path.join(root,p==="/"?"index.html":p.slice(1)+"index.html");
 const errors=[],external=new Set(),inbound=new Map(routes.map(p=>[p,0])),titles=new Set(),descriptions=new Set();
@@ -25,6 +29,16 @@ for(const route of routes){
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
+ const expectedOg=route==="/about/"?aboutOgUrl:brandOgUrl;
+ const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
+ const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
+ if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
+ if(twitterValue!==expectedOg)errors.push(route+" twitter:image does not use the approved brand/default image");
+ if(!html.includes('<link rel="apple-touch-icon" href="'+abs("/apple-touch-icon.png")+'" sizes="180x180">'))errors.push(route+" Apple touch icon link mismatch");
+ if(!html.includes('<link rel="manifest" href="'+abs("/site.webmanifest")+'">'))errors.push(route+" web manifest link mismatch");
+ if(!html.includes('<link rel="icon" href="'+abs("/favicon.ico")+'" sizes="16x16 32x32 48x48" type="image/x-icon">'))errors.push(route+" favicon.ico link mismatch");
+ if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
+ if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
  if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(!html.includes('hreflang="en-IN"'))errors.push(route+" hreflang missing");
  if(!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 7 December 2026"))errors.push(route+" visible update date missing");
@@ -32,13 +46,36 @@ for(const route of routes){
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
- const imgTags=[...html.matchAll(/<img[^>]*>/gi)];for(const img of imgTags)if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
+ const imgTags=[...html.matchAll(/<img\b[^>]*>/gi)];
+ for(const img of imgTags){
+  if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
+  if(!/\balt="[^"]+"/i.test(img[0]))errors.push(route+" image missing non-empty alt text");
+  const src=(img[0].match(/\bsrc="([^"]+)"/i)||[])[1];
+  if(src){try{const u=new URL(src,site.siteUrl);if(u.origin===new URL(site.siteUrl).origin){const basePath=new URL(site.siteUrl).pathname;const rel=u.pathname.slice(basePath.length);if(!fs.existsSync(path.join(root,rel)))errors.push(route+" image URL missing from built output: "+src);}}catch{errors.push(route+" invalid image URL: "+src);}}
+ }
+ const lockups=imgTags.filter(m=>m[0].includes('class="brand-mark"'));
+ const mark=brandItem("mark-112-webp");
+ if(lockups.length!==2)errors.push(route+" must have header and footer emblem images");
+ for(const item of lockups){if(!item[0].includes('src="'+abs(mark.filename)+'"')||!item[0].includes('width="'+mark.width+'"')||!item[0].includes('height="'+mark.height+'"')||!item[0].includes('alt="SAYANJALI NEXUS deer and leaves emblem"')||item[0].includes('loading="lazy"'))errors.push(route+" brand lockup image attributes mismatch");}
+ if(route==="/about/"&&!html.includes('alt="SAYANJALI NEXUS PRIVATE LIMITED full logo"'))errors.push("About page full logo card missing");
+ if(route!=="/about/"&&html.includes('alt="SAYANJALI NEXUS PRIVATE LIMITED full logo"'))errors.push(route+" full logo must be restricted to light About card");
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
+  const organization=graph.find(x=>x["@type"]==="Organization");
+  if(!organization)errors.push(route+" Organization schema missing");
+  else{
+   const logo=organization.logo,expectedLogo=brandItem("full-512-png"),logoUrl=abs(expectedLogo.filename);
+   if(logo?.["@type"]!=="ImageObject")errors.push(route+" Organization.logo must be an ImageObject");
+   if(logo?.contentUrl!==logoUrl||logo?.url!==logoUrl||logo?.width!==expectedLogo.width||logo?.height!==expectedLogo.height)errors.push(route+" Organization.logo URL or dimensions mismatch");
+   if(JSON.stringify(organization.image)!==JSON.stringify(logo))errors.push(route+" Organization.image must match Organization.logo");
+   if(JSON.stringify(organization.sameAs)!==JSON.stringify([site.external.github]))errors.push(route+" Organization.sameAs must contain only the verified GitHub profile");
+   if(canonicalOrganization===null)canonicalOrganization=JSON.stringify(organization);
+   else if(JSON.stringify(organization)!==canonicalOrganization)errors.push(route+" Organization entity facts differ from other pages");
+  }
  if(route.startsWith("/careers/")){if(graph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"))errors.push(route+" must not include Person or ImageObject schema");if(/founder-card|Application status/i.test(html))errors.push(route+" contains removed founder card or Application status section");if(!html.includes("Complete the form below and attach your CV (PDF, DOC or DOCX, up to 5 MB).")&&route==="/careers/")errors.push("Careers form introduction mismatch");if(route==="/careers/"&&!html.includes("If online submission is unavailable"))errors.push("Careers email fallback line missing");}
- if(route.startsWith("/careers/")&&route!=="/careers/"){const jobNode=graph.find(x=>x["@type"]==="JobPosting");if(!jobNode)errors.push(route+" JobPosting schema missing");else{for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(!jobNode[key])errors.push(route+" JobPosting missing "+key);if(jobNode.validThrough&&Date.parse(jobNode.validThrough+"T23:59:59Z")<Date.now())errors.push(route+" JobPosting is expired");if(jobNode.baseSalary)errors.push(route+" must not publish an unverified baseSalary");}}
-const defined=new Set(graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>x["@id"]));
+ if(route.startsWith("/careers/")&&route!=="/careers/"){const jobNode=graph.find(x=>x["@type"]==="JobPosting");if(!jobNode)errors.push(route+" JobPosting schema missing");else{for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(!jobNode[key])errors.push(route+" JobPosting missing "+key);if(jobNode.validThrough&&Date.parse(jobNode.validThrough+"T23:59:59Z")<Date.now())errors.push(route+" JobPosting is expired");if(jobNode.baseSalary)errors.push(route+" must not publish an unverified baseSalary");if(jobNode.hiringOrganization?.logo!==abs(brandItem("full-512-png").filename))errors.push(route+" JobPosting hiringOrganization logo mismatch");}}
+const defined=new Set([...graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>x["@id"]),...graph.filter(x=>x["@type"]==="Organization"&&x.logo?.["@id"]).map(x=>x.logo["@id"])]);
  for(const node of graph){for(const m of JSON.stringify(node).matchAll(/"@id":"([^"]+)"/g)){if(!defined.has(m[1])&&!(route.startsWith("/careers/")&&m[1]===site.siteUrl+"#person-syed-ali-hasan-moosavi"))errors.push(route+" unresolved schema @id "+m[1]);}}
  for(const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){const href=m[1];if(href.startsWith("mailto:")||href.startsWith("tel:"))continue;if(href.startsWith("#")){if(!html.includes('id="'+href.slice(1)+'"'))errors.push(route+" broken anchor "+href);continue;}if(href.startsWith(site.siteUrl)){const u=new URL(href);let target="/"+u.pathname.slice(new URL(site.siteUrl).pathname.length);if(!target.endsWith("/")&&!path.extname(target))target+="/";if(routes.includes(target))inbound.set(target,(inbound.get(target)||0)+1);else if(!["/favicon.svg","/favicon.ico","/apple-touch-icon.png","/site.webmanifest","/assets/site.css","/assets/site.js","/og/default.png"].includes(target))errors.push(route+" internal link not registered "+target);}else if(href.startsWith("http://")||href.startsWith("https://"))external.add(href);}
  if(fs.statSync(file).size>60*1024)errors.push(route+" HTML exceeds 60 KB");
@@ -51,8 +88,14 @@ for(const p of site.leaders)for(const x of [p.name,p.title,p.bio])if(!about.incl
 for(const x of [...site.phones,...site.emails,site.whatsapp])if(!contact.includes(x))errors.push("Locked contact fact missing: "+x);
 for(const v of verticals)if(!eco.includes(esc(v.name))||!eco.includes(esc(v.description)))errors.push("Vertical fact missing: "+v.name);
 if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");if(!home.includes("careers.sayanjali@gmail.com"))errors.push("Homepage recruitment email missing");if(!about.includes("careers.sayanjali@gmail.com"))errors.push("About page recruitment email missing");if(!contact.includes("careers.sayanjali@gmail.com")||!contact.includes(esc(site.about)))errors.push("Contact page recruitment facts missing");
-const ogFile=path.join(root,"og/default.png");if(!fs.existsSync(ogFile))errors.push("OG PNG missing");let og=null;if(fs.existsSync(ogFile)){const b=fs.readFileSync(ogFile);og={width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length};if(og.width!==1200||og.height!==630)errors.push("OG PNG dimensions incorrect");}
-for(const f of ["favicon.svg","favicon.ico","apple-touch-icon.png","site.webmanifest"])if(!fs.existsSync(path.join(root,f)))errors.push("Missing asset "+f);
+const ogFile=path.join(root,"assets/brand/sayanjali-nexus-og-1200x630.png");if(!fs.existsSync(ogFile))errors.push("Supplied brand OG PNG missing");let og=null;if(fs.existsSync(ogFile)){const b=fs.readFileSync(ogFile);og={width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length};if(og.width!==1200||og.height!==630)errors.push("Supplied brand OG PNG dimensions incorrect");}
+for(const f of ["favicon.ico","apple-touch-icon.png","site.webmanifest","assets/brand/sayanjali-nexus-mark-icon-192.png","assets/brand/sayanjali-nexus-mark-icon-512.png","assets/brand/sayanjali-nexus-logo-full-512.png","assets/brand/sayanjali-nexus-mark-512.png"])if(!fs.existsSync(path.join(root,f)))errors.push("Missing asset "+f);
+if(brandManifest.svg?.included&&!fs.existsSync("favicon.svg"))errors.push("Manifest says SVG favicon included but favicon.svg is absent");
+const webmanifest=JSON.parse(fs.readFileSync("site.webmanifest","utf8"));for(const icon of webmanifest.icons||[])if(!fs.existsSync(icon.src))errors.push("Web manifest icon missing: "+icon.src);
+const robots=fs.readFileSync("robots.txt","utf8");if(!robots.includes("Allow: /assets/"))errors.push("robots.txt must allow /assets/");
+const sitemapText=fs.readFileSync("sitemap.xml","utf8");for(const key of ["full-512-png","mark-512-png"]){const item=brandItem(key);if(!sitemapText.includes("<image:loc>"+abs(item.filename)+"</image:loc>"))errors.push("Image sitemap missing "+key);}
+for(const p of ["llms.txt","llms-full.txt"]){const text=fs.readFileSync(p,"utf8");if(!text.includes(abs(brandItem("full-512-png").filename))||!text.includes(abs(brandItem("mark-512-png").filename)))errors.push(p+" missing published brand logo URLs");}
+if(!fs.readFileSync("assets/site.css","utf8").includes(".brand-mark{display:block;width:42px;height:42px"))errors.push("Dark-header brand mark styling missing");
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
 if(!fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("Sitemap: "+site.siteUrl+"sitemap.xml"))errors.push("robots.txt sitemap mismatch");
 if(!fs.readFileSync(path.join(root,"404.html"),"utf8").includes('name="robots" content="noindex, follow"'))errors.push("404 noindex missing");

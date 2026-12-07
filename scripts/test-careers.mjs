@@ -110,6 +110,7 @@ assert.equal(duplicateForm.submit.disabled,false,"definite server rejection is n
 const site=readJson("data/site.json");
 const jobs=readJson("data/jobs.json");
 const configuredConfig=readJson("data/careers-config.json");
+const brandManifest=readJson("assets/brand/brand-image-manifest.json");
 assert.match(configuredConfig.appsScriptUrl,/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,"production config must contain a valid Apps Script /exec URL");
 const generated=fs.readFileSync(new URL("../careers/index.html",import.meta.url),"utf8");
 assert.match(generated,/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./,"configured Careers page must use the approved form introduction");
@@ -132,7 +133,8 @@ try {
  const offlinePages=buildCareersPages({
   site,
   jobs,
-  careersConfig:{...configuredConfig,appsScriptUrl:""}
+  careersConfig:{...configuredConfig,appsScriptUrl:""},
+  brandManifest
  });
  const offlineHtml=offlinePages["/careers/"];
  assert.ok(offlineHtml,"offline Careers page should be generated");

@@ -4,8 +4,8 @@ A multi-page static company and software catalogue for SAYANJALI NEXUS PRIVATE L
 
 ## Build requirements
 
-- Node.js 18 or newer.
-- No npm packages are required for the build or static validation scripts.
+- Node.js 22 or newer (matches the `engines` requirement in `package.json` and the GitHub Actions workflows).
+- Run `npm ci` before image processing; the locked Sharp, png-to-ico and SVGO dependencies generate and validate the published brand assets. The static HTML build and metadata validator are Node scripts.
 - Generated HTML is committed so GitHub Pages can serve it directly.
 
 ## Build and validate
@@ -150,3 +150,71 @@ After merge and successful GitHub Pages deployment:
 5. Keep the name, title, company, city and profile links consistent whenever a profile or the website changes; rerun the build and validation workflow.
 
 Image indexing and Knowledge Panels take time and cannot be guaranteed. The site can make the image and founder facts crawlable through visible content, structured data and sitemap references, but Google decides what to index and display.
+
+
+## Brand and logo SEO checklist
+
+The supplied SAYANJALI NEXUS logo and emblem are published as crawlable image assets. Publication makes them eligible for discovery; it does **not** guarantee display in Google Search, Google Images, a Knowledge Panel or any other search feature. Search engines control indexing and presentation, and changes can take weeks or may never appear.
+
+### After the website deployment
+
+1. Open the live homepage and About page. Confirm the deer-and-leaves emblem appears in the dark header and footer, and the full logo appears on the white About brand card.
+2. Open `https://shalimoosavi.github.io/SAYANJALI_NEXUS/sitemap.xml` and confirm the full logo and emblem image URLs are listed with the current page modification date.
+3. Open `https://shalimoosavi.github.io/SAYANJALI_NEXUS/robots.txt` and confirm `Allow: /assets/` is present.
+4. Open [Google Search Console](https://search.google.com/search-console/), select the verified GitHub Pages property, submit `https://shalimoosavi.github.io/SAYANJALI_NEXUS/sitemap.xml`, and use URL Inspection to request indexing of the homepage.
+5. Open Google's [Rich Results Test](https://search.google.com/test/rich-results) and test the homepage and About page. Inspect the Organization entity and confirm `logo` is an ImageObject with the published absolute logo URL, width and height. Resolve structured-data errors in source and regenerate the site; do not hand-edit generated HTML.
+6. Use the same official company name, `SAYANJALI NEXUS PRIVATE LIMITED`, and the same approved logo on public profiles controlled by the company. Keep profile URLs factual and do not add unverified social accounts to structured data.
+
+### Linux
+
+Open a terminal and run:
+
+```sh
+curl -I https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-logo-full-512.png
+curl -I https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-mark-512.png
+curl -I https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-og-1200x630.png
+```
+
+Each request should return HTTP 200. Then follow the Search Console and Rich Results Test steps above in a browser.
+
+### macOS
+
+Open Terminal and run the same three `curl -I` commands shown in the Linux section. Open the sitemap, Search Console and Rich Results Test in Safari or another current browser.
+
+### Windows
+
+Open PowerShell and run:
+
+```powershell
+$urls = @(
+  "https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-logo-full-512.png",
+  "https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-mark-512.png",
+  "https://shalimoosavi.github.io/SAYANJALI_NEXUS/assets/brand/sayanjali-nexus-og-1200x630.png"
+)
+foreach ($url in $urls) {
+  (Invoke-WebRequest -Method Head -Uri $url).StatusCode
+}
+```
+
+Each result should be `200`. Complete the Search Console and Rich Results Test steps in a browser.
+
+### Android
+
+Open the live site in Chrome and check the homepage, About page, sitemap and robots file. If Termux is installed, run the Linux `curl -I` commands there; otherwise use the browser to open each asset URL and confirm it loads. Complete Search Console and Rich Results Test in Chrome using the desktop site option if a control is not visible on the mobile layout.
+
+### Profile consistency
+
+- **GitHub:** update the company-controlled profile or organization presentation with the exact company name and approved full logo or emblem.
+- **LinkedIn:** use the same name and approved logo on the company page controlled by SAYANJALI NEXUS.
+- **Google Business Profile:** only create or update a profile if the company meets Google's current eligibility rules. Use accurate business details and the same approved logo; do not invent a street address or create a profile solely to influence search appearance.
+
+Recheck Search Console's sitemap and URL Inspection reports periodically. The logo URLs and Organization markup are crawlable and eligible for consideration, but no search appearance, image indexing, rich result, or Knowledge Panel can be promised.
+
+
+### Asset build decisions recorded by CI
+
+- The CI manifest records 15 generated transparent raster variants, the three-frame 16/32/48 favicon, and the supplied 1200×630 Open Graph PNG.
+- All generated logo, emblem, app-icon and Apple-touch-icon outputs meet the 150 KB budget.
+- The supplied Open Graph PNG is **248,425 bytes** and is copied byte-for-byte as requested. It is intentionally exempt from the 150 KB optimization budget because recompressing it would violate the requirement to publish the supplied file unchanged.
+- SVGO reduced the supplied mark SVG to **165,262 bytes**, still above the 40 KB publishing threshold. The optimized mark SVG is therefore not shipped. The traced full-logo SVG is also not used on the website.
+- The original supplied files remain under `source-assets/` for provenance; the Pages artifact excludes that directory.

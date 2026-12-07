@@ -39,11 +39,14 @@ jobs:
         run: npm ci
       - name: Process founder image assets
         run: node scripts/process-founder-image.mjs
+      - name: Process supplied brand logo and favicon assets
+        run: node scripts/process-brand-images.mjs
       - name: Generate static pages and sitemap
         run: node scripts/build.mjs
       - name: Validate generated pages and founder assets
         run: |
           node scripts/validate-founder-assets.mjs
+          node scripts/validate-brand-images.mjs
           python3 scripts/validate-sitemap.py
           node scripts/validate.mjs
       - name: Setup Pages
