@@ -78,6 +78,8 @@ for(let i=0;i<faviconFrames.length;i++){
 }
 const ico=Buffer.concat([icoHeader,directory,...faviconFrames.map(x=>x.bytes)]);
 fs.writeFileSync(path.join(root,"favicon.ico"),ico);
+const webmanifest={name:"SAYANJALI NEXUS PRIVATE LIMITED",short_name:"SAYANJALI",start_url:"./",display:"standalone",background_color:"#041e3f",theme_color:"#041e3f",icons:[{src:"assets/brand/sayanjali-nexus-mark-icon-192.png",sizes:"192x192",type:"image/png"},{src:"assets/brand/sayanjali-nexus-mark-icon-512.png",sizes:"512x512",type:"image/png"}]};
+fs.writeFileSync(path.join(root,"site.webmanifest"),JSON.stringify(webmanifest,null,2)+"\\n");
 entries.push({key:"favicon-ico",filename:"/favicon.ico",format:"ico",width:48,height:48,frames:[16,32,48],bytes:ico.length,sha256:hash(ico)});
 fs.copyFileSync(sourcePath("og"),path.join(outputDir,"sayanjali-nexus-og-1200x630.png"));
 entries.push({key:"open-graph",filename:"/assets/brand/sayanjali-nexus-og-1200x630.png",format:"png",width:ogMeta.width,height:ogMeta.height,bytes:og.length,sha256:hash(og),sourceSha256:hash(og),copiedUnchanged:true,metadata:{exif:!!ogMeta.exif,iptc:!!ogMeta.iptc,xmp:!!ogMeta.xmp}});
