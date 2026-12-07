@@ -72,7 +72,7 @@ jobs:
       - name: Audit homepage with Lighthouse
         run: node scripts/lighthouse-home.mjs
       - name: Commit generated brand assets, lockfile and static pages to feature branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/brand-logo-favicon'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
