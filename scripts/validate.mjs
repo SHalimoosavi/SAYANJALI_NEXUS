@@ -29,6 +29,16 @@ for(const route of routes){
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
+ const expectedOg=route==="/about/"?aboutOgUrl:brandOgUrl;
+ const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
+ const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
+ if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
+ if(twitterValue!==expectedOg)errors.push(route+" twitter:image does not use the approved brand/default image");
+ if(!html.includes('<link rel="apple-touch-icon" href="'+abs("/apple-touch-icon.png")+'" sizes="180x180">'))errors.push(route+" Apple touch icon link mismatch");
+ if(!html.includes('<link rel="manifest" href="'+abs("/site.webmanifest")+'">'))errors.push(route+" web manifest link mismatch");
+ if(!html.includes('<link rel="icon" href="'+abs("/favicon.ico")+'" sizes="16x16 32x32 48x48" type="image/x-icon">'))errors.push(route+" favicon.ico link mismatch");
+ if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
+ if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
  if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(!html.includes('hreflang="en-IN"'))errors.push(route+" hreflang missing");
  if(!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 7 December 2026"))errors.push(route+" visible update date missing");
