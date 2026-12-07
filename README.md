@@ -4,8 +4,8 @@ A multi-page static company and software catalogue for SAYANJALI NEXUS PRIVATE L
 
 ## Build requirements
 
-- Node.js 18 or newer.
-- No npm packages are required for the build or static validation scripts.
+- Node.js 22 or newer (matches the `engines` requirement in `package.json` and the GitHub Actions workflows).
+- Run `npm ci` before image processing; the locked Sharp, png-to-ico and SVGO dependencies generate and validate the published brand assets. The static HTML build and metadata validator are Node scripts.
 - Generated HTML is committed so GitHub Pages can serve it directly.
 
 ## Build and validate
