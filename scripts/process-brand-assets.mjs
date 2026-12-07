@@ -43,7 +43,7 @@ for(const [kind,input] of [["full",full],["mark",mark]]){
   for(const width of [512,256,112]){
     for(const format of ["png","webp"]){
       const bytes=await resizeTransparent(input,width,format);
-      const filename="assets/brand/sayanjali-nexus-"+kind+"-"+width+"."+format;
+      const filename="assets/brand/"+(kind==="full"?"sayanjali-nexus-logo-full":"sayanjali-nexus-mark")+"-"+width+"."+format;
       fs.writeFileSync(path.join(root,filename),bytes);
       await record(kind+"-"+width+"-"+format,filename,format,bytes);
     }
