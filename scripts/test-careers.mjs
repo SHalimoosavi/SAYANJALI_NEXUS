@@ -119,6 +119,9 @@ assert.doesNotMatch(generated,/founder-card|Syed Ali Hasan Moosavi|#person-syed-
 assert.match(generated,/id="career-application"/,"configured Careers page must contain the application form");
 assert.match(generated,/careers\.sayanjali@gmail\.com/,"configured Careers page must retain the visible recruitment email fallback");
 assert.match(generated,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":"https:\/\/script\.google\.com\/macros\/s\//,"generated page must pass the configured endpoint to the client form");
+const generatedSchemaStart=generated.indexOf('<script type="application/ld+json">'),generatedSchemaEnd=generated.indexOf("</script>",generatedSchemaStart);
+const generatedGraph=JSON.parse(generated.slice(generatedSchemaStart+'<script type="application/ld+json">'.length,generatedSchemaEnd))["@graph"];
+assert.equal(generatedGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"Careers schema must not include Person or ImageObject nodes");
 
 // Build an unconfigured Careers page in an isolated temporary directory.
 // The checked-in production config is read-only and is never changed by this test.
@@ -139,6 +142,9 @@ try {
  assert.match(offlineHtml,/<form[^>]*id="career-application"[^>]*hidden/i,"offline form must remain hidden until its client guard initializes");
  assert.match(offlineHtml,/window\.SAYANJALI_CAREERS_CONFIG=\{"appsScriptUrl":""\}/,"offline page must not contain a configured endpoint");
  assert.doesNotMatch(offlineHtml,/Online application submission is configured/i);
+ const offlineMarker='<script type="application/ld+json">',offlineSchemaStart=offlineHtml.indexOf(offlineMarker),offlineSchemaEnd=offlineHtml.indexOf("</script>",offlineSchemaStart);
+ const offlineGraph=JSON.parse(offlineHtml.slice(offlineSchemaStart+offlineMarker.length,offlineSchemaEnd))["@graph"];
+ assert.equal(offlineGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"unconfigured Careers schema must not include founder nodes");
  fs.mkdirSync(path.join(tempDir,"careers"),{recursive:true});
  fs.writeFileSync(path.join(tempDir,"careers","index.html"),offlineHtml);
  assert.ok(fs.existsSync(path.join(tempDir,"careers","index.html")),"offline build output should exist only in the temporary directory");
