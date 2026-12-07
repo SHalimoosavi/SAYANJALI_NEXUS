@@ -59,6 +59,16 @@ try {
         catch(error){lastError=error.message;}
       }
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
+      const brandImages=await page.locator(".site-header .brand img.brand-mark, .site-footer .brand img.brand-mark").evaluateAll(items=>items.map(img=>({complete:img.complete,naturalWidth:img.naturalWidth,alt:img.alt,width:img.getAttribute("width"),height:img.getAttribute("height"),loading:img.getAttribute("loading")})));
+      if(brandImages.length!==2||brandImages.some(img=>!img.complete||img.naturalWidth===0||!img.alt||!img.width||!img.height||img.loading==="lazy"))errors.push("Header/footer emblem failed to render or has invalid intrinsic attributes on "+route+" at "+width+"px");
+      const expectedSocial=route==="/about/"?"founder-sayanjali-nexus-og-1200x630.jpg":"sayanjali-nexus-og-1200x630.png";
+      const social=await page.locator('meta[property="og:image"]').getAttribute("content");
+      const twitter=await page.locator('meta[name="twitter:image"]').getAttribute("content");
+      if(!social?.includes(expectedSocial)||!twitter?.includes(expectedSocial))errors.push("Wrong social preview image on "+route);
+      if(route==="/about/"){
+        const full=page.locator(".brand-card img");
+        if(await full.count()!==1||!(await full.evaluate(img=>img.complete&&img.naturalWidth>0&&img.alt.length>0)))errors.push("About full logo card did not render");
+      }
       const dimensions=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
       if(dimensions.scrollWidth>dimensions.width)errors.push("Horizontal overflow at "+width+"px on "+route+": "+dimensions.scrollWidth);
       if(route==="/careers/"&&careersConfig.appsScriptUrl&&width===375){
