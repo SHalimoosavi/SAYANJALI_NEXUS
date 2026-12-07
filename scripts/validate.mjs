@@ -46,11 +46,11 @@ for(const route of routes){
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
- const imgTags=[...html.matchAll(/<img\\b[^>]*>/gi)];
+ const imgTags=[...html.matchAll(/<img\b[^>]*>/gi)];
  for(const img of imgTags){
   if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
-  if(!/\\balt="[^"]+"/i.test(img[0]))errors.push(route+" image missing non-empty alt text");
-  const src=(img[0].match(/\\bsrc="([^"]+)"/i)||[])[1];
+  if(!/\balt="[^"]+"/i.test(img[0]))errors.push(route+" image missing non-empty alt text");
+  const src=(img[0].match(/\bsrc="([^"]+)"/i)||[])[1];
   if(src){try{const u=new URL(src,site.siteUrl);if(u.origin===new URL(site.siteUrl).origin){const basePath=new URL(site.siteUrl).pathname;const rel=u.pathname.slice(basePath.length);if(!fs.existsSync(path.join(root,rel)))errors.push(route+" image URL missing from built output: "+src);}}catch{errors.push(route+" invalid image URL: "+src);}}
  }
  const lockups=imgTags.filter(m=>m[0].includes('class="brand-mark"'));
