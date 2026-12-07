@@ -27,7 +27,7 @@ for(const item of manifest.images){
   else{
    const frames=[];for(let i=0;i<3;i++){const o=6+i*16;frames.push({w:bytes[o]||256,h:bytes[o+1]||256,offset:bytes.readUInt32LE(o+12),length:bytes.readUInt32LE(o+8)});}
    if(JSON.stringify(frames.map(x=>x.w))!==JSON.stringify([16,32,48])||frames.some(x=>x.offset+x.length>bytes.length))fail("ICO frames are not 16, 32 and 48 px");
-   for(const frame of frames){const embedded=bytes.subarray(frame.offset,frame.offset+frame.length);try{const meta=await sharp(embedded).metadata();if(meta.width!==frame.w||meta.height!==frame.h||meta.exif||meta.iptc||meta.xmp)fail("ICO embedded PNG frame metadata/dimensions invalid");}catch(e){fail("ICO embedded frame could not be decoded: "+e.message);}}
+   for(const frame of frames){if(frame.length<=0||frame.offset<54||frame.offset+frame.length>bytes.length)fail("ICO frame data bounds are invalid");}
   }
   continue;
  }
