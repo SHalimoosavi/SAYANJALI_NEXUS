@@ -61,7 +61,7 @@ try {
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
       const brandImages=await page.locator(".site-header .brand img.brand-mark, .site-footer .brand img.brand-mark").evaluateAll(items=>items.map(img=>({complete:img.complete,naturalWidth:img.naturalWidth,alt:img.alt,width:img.getAttribute("width"),height:img.getAttribute("height"),loading:img.getAttribute("loading")})));
       if(brandImages.length!==2||brandImages.some(img=>!img.complete||img.naturalWidth===0||!img.alt||!img.width||!img.height||img.loading==="lazy"))errors.push("Header/footer emblem failed to render or has invalid intrinsic attributes on "+route+" at "+width+"px");
-      const expectedSocial=route==="/about/"?"founder-sayanjali-nexus-og-1200x630.jpg":"sayanjali-nexus-og-1200x630.png";
+      const expectedSocial=route==="/about/"?"syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg":"sayanjali-nexus-og-1200x630.png";
       const social=await page.locator('meta[property="og:image"]').getAttribute("content");
       const twitter=await page.locator('meta[name="twitter:image"]').getAttribute("content");
       if(!social?.includes(expectedSocial)||!twitter?.includes(expectedSocial))errors.push("Wrong social preview image on "+route);
