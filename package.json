@@ -2,6 +2,12 @@
   "name": "sayanjali-nexus-company-site",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "devDependencies": { "sharp": "^0.35.6" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "png-to-ico": "^2.1.0",
+    "svgo": "^4.0.0"
+  }
 }

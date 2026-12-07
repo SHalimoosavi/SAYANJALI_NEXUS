@@ -35,13 +35,13 @@ jobs:
       - name: Process founder image
         run: node scripts/process-founder-image.mjs
       - name: Process supplied brand logo and favicon assets
-        run: node scripts/process-brand-assets.mjs
+        run: node scripts/process-brand-images.mjs
       - name: Generate static pages
         run: node scripts/build.mjs
       - name: Validate founder image assets and entity data
         run: node scripts/validate-founder-assets.mjs
       - name: Validate brand image and favicon assets
-        run: node scripts/validate-brand-assets.mjs
+        run: node scripts/validate-brand-images.mjs
       - name: Validate image sitemap XML
         run: python3 scripts/validate-sitemap.py
       - name: Verify Pages artifact excludes the source image
