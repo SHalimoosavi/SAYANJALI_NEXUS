@@ -63,7 +63,9 @@ try {
       if(dimensions.scrollWidth>dimensions.width)errors.push("Horizontal overflow at "+width+"px on "+route+": "+dimensions.scrollWidth);
       if(route==="/careers/"&&careersConfig.appsScriptUrl&&width===375){
         const status=await page.locator("main").innerText();
-        if(!/Online application submission is configured/i.test(status))errors.push("Configured Careers status missing");
+        if(!/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./i.test(status))errors.push("Configured Careers form introduction missing");
+         if(/Online applications are not yet available/i.test(status))errors.push("Configured Careers page incorrectly shows the unconfigured notice");
+         if(/Application status/i.test(status))errors.push("Removed Application status section is still visible");
         if(!/careers\.sayanjali@gmail\.com/i.test(status))errors.push("Configured Careers email fallback missing");
         if(!await page.locator("#career-application").isVisible())errors.push("Configured Careers application form is not visible after client initialization");
         if(!await page.locator("#career-application [type=submit]").isVisible())errors.push("Configured Careers submit control is not visible");
