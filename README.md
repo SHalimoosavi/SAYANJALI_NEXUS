@@ -209,3 +209,12 @@ Open the live site in Chrome and check the homepage, About page, sitemap and rob
 - **Google Business Profile:** only create or update a profile if the company meets Google's current eligibility rules. Use accurate business details and the same approved logo; do not invent a street address or create a profile solely to influence search appearance.
 
 Recheck Search Console's sitemap and URL Inspection reports periodically. The logo URLs and Organization markup are crawlable and eligible for consideration, but no search appearance, image indexing, rich result, or Knowledge Panel can be promised.
+
+
+### Asset build decisions recorded by CI
+
+- The CI manifest records 15 generated transparent raster variants, the three-frame 16/32/48 favicon, and the supplied 1200×630 Open Graph PNG.
+- All generated logo, emblem, app-icon and Apple-touch-icon outputs meet the 150 KB budget.
+- The supplied Open Graph PNG is **248,425 bytes** and is copied byte-for-byte as requested. It is intentionally exempt from the 150 KB optimization budget because recompressing it would violate the requirement to publish the supplied file unchanged.
+- SVGO reduced the supplied mark SVG to **165,262 bytes**, still above the 40 KB publishing threshold. The optimized mark SVG is therefore not shipped. The traced full-logo SVG is also not used on the website.
+- The original supplied files remain under `source-assets/` for provenance; the Pages artifact excludes that directory.
