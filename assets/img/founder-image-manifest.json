@@ -7,26 +7,26 @@
     "autoOriented": true,
     "metadataStripped": true
   },
-  "canvasTreatment": "The source is 507 × 508 px. Wide and Open Graph files use a blurred charcoal background canvas. The foreground photo is never enlarged beyond source dimensions.",
+  "treatment": "Square variants are direct 1:1 crops from the 507x508 source, with no enlargement or visual effects. The 1200x630 Open Graph canvas is solid #041e3f with the 507x507 crop centred at native size. Corner radius is applied only in page CSS.",
   "maxBytes": 153600,
   "images": [
     {
-      "key": "square-800-webp",
-      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-800.webp",
-      "width": 800,
-      "height": 800,
+      "key": "square-507-webp",
+      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-507.webp",
+      "width": 507,
+      "height": 507,
       "format": "webp",
       "mime": "image/webp",
-      "bytes": 30050
+      "bytes": 30992
     },
     {
-      "key": "square-800-jpeg",
-      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-800.jpg",
-      "width": 800,
-      "height": 800,
+      "key": "square-507-jpeg",
+      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-square-507.jpg",
+      "width": 507,
+      "height": 507,
       "format": "jpeg",
       "mime": "image/jpeg",
-      "bytes": 49155
+      "bytes": 38216
     },
     {
       "key": "square-400-webp",
@@ -35,7 +35,7 @@
       "height": 400,
       "format": "webp",
       "mime": "image/webp",
-      "bytes": 18958
+      "bytes": 21022
     },
     {
       "key": "square-400-jpeg",
@@ -44,25 +44,7 @@
       "height": 400,
       "format": "jpeg",
       "mime": "image/jpeg",
-      "bytes": 23957
-    },
-    {
-      "key": "wide-16x9-webp",
-      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-wide-16x9.webp",
-      "width": 1200,
-      "height": 675,
-      "format": "webp",
-      "mime": "image/webp",
-      "bytes": 23464
-    },
-    {
-      "key": "wide-16x9-jpeg",
-      "filename": "assets/img/syed-ali-hasan-moosavi-founder-sayanjali-nexus-wide-16x9.jpg",
-      "width": 1200,
-      "height": 675,
-      "format": "jpeg",
-      "mime": "image/jpeg",
-      "bytes": 42078
+      "bytes": 25784
     },
     {
       "key": "og-1200x630-webp",
@@ -71,7 +53,7 @@
       "height": 630,
       "format": "webp",
       "mime": "image/webp",
-      "bytes": 22872
+      "bytes": 27968
     },
     {
       "key": "og-1200x630-jpeg",
@@ -80,7 +62,7 @@
       "height": 630,
       "format": "jpeg",
       "mime": "image/jpeg",
-      "bytes": 41474
+      "bytes": 44504
     }
   ]
 }
