@@ -46,7 +46,19 @@ for(const route of routes){
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
- const imgTags=[...html.matchAll(/<img[^>]*>/gi)];for(const img of imgTags)if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
+ const imgTags=[...html.matchAll(/<img\\b[^>]*>/gi)];
+ for(const img of imgTags){
+  if(!img[0].includes('width=')||!img[0].includes('height='))errors.push(route+" image missing intrinsic width/height");
+  if(!/\\balt="[^"]+"/i.test(img[0]))errors.push(route+" image missing non-empty alt text");
+  const src=(img[0].match(/\\bsrc="([^"]+)"/i)||[])[1];
+  if(src){try{const u=new URL(src,site.siteUrl);if(u.origin===new URL(site.siteUrl).origin){const basePath=new URL(site.siteUrl).pathname;const rel=u.pathname.slice(basePath.length);if(!fs.existsSync(path.join(root,rel)))errors.push(route+" image URL missing from built output: "+src);}}catch{errors.push(route+" invalid image URL: "+src);}}
+ }
+ const lockups=imgTags.filter(m=>m[0].includes('class="brand-mark"'));
+ const mark=brandItem("mark-112-webp");
+ if(lockups.length!==2)errors.push(route+" must have header and footer emblem images");
+ for(const item of lockups){if(!item[0].includes('src="'+abs(mark.filename)+'"')||!item[0].includes('width="'+mark.width+'"')||!item[0].includes('height="'+mark.height+'"')||!item[0].includes('alt="SAYANJALI NEXUS deer and leaves emblem"')||item[0].includes('loading="lazy"'))errors.push(route+" brand lockup image attributes mismatch");}
+ if(route==="/about/"&&!html.includes('alt="SAYANJALI NEXUS PRIVATE LIMITED full logo"'))errors.push("About page full logo card missing");
+ if(route!=="/about/"&&html.includes('alt="SAYANJALI NEXUS PRIVATE LIMITED full logo"'))errors.push(route+" full logo must be restricted to light About card");
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
