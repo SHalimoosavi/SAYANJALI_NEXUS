@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- ':(glob)**/*.html' ':(top)index.html' package-lock.json assets/img assets/brand sitemap.xml robots.txt llms.txt llms-full.txt favicon.svg favicon.ico apple-touch-icon.png site.webmanifest
+          git add -- ':(glob)**/*.html' ':(top)index.html' package-lock.json assets/img assets/brand sitemap.xml robots.txt llms.txt llms-full.txt favicon.ico apple-touch-icon.png site.webmanifest
           if ! git diff --cached --quiet; then
             git commit -m "build: generate brand assets and static pages"
             git push origin brand-logo-favicon
