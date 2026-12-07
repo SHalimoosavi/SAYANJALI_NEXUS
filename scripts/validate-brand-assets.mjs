@@ -32,7 +32,9 @@ for(const item of manifest.images){
     check(bytes.readUInt16LE(0)===0&&bytes.readUInt16LE(2)===1&&bytes.readUInt16LE(4)===3,"favicon.ico must contain three icon frames");
     const sizes=[bytes[6]||256,bytes[22]||256,bytes[38]||256];
     check(sizes.join(",")==="16,32,48","favicon.ico frame sizes must be 16, 32 and 48");
-    check(bytes.toString("ascii",bytes.readUInt32LE(18),bytes.readUInt32LE(18)+4)==="\x89PNG"||bytes.readUInt32LE(14)>0,"favicon.ico PNG frame directory invalid");
+    check(bytes.length<150*1024,"favicon.ico exceeds 150 KB");
+    const signature=Buffer.from([137,80,78,71,13,10,26,10]);
+    for(let index=0;index<3;index++){const at=6+index*16,offset=bytes.readUInt32LE(at+12),length=bytes.readUInt32LE(at+8);check(bytes.subarray(offset,offset+8).equals(signature),"favicon.ico frame "+index+" is not a PNG image");check(offset+length<=bytes.length,"favicon.ico frame "+index+" exceeds file bounds");}
     continue;
   }
   const meta=await sharp(bytes).metadata();
