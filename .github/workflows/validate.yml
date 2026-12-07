@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
