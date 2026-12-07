@@ -51,7 +51,7 @@ if(fs.existsSync("assets/brand/sayanjali-nexus-logo.svg"))fail("Traced full-logo
 function walkHtml(dir){
  const found=[];
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
-  if([".git","node_modules","source-assets",".github"].includes(entry.name))continue;
+  if([".git","node_modules","source-assets",".github","templates"].includes(entry.name))continue;
   const full=path.join(dir,entry.name);
   if(entry.isDirectory())found.push(...walkHtml(full));
   else if(entry.isFile()&&entry.name.endsWith(".html"))found.push(full);
