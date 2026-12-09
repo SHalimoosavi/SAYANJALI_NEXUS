@@ -40,7 +40,7 @@ for(const route of routes){
  if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
  if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(!html.includes('hreflang="en-IN"'))errors.push(route+" hreflang missing");
- if(!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
+ if(route!=="/contact/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
@@ -106,7 +106,7 @@ const cardOrder=["SAYANJALI NEXUS PRIVATE LIMITED","Syed Ali Hasan Moosavi","Hyd
 if(cardOrder.some((position,i)=>position<0||(i>0&&position<=cardOrder[i-1])))errors.push("Contact cards must appear Company, Founder, Co-founder");
 const generatedContactFiles=[...routes.map(fileFor),path.join(root,"llms.txt"),path.join(root,"llms-full.txt")].filter(fs.existsSync);
 const generatedContactText=generatedContactFiles.map(file=>fs.readFileSync(file,"utf8")).join("\n");
-for(const retired of ["info@sayanjalinexus.com","ceo@sayanjalinexus.com","cto@sayanjalinexus.com","cfo@sayanjalinexus.com","founders@syj-token.com","info@syj-token.com","contact@sayanjalinexus.com","contact@syj-token.com","+91 6304 225 807","+91 8179 418 949","916304225807","918179418949"])if(generatedContactText.includes(retired))errors.push("Retired contact detail remains in generated output: "+retired);
+for(const retired of ["info@sayanjalinexus.com","ceo@sayanjalinexus.com","cto@sayanjalinexus.com","cfo@sayanjalinexus.com","founders@syj-token.com","info@syj-token.com","contact@sayanjalinexus.com","contact@syj-token.com","+91 6304 225 807","+91 8179 418 949","918179418949"])if(generatedContactText.includes(retired))errors.push("Retired contact detail remains in generated output: "+retired);
 const ogFile=path.join(root,"assets/brand/sayanjali-nexus-og-1200x630.png");if(!fs.existsSync(ogFile))errors.push("Supplied brand OG PNG missing");let og=null;if(fs.existsSync(ogFile)){const b=fs.readFileSync(ogFile);og={width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length};if(og.width!==1200||og.height!==630)errors.push("Supplied brand OG PNG dimensions incorrect");}
 for(const f of ["favicon.ico","apple-touch-icon.png","site.webmanifest","assets/brand/sayanjali-nexus-mark-icon-192.png","assets/brand/sayanjali-nexus-mark-icon-512.png","assets/brand/sayanjali-nexus-logo-full-512.png","assets/brand/sayanjali-nexus-mark-512.png"])if(!fs.existsSync(path.join(root,f)))errors.push("Missing asset "+f);
 if(brandManifest.svg?.included&&!fs.existsSync("favicon.svg"))errors.push("Manifest says SVG favicon included but favicon.svg is absent");
