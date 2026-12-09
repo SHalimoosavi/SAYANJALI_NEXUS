@@ -71,6 +71,15 @@ try {
       }
       const dimensions=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
       if(dimensions.scrollWidth>dimensions.width)errors.push("Horizontal overflow at "+width+"px on "+route+": "+dimensions.scrollWidth);
+      if(route==="/contact/"&&width===375){
+        const text=await page.locator("main").innerText();
+        if(/careers\\.sayanjali@gmail\\.com/i.test(text))errors.push("Contact page exposes the Careers email");
+        if(!/Careers and open roles/.test(text))errors.push("Contact page Careers link missing");
+        const cards=await page.locator(".contact-card h3").allTextContents();
+        if(cards.join("|")!=="SAYANJALI NEXUS PRIVATE LIMITED|Syed Ali Hasan Moosavi|Hyder Ali Khan")errors.push("Contact card order/content mismatch: "+cards.join("|"));
+        const links=await page.locator(".contact-card a").evaluateAll(as=>as.map(a=>({href:a.getAttribute("href"),height:a.getBoundingClientRect().height})));
+        if(links.some(a=>a.height<44))errors.push("Contact tap target below 44px");
+      }
       if(route==="/careers/"&&careersConfig.appsScriptUrl&&width===375){
         const status=await page.locator("main").innerText();
         if(!/Complete the form below and attach your CV \(PDF, DOC or DOCX, up to 5 MB\)\./i.test(status))errors.push("Configured Careers form introduction missing");

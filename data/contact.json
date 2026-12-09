@@ -1,0 +1,28 @@
+{
+  "company": {
+    "name": "SAYANJALI NEXUS PRIVATE LIMITED",
+    "phones": [
+      "+91 8008123605",
+      "+91 6304225807"
+    ],
+    "emails": [
+      "info.sayanjali@gmail.com",
+      "nexus.sayanjali@gmail.com"
+    ],
+    "location": "Hyderabad, Telangana, India"
+  },
+  "founder": {
+    "name": "Syed Ali Hasan Moosavi",
+    "title": "Founder & Managing Director",
+    "phone": "+91 8008123065",
+    "whatsapp": "https://wa.me/918008123065",
+    "email": "shalimoosavi@gmail.com"
+  },
+  "coFounder": {
+    "name": "Hyder Ali Khan",
+    "title": "Co-founder",
+    "phone": "+91 8179418649",
+    "whatsapp": "https://wa.me/918179418649",
+    "email": "khan66ali43@gmail.com"
+  }
+}
