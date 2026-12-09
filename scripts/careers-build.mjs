@@ -23,7 +23,8 @@ export function buildCareersPages({site,jobs,careersConfig,founder:founderInput,
   {question:"Who can apply?",answer:primary?"Qualified candidates in "+primary.applicantCountry+" may apply. "+primary.qualifications:"Applicant requirements are stated in each job listing."},
   {question:"What happens after I apply?",answer:endpointConfigured?"The system attempts to email an acknowledgement after the application is received. The team reviews applications and contacts candidates when there is a suitable next step.":"Online applications are not configured yet. Email your CV and application details to "+careersConfig.applicationEmail+". The team reviews applications and contacts candidates when there is a suitable next step."}
  ];
- const org=organizationSchema(site,brandManifest);
+ const contactData=JSON.parse(fs.readFileSync(path.join(root,"data/contact.json"),"utf8"));
+ const org=organizationSchema(site,brandManifest,contactData);
  const web={"@type":"WebSite","@id":base+"#website","url":base,"name":site.company,"publisher":{"@id":base+"#organization"}};
  const faqNode={"@type":"FAQPage","@id":abs("/careers/")+"#faq","mainEntity":faq.map(x=>({"@type":"Question","name":x.question,"acceptedAnswer":{"@type":"Answer","text":x.answer}}))};
  function schema(path,title,extra){
