@@ -40,32 +40,32 @@
 /* Global Operations landing page */
 .ops-cta{padding:1.5rem;border:1px solid var(--gold);border-radius:var(--radius);background:linear-gradient(135deg,rgba(212,161,42,.12),rgba(8,38,74,.72))}.ops-cta h3{font:400 clamp(1.35rem,3vw,1.9rem)/1.2 var(--serif)}.ops-cta p{max-width:780px}
 
-.ops-extraction-summary{margin:1rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid #C0C0C0;border-left:4px solid #008000;border-radius:var(--radius);background:rgba(0,128,0,.08)}.ops-extraction-summary p{margin:.35rem 0;max-width:78ch}.ops-extraction-summary strong{color:var(--gold)}
+.ops-extraction-summary{margin:1rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid #C0C0C0;border-left:4px solid var(--gold);border-radius:var(--radius);background:rgba(212,161,42,.07)}.ops-extraction-summary p{margin:.35rem 0;max-width:78ch}.ops-extraction-summary strong{color:var(--gold)}
 
 
 /* Global Operations illustration system — brand palette, editorial geometry and responsive layouts */
-.ops-hero{background:linear-gradient(135deg,#0A0A0A 0%,#142018 58%,#0A0A0A 100%);border-bottom:1px solid rgba(192,192,192,.3)}
+.ops-hero{background:radial-gradient(ellipse at 75% 0%,rgba(10,61,122,.8),transparent 55%),linear-gradient(150deg,#041e3f,#062b5b 65%,#03172f);border-bottom:1px solid var(--line)}
 .ops-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,3.5rem)}
 .ops-hero-copy{min-width:0}
-.ops-hero .eyebrow{color:#FFD700}
-.ops-hero h1{color:#F2F2F2;max-width:18ch}
-.ops-hero .lead{color:#C0C0C0}
-.ops-art{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(192,192,192,.5);border-radius:20px;background:#0A0A0A;box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.ops-hero .eyebrow{color:var(--gold-light)}
+.ops-hero h1{color:var(--paper);max-width:18ch}
+.ops-hero .lead{color:inherit}
+.ops-art{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(192,192,192,.5);border-radius:20px;background:var(--navy-deep);box-shadow:0 16px 42px rgba(4,30,63,.28)}
 .ops-art picture{display:block}
 .ops-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .ops-process-layout,.ops-delivery-centre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,3vw,2.5rem)}
 .ops-process-steps{list-style:none;counter-reset:ops-step;margin:0;padding:0;display:grid;gap:.85rem}
-.ops-process-steps li{counter-increment:ops-step;display:grid;grid-template-columns:2.5rem 1fr;gap:.25rem .85rem;align-items:start;padding:.8rem 1rem;border:1px solid rgba(192,192,192,.38);border-left:4px solid #008000;border-radius:12px;background:rgba(10,10,10,.32)}
-.ops-process-steps li::before{content:counter(ops-step,decimal-leading-zero);grid-row:span 2;color:#FFD700;font-weight:800;font-variant-numeric:tabular-nums}
-.ops-process-steps strong{color:#F2F2F2}
-.ops-process-steps span{color:#C0C0C0}
+.ops-process-steps li{counter-increment:ops-step;display:grid;grid-template-columns:2.5rem 1fr;gap:.25rem .85rem;align-items:start;padding:.8rem 1rem;border:1px solid rgba(192,192,192,.38);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel)}
+.ops-process-steps li::before{content:counter(ops-step,decimal-leading-zero);grid-row:span 2;color:var(--gold-light);font-weight:800;font-variant-numeric:tabular-nums}
+.ops-process-steps strong{color:var(--paper)}
+.ops-process-steps span{color:var(--muted)}
 .ops-delivery-centre>div:last-child{padding:1rem 0}
 .ops-delivery-centre p{max-width:68ch}
-.ops-art-note{color:#C0C0C0;font-size:.9rem;border-left:3px solid #8B4513;padding-left:.8rem}
+.ops-art-note{color:var(--muted);font-size:.9rem;border-left:3px solid var(--gold);padding-left:.8rem}
 @media(max-width:760px){.ops-hero-grid,.ops-process-layout,.ops-delivery-centre{grid-template-columns:1fr}.ops-hero h1{max-width:22ch}.ops-hero-grid .ops-art{max-width:620px}.ops-process-layout .ops-art{order:0}}
 @media(prefers-reduced-motion:reduce){.ops-art,.ops-hero-grid,.ops-process-layout,.ops-delivery-centre{animation:none!important;transition:none!important}}
 
 /* Contrast corrections for the Global Operations visual system */
-.ops-extraction-summary strong{color:#8B4513}
-.ops-process-steps li{background:#0A0A0A}
-.ops-art-note{color:#8B4513}
+.ops-extraction-summary strong{color:var(--gold-light)}
+.ops-process-steps li{background:var(--panel)}
+.ops-art-note{color:var(--muted)}
