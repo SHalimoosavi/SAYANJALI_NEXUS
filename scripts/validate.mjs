@@ -147,6 +147,9 @@ try{
  const css=fs.readFileSync(path.join(root,"brand-kit/tokens/brand-tokens.css"),"utf8");
  const checks={"--sn-navy":"#062B5B","--sn-navy-deep":"#041e3f","--sn-blue":"#0a3d7a","--sn-gold":"#D4A12A","--sn-gold-light":"#e8b84b","--sn-silver":"#C0C0C0","--sn-paper":"#F7F8FA","--sn-ink":"#111827","--sn-muted":"#b9c4d3","--sn-panel":"#08264a","--sn-line":"rgba(212,161,42,.22)","--sn-focus":"#f5c85e"};
  for(const [k,value] of Object.entries(checks))if(!css.includes(k+":"+value)&&!css.includes(k+": "+value))errors.push("Brand CSS token mismatch: "+k);
+ const websiteCss=fs.readFileSync(path.join(root,"assets/site.css"),"utf8");
+ const websiteTokens={"--navy":"#062B5B","--navy-deep":"#041e3f","--navy-mid":"#0a3d7a","--gold":"#D4A12A","--gold-light":"#e8b84b","--paper":"#F7F8FA","--ink":"#111827","--muted":"#b9c4d3","--panel":"#08264a","--line":"rgba(212,161,42,.22)","--focus":"#f5c85e"};
+ for(const [k,value] of Object.entries(websiteTokens))if(!websiteCss.includes(k+":"+value))errors.push("Brand token does not match live website CSS: "+k);
  const ratio=(a,b)=>{const l=h=>{const c=h.slice(1);const v=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2];};const x=l(a),y=l(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
  for(const p of t.contrastPairs||[])if(ratio(p.foreground,p.background)<4.5||Math.abs(ratio(p.foreground,p.background)-p.ratio)>.02)errors.push("Brand contrast pair invalid or stale: "+p.foreground+" on "+p.background);
 }catch(e){errors.push("Brand token validation error: "+e.message);}
