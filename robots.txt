@@ -1,5 +1,21 @@
+# Public site content is available to search engines and answer engines.
 User-agent: *
 Allow: /
-Allow: /assets/
+
+# Explicit search and answer-engine crawlers; no public routes are disallowed.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://shalimoosavi.github.io/SAYANJALI_NEXUS/sitemap.xml
