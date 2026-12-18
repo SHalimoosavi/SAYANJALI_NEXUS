@@ -44,7 +44,7 @@
 
 
 /* Global Operations illustration system — brand palette, editorial geometry and responsive layouts */
-.ops-hero{background:radial-gradient(ellipse at 75% 0%,rgba(10,61,122,.8),transparent 55%),linear-gradient(150deg,#041e3f,#062b5b 65%,#03172f);border-bottom:1px solid var(--line)}
+.ops-hero{border-bottom:1px solid var(--line)}
 .ops-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,3.5rem)}
 .ops-hero-copy{min-width:0}
 .ops-hero .eyebrow{color:var(--gold-light)}
