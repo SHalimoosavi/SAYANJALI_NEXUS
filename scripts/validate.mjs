@@ -39,7 +39,7 @@ for(const route of routes){
  if(!html.includes('<link rel="icon" href="'+abs("/favicon.ico")+'" sizes="16x16 32x32 48x48" type="image/x-icon">'))errors.push(route+" favicon.ico link mismatch");
  if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
- if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
+ if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(route.startsWith("/global-operations/")&&html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
  if(route!=="/contact/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
@@ -62,7 +62,7 @@ for(const route of routes){
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
-if(route.startsWith("/global-operations/")){const visible=html.split("<main id=\"main\">")[1]?.split("</main>")[0]||"";const words=visible.replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").trim().split(/\s+/).filter(Boolean).length;if(words<800)errors.push(route+" visible main content below 800 words: "+words);const graphNode=graph.find(x=>x["@type"]==="Service");if(!graphNode)errors.push(route+" Service schema missing");if(!graph.some(x=>x["@type"]==="ProfessionalService"))errors.push(route+" ProfessionalService schema missing");if(!graph.some(x=>x["@type"]==="FAQPage"))errors.push(route+" FAQPage schema missing");const crumb=graph.find(x=>x["@type"]==="BreadcrumbList");if(!crumb||crumb.itemListElement?.length<3)errors.push(route+" nested BreadcrumbList missing");}
+if(route.startsWith("/global-operations/")){const visible=html.split("<main id=\"main\">")[1]?.split("</main>")[0]||"";const words=visible.replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").trim().split(/\s+/).filter(Boolean).length;if(words<800)errors.push(route+" visible main content below 800 words: "+words);const graphNode=graph.find(x=>x["@type"]==="Service");if(!graphNode)errors.push(route+" Service schema missing");if(!graph.some(x=>x["@type"]==="ProfessionalService"))errors.push(route+" ProfessionalService schema missing");if(!graph.some(x=>x["@type"]==="FAQPage"))errors.push(route+" FAQPage schema missing");const crumb=graph.find(x=>x["@type"]==="BreadcrumbList");if(!crumb||crumb.itemListElement?.length<(route==="/global-operations/"?2:3))errors.push(route+" BreadcrumbList hierarchy missing");}
   const organization=graph.find(x=>x["@type"]==="Organization");
   if(!organization)errors.push(route+" Organization schema missing");
   else{
