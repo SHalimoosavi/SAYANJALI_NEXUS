@@ -49,7 +49,7 @@
 .ops-hero-copy{min-width:0}
 .ops-hero .eyebrow{color:var(--gold-light)}
 .ops-hero h1{color:var(--paper);max-width:18ch}
-.ops-hero .lead{color:inherit}
+
 .ops-art{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(192,192,192,.5);border-radius:20px;background:var(--navy-deep);box-shadow:0 16px 42px rgba(4,30,63,.28)}
 .ops-art picture{display:block}
 .ops-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
