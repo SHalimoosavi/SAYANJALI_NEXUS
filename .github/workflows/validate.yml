@@ -81,7 +81,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Capture before and after Global Operations screenshots
         env:
-          GLOBAL_OPS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GLOBAL_OPS_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node scripts/global-operations-visual-snapshots.mjs
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
