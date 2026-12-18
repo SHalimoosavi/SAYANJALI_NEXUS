@@ -39,6 +39,7 @@ try{
  const out=path.join(root,"artifacts","screenshots");
  fs.mkdirSync(out,{recursive:true});
  for(const [variant,port,rootDir] of [["before",4174,baselineRoot],["after",4175,root]]){
+  fs.mkdirSync(path.join(out,variant),{recursive:true});
   const page=await browser.newPage();
   await page.route("https://shalimoosavi.github.io/SAYANJALI_NEXUS/**",async route=>{
    const url=new URL(route.request().url());
@@ -55,7 +56,7 @@ try{
    for(const [name,route] of routes){
     const response=await page.goto("http://127.0.0.1:"+port+basePath+route.slice(1),{waitUntil:"networkidle",timeout:30000});
     if(!response?.ok())throw new Error(variant+" screenshot route failed: "+route+" at "+width+"px");
-    await page.evaluate(()=>document.fonts?.ready);
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
     await page.locator("main .ops-art img").first().waitFor({state:"visible"});
     await page.screenshot({path:path.join(out,variant,"global-operations-"+name+"-"+width+".png"),fullPage:true});
    }
