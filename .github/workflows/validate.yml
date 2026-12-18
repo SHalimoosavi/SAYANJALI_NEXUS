@@ -7,6 +7,7 @@ on:
       - main
       - fix/main-ci-validate
       - careers-founder-photo-polish
+      - feat/director-shabber-ali-khan
       - brand-logo-favicon
       - contact-page-rebuild
   pull_request:
@@ -19,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/contact-page-rebuild'
+    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/feat/director-shabber-ali-khan' || github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/contact-page-rebuild'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,12 +37,16 @@ jobs:
         run: npm ci
       - name: Process founder image
         run: node scripts/process-founder-image.mjs
+      - name: Process director image
+        run: node scripts/process-director-image.mjs
       - name: Process supplied brand logo and favicon assets
         run: node scripts/process-brand-images.mjs
       - name: Generate static pages
         run: node scripts/build.mjs
       - name: Validate founder image assets and entity data
         run: node scripts/validate-founder-assets.mjs
+      - name: Validate director image assets and entity data
+        run: node scripts/validate-director-assets.mjs
       - name: Validate brand image and favicon assets
         run: node scripts/validate-brand-images.mjs
       - name: Validate image sitemap XML
@@ -96,6 +101,16 @@ jobs:
           retention-days: 14
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
+      - name: Capture director leadership section at 375px and 1440px
+        run: node scripts/director-visual-snapshots.mjs
+      - name: Upload director leadership screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: director-leadership-screenshots
+          path: artifacts/screenshots/director-leadership-*.png
+          if-no-files-found: warn
+          retention-days: 14
       - name: Audit Contact with Lighthouse
         run: node scripts/lighthouse-contact.mjs
       - name: Audit Careers with Lighthouse
@@ -123,7 +138,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Commit generated brand assets, lockfile and static pages to feature branch
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/contact-page-rebuild')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/feat/director-shabber-ali-khan' || github.ref == 'refs/heads/contact-page-rebuild')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

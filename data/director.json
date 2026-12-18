@@ -1,0 +1,24 @@
+{
+  "name": "Shabber Ali Khan",
+  "title": "Director and Treasurer",
+  "alt": "Portrait of Shabber Ali Khan, Director and Treasurer",
+  "source": "source-assets/shabber-ali-khan-original.jpg",
+  "crop": {
+    "left": 200,
+    "top": 180,
+    "width": 1048,
+    "height": 1310
+  },
+  "images": {
+    "portrait-480-avif": "assets/img/shabber-ali-khan-portrait-4x5-480.avif",
+    "portrait-480-webp": "assets/img/shabber-ali-khan-portrait-4x5-480.webp",
+    "portrait-960-avif": "assets/img/shabber-ali-khan-portrait-4x5-960.avif",
+    "portrait-960-webp": "assets/img/shabber-ali-khan-portrait-4x5-960.webp",
+    "portrait-jpeg": "assets/img/shabber-ali-khan-portrait-4x5-960.jpg",
+    "square-480-avif": "assets/img/shabber-ali-khan-square-1x1-480.avif",
+    "square-480-webp": "assets/img/shabber-ali-khan-square-1x1-480.webp",
+    "square-960-avif": "assets/img/shabber-ali-khan-square-1x1-960.avif",
+    "square-960-webp": "assets/img/shabber-ali-khan-square-1x1-960.webp",
+    "square-jpeg": "assets/img/shabber-ali-khan-square-1x1-960.jpg"
+  }
+}

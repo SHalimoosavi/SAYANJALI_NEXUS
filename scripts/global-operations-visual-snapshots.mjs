@@ -31,6 +31,13 @@ if(worktree.status!==0)throw new Error("Could not create baseline worktree: "+wo
 let browser;const servers=[];
 try{
  fs.symlinkSync(path.join(root,"node_modules"),path.join(baselineRoot,"node_modules"),"dir");
+ const directorProcessor=path.join(baselineRoot,"scripts/process-director-image.mjs");
+ if(fs.existsSync(directorProcessor)&&fs.existsSync(path.join(baselineRoot,"data/director.json"))){
+  fs.copyFileSync(path.join(root,"scripts/process-director-image.mjs"),directorProcessor);
+  fs.copyFileSync(path.join(root,"data/director.json"),path.join(baselineRoot,"data/director.json"));
+  const directorBuild=spawnSync(process.execPath,[directorProcessor],{cwd:baselineRoot,encoding:"utf8",stdio:"inherit"});
+  if(directorBuild.status!==0)throw new Error("Baseline director image generation failed at "+baseSha);
+ }
  const build=spawnSync(process.execPath,[path.join(baselineRoot,"scripts/build.mjs")],{cwd:baselineRoot,encoding:"utf8",stdio:"inherit"});
  if(build.status!==0)throw new Error("Baseline build failed at "+baseSha);
  const beforeServer=makeServer(baselineRoot),afterServer=makeServer(root);

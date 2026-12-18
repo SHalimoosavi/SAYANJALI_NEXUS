@@ -8,7 +8,7 @@ const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
 const basePath="/SAYANJALI_NEXUS/",localBase="http://127.0.0.1:"+port+basePath;
 const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
 if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found");
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".json":"application/json"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".ico":"image/x-icon",".json":"application/json"};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,"http://127.0.0.1"),rel=u.pathname.startsWith(basePath)?u.pathname.slice(basePath.length):u.pathname.slice(1);let name=rel||"index.html";if(name.endsWith("/"))name+="index.html";const file=path.resolve(root,name);if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(e,bytes)=>{if(e){res.writeHead(404).end();return;}const body=path.extname(file)===".html"?Buffer.from(bytes.toString("utf8").split(site.siteUrl).join(localBase)):bytes;res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(body);});});
 const url=localBase+"about/";
 try{
@@ -20,5 +20,5 @@ try{
  const result=JSON.parse(fs.readFileSync(report,"utf8"));
  const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,Math.round(result.categories[k].score*100)]));
  console.log("Lighthouse About scores:",JSON.stringify(scores));
- if(Object.values(scores).some(score=>score<90))process.exitCode=1;
+ const minimums={performance:90,accessibility:95,"best-practices":95,seo:100};for(const [key,minimum] of Object.entries(minimums))if(scores[key]<minimum){console.error("Lighthouse "+key+" score "+scores[key]+" is below "+minimum);process.exitCode=1;}
 }finally{await new Promise(resolve=>server.close(resolve));}
