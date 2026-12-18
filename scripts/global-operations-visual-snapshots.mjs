@@ -61,7 +61,8 @@ try{
     for(let index=0;index<await images.count();index++){
      const image=images.nth(index);
      await image.scrollIntoViewIfNeeded();
-     await image.evaluate(element=>element.decode());
+     try{await page.waitForFunction(element=>element.complete&&element.naturalWidth>0,await image.elementHandle(),{timeout:15000});}
+     catch{const state=await image.evaluate(element=>({src:element.currentSrc,complete:element.complete,naturalWidth:element.naturalWidth}));throw new Error("Screenshot illustration failed to load: "+JSON.stringify(state));}
     }
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(out,variant,"global-operations-"+name+"-"+width+".png"),fullPage:true});
