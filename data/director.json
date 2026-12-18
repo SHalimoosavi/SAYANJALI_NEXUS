@@ -4,10 +4,10 @@
   "alt": "Portrait of Shabber Ali Khan, Director and Treasurer",
   "source": "source-assets/shabber-ali-khan-original.jpg",
   "crop": {
-    "left": 0,
-    "top": 125,
-    "width": 1449,
-    "height": 1811
+    "left": 200,
+    "top": 180,
+    "width": 1048,
+    "height": 1310
   },
   "images": {
     "portrait-480-avif": "assets/img/shabber-ali-khan-portrait-4x5-480.avif",
