@@ -157,14 +157,14 @@ else{
 const opsCssText=fs.readFileSync(path.join(root,"assets/site.css"),"utf8");
 const opsCssStart=opsCssText.indexOf("/* Global Operations landing page */");
 if(opsCssStart<0)errors.push("Global Operations CSS section marker missing");
-else if(/#008000|#3FA535|rgba\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700|var\\(--green\\)/i.test(opsCssText.slice(opsCssStart)))errors.push("Global Operations CSS contains a retired green/legacy palette value");
+else if(/#008000|#3FA535|rgba\(0,\s*128,\s*0|#142018|#8B4513|#0A0A0A|#FFD700|var\(--green\\)/i.test(opsCssText.slice(opsCssStart)))errors.push("Global Operations CSS contains a retired green/legacy palette value");
 const artworkSource=fs.readFileSync(path.join(root,"scripts/build-global-operations-artwork.mjs"),"utf8");
-if(/#008000|#3FA535|rgba\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700|C\.green|C\.brown|C\.black/i.test(artworkSource))errors.push("Global Operations artwork generator contains a retired green/legacy palette value");
+if(/#008000|#3FA535|rgba\(0,\s*128,\s*0|#142018|#8B4513|#0A0A0A|#FFD700|C\.green|C\.brown|C\.black/i.test(artworkSource))errors.push("Global Operations artwork generator contains a retired green/legacy palette value");
 const artworkDir=path.join(root,"assets/global-operations");
 if(fs.existsSync(artworkDir)){
  for(const file of fs.readdirSync(artworkDir).filter(name=>name.endsWith(".svg"))){
   const svg=fs.readFileSync(path.join(artworkDir,file),"utf8");
-  if(/#008000|#3FA535|rgba\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700/i.test(svg))errors.push("Global Operations SVG contains a retired green/legacy palette value: "+file);
+  if(/#008000|#3FA535|rgba\(0,\s*128,\s*0|#142018|#8B4513|#0A0A0A|#FFD700/i.test(svg))errors.push("Global Operations SVG contains a retired green/legacy palette value: "+file);
  }
 }
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
