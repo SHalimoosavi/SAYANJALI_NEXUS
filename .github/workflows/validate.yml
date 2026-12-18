@@ -84,6 +84,22 @@ jobs:
           path: /tmp/sayanjali-global-operations-lighthouse/
           if-no-files-found: warn
           retention-days: 14
+      - name: Commit generated Global Operations SVG and raster assets to the feature branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          FEATURE_BRANCH: ${{ github.head_ref }}
+        run: |
+          git fetch origin "$FEATURE_BRANCH"
+          git checkout "$FEATURE_BRANCH"
+          git pull --ff-only origin "$FEATURE_BRANCH"
+          git add assets/global-operations/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build: add optimized Global Operations visual assets"
+            git push origin "$FEATURE_BRANCH"
+          fi
+
       - name: Commit generated brand assets, lockfile and static pages to feature branch
         if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/contact-page-rebuild')
         run: |
