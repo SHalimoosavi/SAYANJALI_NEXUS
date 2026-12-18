@@ -13,7 +13,7 @@ const routes=["/global-operations/","/global-operations/data-entry-processing/",
 const chrome=spawnSync("node",["-e","process.stdout.write(require('playwright').chromium.executablePath())"],{encoding:"utf8"});
 if(chrome.status!==0||!chrome.stdout.trim())throw new Error("Playwright Chromium executable not found.");
 fs.mkdirSync(reportDir,{recursive:true});
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".json":"application/json",".txt":"text/plain"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".ico":"image/x-icon",".json":"application/json",".txt":"text/plain"};
 const server=http.createServer((req,res)=>{
  try{
   const url=new URL(req.url,"http://127.0.0.1"),relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
