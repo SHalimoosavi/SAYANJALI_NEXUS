@@ -6,6 +6,7 @@ on:
       - build/company-site-v2
       - main
       - careers-founder-photo-polish
+      - feat/director-shabber-ali-khan
       - brand-logo-favicon
       - contact-page-rebuild
   pull_request:
@@ -18,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/contact-page-rebuild'
+    if: github.actor != 'github-actions[bot]' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/feat/director-shabber-ali-khan' || github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/contact-page-rebuild'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -136,7 +137,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Commit generated brand assets, lockfile and static pages to feature branch
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/contact-page-rebuild')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/feat/director-shabber-ali-khan' || github.ref == 'refs/heads/contact-page-rebuild')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
