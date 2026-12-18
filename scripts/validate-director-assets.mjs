@@ -20,7 +20,7 @@ for(const [key,[width,height,format]] of Object.entries(expected)){
  const file=path.join(process.cwd(),filename);
  if(!fs.existsSync(file)){errors.push("Missing director image: "+filename);continue;}
  const bytes=fs.readFileSync(file),m=await sharp(bytes).metadata();
- if(m.width!==width||m.height!==height||m.format!==format)errors.push("Wrong dimensions or format: "+filename);
+ const actualFormat=format==="avif"&&m.format==="heif"?"avif":m.format;if(m.width!==width||m.height!==height||actualFormat!==format)errors.push("Wrong dimensions or format: "+filename);
  if(bytes.length!==item.bytes)errors.push("Manifest byte count mismatch: "+filename);
  if(m.exif||m.iptc||m.xmp)errors.push("Image metadata remains: "+filename);
 }
