@@ -15,7 +15,7 @@ const fileFor=p=>path.join(root,p==="/"?"index.html":p.slice(1)+"index.html");
 const errors=[],external=new Set(),inbound=new Map(routes.map(p=>[p,0])),titles=new Set(),descriptions=new Set();
 const banned=["TODO","lorem","REPO-NAME","example.com","Termux","mobile-first","L1 Blockchain Live","Platform Ready","production reliability","99.9%"];
 const contrast=(a,b)=>{const lum=h=>{const v=h.replace("#","");const c=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-const pairs=[["#F7F8FA","#041e3f"],["#b9c4d3","#041e3f"],["#e8b84b","#041e3f"],["#ffe3a0","#08264a"],["#dce5f1","#03172f"],["#162235","#f5f7fb"],["#526175","#f5f7fb"],["#7a5200","#f5f7fb"],["#142033","#D4A12A"],["#203047","#e8eef6"]];
+const pairs=[["#b9c4d3","#03172f"],["#526175","#f5f7fb"],["#e8b84b","#041e3f"],["#F7F8FA","#041e3f"],["#b9c4d3","#041e3f"],["#e8b84b","#041e3f"],["#ffe3a0","#08264a"],["#dce5f1","#03172f"],["#162235","#f5f7fb"],["#526175","#f5f7fb"],["#7a5200","#f5f7fb"],["#142033","#D4A12A"],["#203047","#e8eef6"]];
 for(const [fg,bg] of pairs)if(contrast(fg,bg)<4.5)errors.push("Contrast below 4.5:1 for "+fg+" on "+bg);
 for(const route of routes){
  const file=fileFor(route);if(!fs.existsSync(file)){errors.push("Missing page "+route);continue;}
@@ -152,6 +152,19 @@ else{
  const pillarBytes=totalFor(manifest.pages.pillar.images);if(pillarBytes>manifest.budgets.pillarPageBytes)errors.push("Pillar image total exceeds budget: "+pillarBytes);
  for(const page of manifest.pages.services){const bytes=totalFor(page.images);if(bytes>manifest.budgets.servicePageBytes)errors.push(page.slug+" image total exceeds budget: "+bytes);}
  if(manifest.pages.services.length!==8||manifest.assets.filter(x=>x.format==="jpeg").length!==9)errors.push("Expected eight service illustrations and nine unique social images");
+}
+const opsCssText=fs.readFileSync(path.join(root,"assets/site.css"),"utf8");
+const opsCssStart=opsCssText.indexOf("/* Global Operations landing page */");
+if(opsCssStart<0)errors.push("Global Operations CSS section marker missing");
+else if(/#008000|#3FA535|rgba\\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700|var\\(--green\\)/i.test(opsCssText.slice(opsCssStart)))errors.push("Global Operations CSS contains a retired green/legacy palette value");
+const artworkSource=fs.readFileSync(path.join(root,"scripts/build-global-operations-artwork.mjs"),"utf8");
+if(/#008000|#3FA535|rgba\\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700|C\\.green|C\\.brown|C\\.black/i.test(artworkSource))errors.push("Global Operations artwork generator contains a retired green/legacy palette value");
+const artworkDir=path.join(root,"assets/global-operations");
+if(fs.existsSync(artworkDir)){
+ for(const file of fs.readdirSync(artworkDir).filter(name=>name.endsWith(".svg"))){
+  const svg=fs.readFileSync(path.join(artworkDir,file),"utf8");
+  if(/#008000|#3FA535|rgba\\(0,\\s*128,\\s*0|#142018|#8B4513|#0A0A0A|#FFD700/i.test(svg))errors.push("Global Operations SVG contains a retired green/legacy palette value: "+file);
+ }
 }
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
 if(!fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("Sitemap: "+site.siteUrl+"sitemap.xml"))errors.push("robots.txt sitemap mismatch");
