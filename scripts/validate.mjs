@@ -140,6 +140,7 @@ const imageManifestPath=path.join(root,"assets/global-operations/image-manifest.
 if(!fs.existsSync(imageManifestPath))errors.push("Global Operations image manifest missing");
 else{
  const manifest=JSON.parse(fs.readFileSync(imageManifestPath,"utf8")),assetByPath=new Map(manifest.assets.map(x=>[x.path,x]));
+ if(manifest.palette?.green||manifest.palette?.brown||manifest.palette?.black)errors.push("Global Operations image manifest retains retired green/brown/black palette entries");
  for(const item of manifest.assets){
   const file=path.join(root,item.path);
   if(!fs.existsSync(file)){errors.push("Missing Global Operations image: "+item.path);continue;}
