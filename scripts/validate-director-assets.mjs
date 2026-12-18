@@ -29,7 +29,9 @@ if(!about.includes('alt="'+data.alt+'"'))errors.push("Director portrait alt text
 if(!about.includes('width="960"')||!about.includes('height="1200"'))errors.push("Director portrait intrinsic dimensions missing");
 if(!about.includes('loading="lazy"'))errors.push("Director portrait must load lazily");
 if(!about.includes(data.name)||!about.includes(data.title))errors.push("Visible director identity missing");
-const jsonLd=(about.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)||[])[1];
+const marker='<script type="application/ld+json">';
+const markerStart=about.indexOf(marker),markerEnd=markerStart<0?-1:about.indexOf("</script>",markerStart+marker.length);
+const jsonLd=markerStart>=0&&markerEnd>markerStart?about.slice(markerStart+marker.length,markerEnd):"";
 const graph=jsonLd?JSON.parse(jsonLd)["@graph"]||[]:[];
 const person=graph.find(x=>x["@type"]==="Person"&&x.name===data.name);
 if(!person||person.jobTitle!==data.title||person.worksFor?.["@id"]!=="https://shalimoosavi.github.io/SAYANJALI_NEXUS/#organization")errors.push("Director Person schema must match visible identity and Organization");
