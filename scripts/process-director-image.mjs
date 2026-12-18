@@ -41,6 +41,6 @@ for(const kind of ["portrait","square"]){
  const m=await sharp(output).metadata();
  images.push({key,filename,width:m.width,height:m.height,format:"jpeg",mime:"image/jpeg",bytes:output.length});
 }
-const manifest={source:{path:data.source,format:meta.format,width:meta.width,height:meta.height,metadataStripped:true},crop:data.crop,treatment:"Unretouched crop of the supplied photograph. The portrait crop excludes the lower-left socket and cable; no face or background retouching.",images};
+const manifest={source:{path:data.source,format:meta.format,width:meta.width,height:meta.height,metadataStripped:false},crop:data.crop,treatment:"Unretouched crop of the supplied photograph. The portrait crop excludes the lower-left socket and cable; no face or background retouching.",images};
 fs.writeFileSync(path.join(outputDir,"director-image-manifest.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log(JSON.stringify(manifest,null,2));
