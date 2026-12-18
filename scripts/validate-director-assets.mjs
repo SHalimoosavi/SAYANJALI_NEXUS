@@ -4,7 +4,7 @@ import sharp from "sharp";
 const data=JSON.parse(fs.readFileSync("data/director.json","utf8"));
 const manifest=JSON.parse(fs.readFileSync("assets/img/director-image-manifest.json","utf8"));
 const errors=[];
-if(manifest.source?.path!==data.source||manifest.source?.width!==928||manifest.source?.height!==1600)errors.push("Director source manifest mismatch");
+if(manifest.source?.path!==data.source||manifest.source?.width!==1449||manifest.source?.height!==2576)errors.push("Director source manifest mismatch");
 if(fs.existsSync(data.source)===false)errors.push("Director source missing from source-assets");
 if(fs.existsSync("assets/img/shabber-ali-khan-original.jpg"))errors.push("Original director source must not be published under assets/img");
 const expected={
