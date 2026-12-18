@@ -45,7 +45,7 @@ for(const route of routes){
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
  if(route.startsWith("/global-operations/")){
-  const imageTags=[...html.matchAll(/<img\\b[^>]*>/g)].map(x=>x[0]);
+  const imageTags=[...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
   for(const tag of imageTags)for(const attr of ["alt=","width=","height="])if(!tag.includes(attr))errors.push(route+" image missing "+attr);
   const mainImages=imageTags.filter(tag=>!tag.includes('class="brand-mark"'));
   if(mainImages.length!==(route==="/global-operations/"?3:1))errors.push(route+" expected "+(route==="/global-operations/"?3:1)+" Global Operations illustration(s), found "+mainImages.length);
@@ -56,7 +56,7 @@ for(const route of routes){
    if((html.match(/loading="lazy"/g)||[]).length<2)errors.push("Pillar process and Hyderabad images must lazy-load");
    if(!html.includes("Five-stage delivery process")||!html.includes("ops-process-steps")||!html.includes("Hyderabad delivery centre"))errors.push("Pillar visual text alternatives or delivery-centre section missing");
   }
-  const jsonText=(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)||[])[1];
+  const jsonText=(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1];
   const graph=jsonText?JSON.parse(jsonText)["@graph"]||[]:[];
   const serviceNode=graph.find(x=>x["@type"]==="Service"&&x.url===abs(route));
   if(!serviceNode?.image||!html.includes(serviceNode.image))errors.push(route+" Service schema image must reference an illustration included on the page");
