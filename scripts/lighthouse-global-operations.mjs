@@ -38,8 +38,9 @@ try{
   const metrics=Object.fromEntries(["first-contentful-paint","largest-contentful-paint","speed-index","total-blocking-time","cumulative-layout-shift"].map(k=>{const a=result.audits[k];return [k,a?{displayValue:a.displayValue||null,numericValue:a.numericValue??null}:null];}));
   const item={route,scores,metrics,requestedUrl:result.requestedUrl,finalDisplayedUrl:result.finalDisplayedUrl,fetchTime:result.fetchTime};
   summary.push(item);console.log("GLOBAL OPERATIONS LIGHTHOUSE:",JSON.stringify(item));
-  if(scores.performance<90||scores.accessibility<95||scores.seo!==100)throw new Error("Acceptance threshold missed for "+route+": "+JSON.stringify(scores));
+  const cls=metrics["cumulative-layout-shift"]?.numericValue??Infinity;
+  if(scores.performance<90||scores.accessibility<95||scores["best-practices"]<95||scores.seo!==100||cls>0.02)throw new Error("Acceptance threshold missed for "+route+": "+JSON.stringify({scores,cls}));
  }
  fs.writeFileSync(path.join(reportDir,"summary.json"),JSON.stringify(summary,null,2)+"\n");
- console.log("All nine Global Operations Lighthouse audits met Performance >=90, Accessibility >=95 and SEO =100.");
+ console.log("All nine Global Operations Lighthouse audits met Performance >=90, Accessibility >=95, Best Practices >=95, SEO =100 and CLS <=0.02.");
 }finally{await new Promise(resolve=>server.close(resolve));}
