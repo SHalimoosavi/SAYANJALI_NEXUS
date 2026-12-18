@@ -71,7 +71,7 @@ try {
         if(count!==expected)errors.push("Wrong illustration count on "+route+": "+count);
         for(let n=0;n<count;n++){
           const img=visuals.nth(n);
-          try{await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}catch(error){const state=await img.evaluate(el=>({alt:el.alt,complete:el.complete,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,currentSrc:el.currentSrc}));errors.push("Illustration failed to decode on "+route+": "+JSON.stringify(state)+"; "+error.message);}
+          await img.scrollIntoViewIfNeeded();await page.waitForFunction(el=>el.complete,await img.elementHandle(),{timeout:10000});const loadedState=await img.evaluate(el=>({complete:el.complete,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,currentSrc:el.currentSrc}));if(!loadedState.complete||loadedState.naturalWidth===0)errors.push("Illustration did not load on "+route+": "+JSON.stringify(loadedState));
           const attrs=await img.evaluate(el=>({alt:el.alt,width:el.getAttribute("width"),height:el.getAttribute("height"),loading:el.loading,fetchpriority:el.getAttribute("fetchpriority"),currentSrc:el.currentSrc,srcset:el.closest("picture")?.querySelector('source[type="image/avif"]')?.getAttribute("srcset"),sizes:el.closest("picture")?.querySelector('source[type="image/avif"]')?.getAttribute("sizes")}));
           if(!attrs.alt||attrs.width!=="960"||attrs.height!=="720")errors.push("Illustration missing accessible text or intrinsic dimensions on "+route);
           if(n===0&&(attrs.loading!=="eager"||attrs.fetchpriority!=="high"))errors.push("Hero illustration must be eager and high-priority on "+route);
