@@ -99,6 +99,16 @@ jobs:
           retention-days: 14
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
+      - name: Capture director leadership section at 375px and 1440px
+        run: node scripts/director-visual-snapshots.mjs
+      - name: Upload director leadership screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: director-leadership-screenshots
+          path: artifacts/screenshots/director-leadership-*.png
+          if-no-files-found: warn
+          retention-days: 14
       - name: Audit Contact with Lighthouse
         run: node scripts/lighthouse-contact.mjs
       - name: Audit Careers with Lighthouse
