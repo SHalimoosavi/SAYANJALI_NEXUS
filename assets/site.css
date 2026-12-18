@@ -15,7 +15,7 @@
 .form-status{padding:1rem;border:1px solid var(--line);border-radius:10px;background:rgba(8,38,74,.72)}
 .form-status[data-state=success]{border-color:#3FA535}
 .form-status[data-state=error]{border-color:#c66}
-.form-status[data-state=loading]{border-color:var(--gold)}
+.form-status[data-state=loading]{border-color:#FFD700}
 .honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
 .site-footer a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
@@ -40,4 +40,4 @@
 /* Global Operations landing page */
 .ops-cta{padding:1.5rem;border:1px solid var(--gold);border-radius:var(--radius);background:linear-gradient(135deg,rgba(212,161,42,.12),rgba(8,38,74,.72))}.ops-cta h3{font:400 clamp(1.35rem,3vw,1.9rem)/1.2 var(--serif)}.ops-cta p{max-width:780px}
 
-.ops-extraction-summary{margin:1rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid var(--silver);border-left:4px solid var(--green);border-radius:var(--radius);background:rgba(0,128,0,.08)}.ops-extraction-summary p{margin:.35rem 0;max-width:78ch}.ops-extraction-summary strong{color:var(--gold)}
+.ops-extraction-summary{margin:1rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid #C0C0C0;border-left:4px solid #008000;border-radius:var(--radius);background:rgba(0,128,0,.08)}.ops-extraction-summary p{margin:.35rem 0;max-width:78ch}.ops-extraction-summary strong{color:var(--gold)}
