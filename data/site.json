@@ -120,6 +120,10 @@
     "/careers/": {
       "title": "Careers | SAYANJALI NEXUS Hyderabad",
       "description": "Explore careers at SAYANJALI NEXUS in Hyderabad, India. View current remote freelance opportunities and apply online with your CV for consideration."
+    },
+    "/global-operations/": {
+      "title": "Global Operations & BPO | SAYANJALI NEXUS",
+      "description": "Back-office support for international businesses: data processing, virtual assistance, CRM administration, lead research and customer operations from India."
     }
   }
 }
