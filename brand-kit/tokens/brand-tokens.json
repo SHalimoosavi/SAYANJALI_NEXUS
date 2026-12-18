@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "name": "SAYANJALI NEXUS",
+    "legalName": "SAYANJALI NEXUS PRIVATE LIMITED",
+    "tagline": {
+      "value": "The Giver",
+      "status": "pending founder approval"
+    },
+    "brandPersonality": {
+      "value": "luxury, prestigious, minimalist",
+      "status": "pending founder approval"
+    },
+    "positioning": "Global technology + business services company",
+    "version": "1.0.1"
+  },
+  "colors": {
+    "primary": {
+      "navy": "#062B5B"
+    },
+    "background": {
+      "deepNavy": "#041e3f",
+      "paper": "#F7F8FA",
+      "panel": "#08264a"
+    },
+    "secondary": {
+      "blue": "#0a3d7a",
+      "silver": "#C0C0C0"
+    },
+    "accent": {
+      "gold": "#D4A12A",
+      "lightGold": "#e8b84b"
+    },
+    "text": {
+      "onDark": "#F7F8FA",
+      "onLight": "#111827",
+      "mutedOnDark": "#b9c4d3",
+      "mutedOnLight": "#526175",
+      "goldOnLight": "#7a5200"
+    },
+    "lightMode": {
+      "text": "#162235",
+      "muted": "#526175",
+      "background": "#f5f7fb",
+      "panel": "#fff",
+      "line": "rgba(6,43,91,.18)",
+      "goldLight": "#7a5200",
+      "focus": "#062B5B"
+    },
+    "siteTokens": {
+      "navy": "#062B5B",
+      "navyDeep": "#041e3f",
+      "navyMid": "#0a3d7a",
+      "gold": "#D4A12A",
+      "goldLight": "#e8b84b",
+      "paper": "#F7F8FA",
+      "ink": "#111827",
+      "muted": "#b9c4d3",
+      "panel": "#08264a",
+      "line": "rgba(212,161,42,.22)",
+      "focus": "#f5c85e"
+    }
+  },
+  "contrastPairs": [
+    {
+      "foreground": "#F7F8FA",
+      "background": "#041e3f",
+      "ratio": 15.65
+    },
+    {
+      "foreground": "#e8b84b",
+      "background": "#041e3f",
+      "ratio": 9.02
+    },
+    {
+      "foreground": "#b9c4d3",
+      "background": "#041e3f",
+      "ratio": 9.42
+    },
+    {
+      "foreground": "#111827",
+      "background": "#F7F8FA",
+      "ratio": 16.69
+    },
+    {
+      "foreground": "#526175",
+      "background": "#F7F8FA",
+      "ratio": 5.94
+    },
+    {
+      "foreground": "#7a5200",
+      "background": "#F7F8FA",
+      "ratio": 6.51
+    }
+  ]
+}
