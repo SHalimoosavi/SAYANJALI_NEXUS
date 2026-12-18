@@ -13,7 +13,7 @@ try {
 }
 
 const basePath="/SAYANJALI_NEXUS/";
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".json":"application/json"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".avif":"image/avif",".ico":"image/x-icon",".json":"application/json"};
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,"http://127.0.0.1");
   let relative=url.pathname.startsWith(basePath)?url.pathname.slice(basePath.length):url.pathname.slice(1);
@@ -61,10 +61,25 @@ try {
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
       const brandImages=await page.locator(".site-header .brand img.brand-mark, .site-footer .brand img.brand-mark").evaluateAll(items=>items.map(img=>({complete:img.complete,naturalWidth:img.naturalWidth,alt:img.alt,width:img.getAttribute("width"),height:img.getAttribute("height"),loading:img.getAttribute("loading")})));
       if(brandImages.length!==2||brandImages.some(img=>!img.complete||img.naturalWidth===0||!img.alt||!img.width||!img.height||img.loading==="lazy"))errors.push("Header/footer emblem failed to render or has invalid intrinsic attributes on "+route+" at "+width+"px");
-      const expectedSocial=route==="/about/"?"syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg":"sayanjali-nexus-og-1200x630.png";
+      const expectedSocial=route==="/about/"?"syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg":(route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):"sayanjali-nexus-og-1200x630.png");
       const social=await page.locator('meta[property="og:image"]').getAttribute("content");
       const twitter=await page.locator('meta[name="twitter:image"]').getAttribute("content");
       if(!social?.includes(expectedSocial)||!twitter?.includes(expectedSocial))errors.push("Wrong social preview image on "+route);
+      if(route.startsWith("/global-operations/")){
+        const visuals=page.locator("main .ops-art img");
+        const count=await visuals.count(),expected=route==="/global-operations/"?3:1;
+        if(count!==expected)errors.push("Wrong illustration count on "+route+": "+count);
+        for(let n=0;n<count;n++){
+          const img=visuals.nth(n);
+          try{await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}catch(error){errors.push("Illustration failed to decode on "+route+": "+error.message);}
+          const attrs=await img.evaluate(el=>({alt:el.alt,width:el.getAttribute("width"),height:el.getAttribute("height"),loading:el.loading,fetchpriority:el.getAttribute("fetchpriority"),currentSrc:el.currentSrc,srcset:el.closest("picture")?.querySelector('source[type="image/avif"]')?.getAttribute("srcset"),sizes:el.closest("picture")?.querySelector('source[type="image/avif"]')?.getAttribute("sizes")}));
+          if(!attrs.alt||attrs.width!=="960"||attrs.height!=="720")errors.push("Illustration missing accessible text or intrinsic dimensions on "+route);
+          if(n===0&&(attrs.loading!=="eager"||attrs.fetchpriority!=="high"))errors.push("Hero illustration must be eager and high-priority on "+route);
+          if(n>0&&attrs.loading!=="lazy")errors.push("Below-fold illustration must lazy-load on "+route);
+          if(!attrs.srcset?.includes("480w")||!attrs.srcset?.includes("960w")||!attrs.sizes)errors.push("Responsive illustration source missing srcset/sizes on "+route);
+          if(!attrs.currentSrc.endsWith(".avif")&&!attrs.currentSrc.endsWith(".webp")&&!attrs.currentSrc.endsWith(".svg"))errors.push("Unexpected illustration format on "+route);
+        }
+      }
       if(route==="/about/"){
         const full=page.locator(".brand-card img");
         if(await full.count()!==1||!(await full.evaluate(img=>img.complete&&img.naturalWidth>0&&img.alt.length>0)))errors.push("About full logo card did not render");
