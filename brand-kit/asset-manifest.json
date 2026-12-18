@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "preservation": "Master logo artwork remains unchanged; no redraw, recolouring, filters or overlays.",
+  "palette": {
+    "source": "assets/site.css and scripts/build-global-operations-artwork.mjs",
+    "roles": {
+      "primary": "#062B5B",
+      "background": "#041e3f",
+      "blue": "#0a3d7a",
+      "accent": "#D4A12A",
+      "accentLight": "#e8b84b",
+      "silver": "#C0C0C0",
+      "paper": "#F7F8FA",
+      "text": "#111827",
+      "mutedDark": "#b9c4d3",
+      "mutedLight": "#526175"
+    }
+  },
+  "masterSources": [
+    {
+      "role": "full-logo-vector",
+      "path": "source-assets/sayanjali-nexus-logo.svg",
+      "viewBox": "0 0 1083 1226"
+    },
+    {
+      "role": "emblem-vector",
+      "path": "source-assets/sayanjali-nexus-mark.svg",
+      "viewBox": "0 0 852 870"
+    },
+    {
+      "role": "full-logo-raster-master",
+      "path": "source-assets/sayanjali-nexus-logo-full.png",
+      "width": 1083,
+      "height": 1226
+    },
+    {
+      "role": "emblem-raster-master",
+      "path": "source-assets/sayanjali-nexus-mark.png",
+      "width": 852,
+      "height": 870
+    },
+    {
+      "role": "open-graph-master",
+      "path": "source-assets/sayanjali-nexus-og-1200x630.png",
+      "width": 1200,
+      "height": 630
+    }
+  ],
+  "publishedDerivatives": {
+    "directory": "assets/brand/",
+    "manifest": "assets/brand/brand-image-manifest.json"
+  },
+  "templates": [
+    "brand-kit/templates/letterhead.svg",
+    "brand-kit/templates/business-card-front.svg",
+    "brand-kit/templates/business-card-back.svg",
+    "brand-kit/templates/social-post.svg",
+    "brand-kit/templates/presentation-cover.svg",
+    "brand-kit/templates/email-signature.html"
+  ],
+  "rules": [
+    "Do not alter master artwork.",
+    "Use a light #F7F8FA or white panel behind the original logo on navy backgrounds.",
+    "Maintain documented clear space.",
+    "Do not present conceptual art as documentary evidence."
+  ],
+  "approvals": {
+    "tagline": {
+      "value": "The Giver",
+      "status": "pending founder approval"
+    },
+    "brandPersonality": {
+      "value": "luxury, prestigious, minimalist",
+      "status": "pending founder approval"
+    }
+  }
+}

@@ -83,6 +83,16 @@ jobs:
         env:
           GLOBAL_OPS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/global-operations-visual-snapshots.mjs
+      - name: Capture corporate brand-kit template previews
+        run: node scripts/brand-kit-visual-snapshots.mjs
+      - name: Upload corporate brand-kit template screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corporate-brand-kit-template-screenshots
+          path: /tmp/sayanjali-brand-kit-previews/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Check responsive layouts at five viewport widths
         run: node scripts/browser-check.mjs
       - name: Audit Contact with Lighthouse

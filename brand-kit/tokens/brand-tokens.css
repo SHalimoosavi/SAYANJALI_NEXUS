@@ -1,0 +1,15 @@
+/* SAYANJALI NEXUS brand tokens — aligned to assets/site.css */
+:root {
+ --sn-navy:#062B5B; --sn-navy-deep:#041e3f; --sn-blue:#0a3d7a;
+ --sn-gold:#D4A12A; --sn-gold-light:#e8b84b; --sn-silver:#C0C0C0;
+ --sn-paper:#F7F8FA; --sn-ink:#111827; --sn-muted:#b9c4d3; --sn-panel:#08264a;
+ --sn-line:rgba(212,161,42,.22); --sn-focus:#f5c85e;
+ --sn-font-display:Georgia,"Times New Roman",serif;
+ --sn-font-sans:Inter,"Segoe UI",Arial,sans-serif;
+ --sn-font-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media(prefers-color-scheme:light){:root{
+ --sn-paper:#162235; --sn-muted:#526175; --sn-navy-deep:#f5f7fb;
+ --sn-panel:#fff; --sn-line:rgba(6,43,91,.18); --sn-gold-light:#7a5200;
+ --sn-focus:#062B5B;
+}}

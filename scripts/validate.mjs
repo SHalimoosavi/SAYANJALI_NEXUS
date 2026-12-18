@@ -136,6 +136,24 @@ const sitemapText=fs.readFileSync("sitemap.xml","utf8");for(const key of ["full-
 for(const p of ["llms.txt","llms-full.txt"]){const text=fs.readFileSync(p,"utf8");if(!text.includes(abs(brandItem("full-512-png").filename))||!text.includes(abs(brandItem("mark-512-png").filename)))errors.push(p+" missing published brand logo URLs");}
 if(!fs.readFileSync("assets/site.css","utf8").includes(".brand-mark{display:block;width:42px;height:42px"))errors.push("Dark-header brand mark styling missing");
 
+
+const corporateBrandKitFiles=["brand-kit/README.md","brand-kit/CHANGELOG.md","brand-kit/asset-manifest.json","brand-kit/brand-guidelines.md","brand-kit/brand-strategy.md","brand-kit/logo-usage.md","brand-kit/visual-system.md","brand-kit/voice-and-messaging.md","brand-kit/tokens/brand-tokens.json","brand-kit/tokens/brand-tokens.css","brand-kit/templates/letterhead.svg","brand-kit/templates/business-card-front.svg","brand-kit/templates/business-card-back.svg","brand-kit/templates/social-post.svg","brand-kit/templates/presentation-cover.svg","brand-kit/templates/email-signature.html"];
+const retiredBrandPalette=/#008000|#8B4513|#0A0A0A|#F2F2F2|#FFD700|#006400|#71380F|#E8F2E8|#FFF7CC|#F3E8E1|#E9E9E9/i;
+for(const relative of corporateBrandKitFiles){const file=path.join(root,relative);if(!fs.existsSync(file))errors.push("Missing corporate brand-kit file: "+relative);else if(retiredBrandPalette.test(fs.readFileSync(file,"utf8")))errors.push("Retired palette value in brand-kit file: "+relative);}
+try{
+ const t=JSON.parse(fs.readFileSync(path.join(root,"brand-kit/tokens/brand-tokens.json"),"utf8"));
+ const expected={navy:"#062B5B",navyDeep:"#041e3f",navyMid:"#0a3d7a",gold:"#D4A12A",goldLight:"#e8b84b",paper:"#F7F8FA",ink:"#111827",muted:"#b9c4d3",panel:"#08264a",line:"rgba(212,161,42,.22)",focus:"#f5c85e"};
+ for(const [k,value] of Object.entries(expected))if(t.colors?.siteTokens?.[k]!==value)errors.push("Brand JSON site token mismatch: "+k);
+ const css=fs.readFileSync(path.join(root,"brand-kit/tokens/brand-tokens.css"),"utf8");
+ const checks={"--sn-navy":"#062B5B","--sn-navy-deep":"#041e3f","--sn-blue":"#0a3d7a","--sn-gold":"#D4A12A","--sn-gold-light":"#e8b84b","--sn-silver":"#C0C0C0","--sn-paper":"#F7F8FA","--sn-ink":"#111827","--sn-muted":"#b9c4d3","--sn-panel":"#08264a","--sn-line":"rgba(212,161,42,.22)","--sn-focus":"#f5c85e"};
+ for(const [k,value] of Object.entries(checks))if(!css.includes(k+":"+value)&&!css.includes(k+": "+value))errors.push("Brand CSS token mismatch: "+k);
+ const websiteCss=fs.readFileSync(path.join(root,"assets/site.css"),"utf8");
+ const websiteTokens={"--navy":"#062B5B","--navy-deep":"#041e3f","--navy-mid":"#0a3d7a","--gold":"#D4A12A","--gold-light":"#e8b84b","--paper":"#F7F8FA","--ink":"#111827","--muted":"#b9c4d3","--panel":"#08264a","--line":"rgba(212,161,42,.22)","--focus":"#f5c85e"};
+ for(const [k,value] of Object.entries(websiteTokens))if(!websiteCss.includes(k+":"+value))errors.push("Brand token does not match live website CSS: "+k);
+ const ratio=(a,b)=>{const l=h=>{const c=h.slice(1);const v=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2];};const x=l(a),y=l(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ for(const p of t.contrastPairs||[])if(ratio(p.foreground,p.background)<4.5||Math.abs(ratio(p.foreground,p.background)-p.ratio)>.02)errors.push("Brand contrast pair invalid or stale: "+p.foreground+" on "+p.background);
+}catch(e){errors.push("Brand token validation error: "+e.message);}
+
 const imageManifestPath=path.join(root,"assets/global-operations/image-manifest.json");
 if(!fs.existsSync(imageManifestPath))errors.push("Global Operations image manifest missing");
 else{
