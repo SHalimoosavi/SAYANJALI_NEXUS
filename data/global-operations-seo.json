@@ -48,37 +48,39 @@
     "faq": [
       [
         "Where is SAYANJALI NEXUS GLOBAL OPERATIONS based?",
-        "The operating base stated by SAYANJALI NEXUS PRIVATE LIMITED is Hyderabad, Telangana, India. The initial delivery model is a physical office and a 5–10-person team capacity allocated to contracted work."
+        "The operating base stated by SAYANJALI NEXUS PRIVATE LIMITED is Hyderabad, Telangana, India. The initial delivery model is a physical office and a 5–10-person team capacity allocated to contracted work. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "Which outsourcing services are available?",
-        "The portfolio covers data entry and processing, virtual assistance, lead generation, email and chat support, voice support, CRM management, accounting documentation and IT or technical support. Each engagement is subject to scope and capability review."
+        "The portfolio covers data entry and processing, virtual assistance, lead generation, email and chat support, voice support, CRM management, accounting documentation and IT or technical support. Each engagement is subject to scope and capability review. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "Do you support clients in the US, UK, UAE, Australia, Canada and EU?",
-        "International enquiries are welcome. Working hours, language needs, data-transfer requirements, local regulations and actual delivery capacity are confirmed separately for each proposed engagement."
+        "International enquiries are welcome. Working hours, language needs, data-transfer requirements, local regulations and actual delivery capacity are confirmed separately for each proposed engagement. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "Do you offer monthly, hourly and project contracts?",
-        "The planned commercial models are dedicated monthly team allocation, hourly operational support and fixed-scope projects. The suitable model depends on workload, deliverables and capacity."
+        "The planned commercial models are dedicated monthly team allocation, hourly operational support and fixed-scope projects. The suitable model depends on workload, deliverables and capacity. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "Do you guarantee cost savings, accuracy or sales results?",
-        "No unsupported outcome is guaranteed. Targets and acceptance criteria are agreed after reviewing the workflow, sample volume, quality checks and delivery assumptions."
+        "No unsupported outcome is guaranteed. Targets and acceptance criteria are agreed after reviewing the workflow, sample volume, quality checks and delivery assumptions. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "How do you handle client data?",
-        "Access, confidentiality, permitted purpose, storage, retention, deletion, incident escalation and cross-border processing instructions are agreed before production data or systems are accessed."
+        "Access, confidentiality, permitted purpose, storage, retention, deletion, incident escalation and cross-border processing instructions are agreed before production data or systems are accessed. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "Are you certified for ISO 27001, SOC 2 or other standards?",
-        "No such certification is claimed on this page. Any required certification or control evidence must be checked before the company accepts a corresponding contractual commitment."
+        "No such certification is claimed on this page. Any required certification or control evidence must be checked before the company accepts a corresponding contractual commitment. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ],
       [
         "How can a company request a proposal?",
-        "Email shalimoosavi@gmail.com with the company, country, service, approximate volume, systems, time zone and target start date. The team can review the requirement and discuss whether a scoped proposal is appropriate."
+        "Email shalimoosavi@gmail.com with the company, country, service, approximate volume, systems, time zone and target start date. The team can review the requirement and discuss whether a scoped proposal is appropriate. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
       ]
-    ]
+    ],
+    "definition": "SAYANJALI NEXUS GLOBAL OPERATIONS is the business-process outsourcing and managed back-office division of SAYANJALI NEXUS PRIVATE LIMITED, providing scoped operational support from Hyderabad, Telangana, India.",
+    "whoFor": "It is intended for international businesses that need clearly scoped data processing, administrative, customer-support, lead-research, CRM, documentation or technical workflows, with responsibilities and capacity agreed before delivery."
   },
   "services": [
     {
@@ -127,21 +129,39 @@
       "faq": [
         [
           "What information is needed for a data entry quote?",
-          "Provide sample source files, expected record volume, output fields, file formats, required checks, target dates and any data sensitivity or residency constraints. A representative sample is more useful than a volume estimate alone."
+          "Provide sample source files, expected record volume, output fields, file formats, required checks, target dates and any data sensitivity or residency constraints. A representative sample is more useful than a volume estimate alone. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you process scanned PDFs and forms?",
-          "Potentially, after reviewing scan quality, layout consistency, language, handwriting and the required validation. The pilot should identify unreadable or ambiguous fields and define how those records are reported."
+          "Potentially, after reviewing scan quality, layout consistency, language, handwriting and the required validation. The pilot should identify unreadable or ambiguous fields and define how those records are reported. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "How is data accuracy checked?",
-          "The parties agree validation rules and acceptance checks before work starts. Checks may include field completeness, formats, duplicates, allowed values and sample comparison with source material. A measured pilot is needed before setting performance targets."
+          "The parties agree validation rules and acceptance checks before work starts. Checks may include field completeness, formats, duplicates, allowed values and sample comparison with source material. A measured pilot is needed before setting performance targets. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you update our CRM or inventory system?",
-          "System updates can be considered when the client approves access, roles, training, audit expectations and permitted actions. A file-based workflow may be safer for an initial pilot."
+          "System updates can be considered when the client approves access, roles, training, audit expectations and permitted actions. A file-based workflow may be safer for an initial pilot. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "What does outsourced data processing include?",
+          "The scope can include structured data capture, document indexing, spreadsheet updates, record validation, duplicate checks and exception reporting. The client supplies approved source material, field definitions and acceptance rules. A sample-based pilot helps confirm complexity, handling time and quality expectations before a larger volume is committed."
+        ],
+        [
+          "How is data entry priced in India?",
+          "Pricing depends on record complexity, source quality, language, volume, validation depth, turnaround and whether work is hourly, project-based or assigned to a dedicated team. Any figures discussed are indicative planning estimates, not a binding offer. A written quote follows sample review and a confirmed delivery scope."
+        ],
+        [
+          "Can you process confidential customer records?",
+          "Potentially, after the client and provider agree the lawful purpose, data categories, access permissions, transfer method, retention period, deletion process and incident contact. Sensitive records should not be sent for an informal estimate. A controlled sample or synthetic dataset can be used during initial scoping."
+        ],
+        [
+          "What should I compare when choosing a data entry outsourcing company?",
+          "Compare sample-based accuracy evidence, documented validation rules, exception handling, access controls, staff supervision, reporting, continuity arrangements and the clarity of the contract. Ask how errors are corrected and how sensitive records are handled. Do not rely on unsupported accuracy claims or headline hourly rates alone."
         ]
-      ]
+      ],
+      "definition": "Data Entry & Processing is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "virtual-assistance",
@@ -189,21 +209,39 @@
       "faq": [
         [
           "What tasks can a virtual assistant handle?",
-          "Typical tasks include calendar coordination, inbox triage, research, meeting preparation, document formatting, task tracking and routine follow-ups. The client defines the task list and approval boundaries."
+          "Typical tasks include calendar coordination, inbox triage, research, meeting preparation, document formatting, task tracking and routine follow-ups. The client defines the task list and approval boundaries. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can a virtual assistant work in our time zone?",
-          "Working-hour overlap can be planned where staffing and contract terms permit. The proposal should specify exact days, hours, holidays and response expectations rather than imply round-the-clock coverage."
+          "Working-hour overlap can be planned where staffing and contract terms permit. The proposal should specify exact days, hours, holidays and response expectations rather than imply round-the-clock coverage. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Will the assistant make decisions for our business?",
-          "No authority is assumed. Decisions involving money, contracts, hiring, legal matters, customer exceptions or business commitments remain with the client's designated approver unless a specific delegation is documented."
+          "No authority is assumed. Decisions involving money, contracts, hiring, legal matters, customer exceptions or business commitments remain with the client's designated approver unless a specific delegation is documented. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "How should we start?",
-          "Choose a small recurring task group, provide examples and access instructions, agree a reporting format, and run a paid pilot before expanding responsibilities."
+          "Choose a small recurring task group, provide examples and access instructions, agree a reporting format, and run a paid pilot before expanding responsibilities. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "What is the cost of a virtual assistant in India?",
+          "The cost depends on task variety, required experience, working-hour overlap, supervision, software access and whether the arrangement is hourly or a dedicated monthly allocation. Any published or discussed range is indicative only, not a binding price. A proposal should state hours, responsibilities, exclusions and approval limits."
+        ],
+        [
+          "How do I choose an outsourced virtual assistant provider?",
+          "Ask for a task-level scope, named supervision route, communication cadence, backup arrangements, confidentiality terms and examples of reporting formats. Define which actions need approval and which can be completed independently. Start with a limited paid pilot rather than transferring broad access or decision-making authority immediately."
+        ],
+        [
+          "Is outsourcing a virtual assistant better than hiring in-house?",
+          "Outsourcing may suit repeatable administrative work when flexible capacity is useful and tasks can be documented. An in-house hire may be preferable where constant presence, deep institutional knowledge or sensitive decision-making is essential. Compare total cost, management effort, continuity, access risk and the level of control required."
+        ],
+        [
+          "How do you protect calendar and inbox access?",
+          "Access should use client-approved accounts, least-privilege roles, multifactor authentication where available and clear rules for forwarding, deletion and external replies. The client retains ownership and approval authority. Access is granted only after the workflow, permitted actions, escalation triggers and offboarding steps are documented."
         ]
-      ]
+      ],
+      "definition": "Virtual Assistance is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "lead-generation",
@@ -251,21 +289,39 @@
       "faq": [
         [
           "Do you guarantee qualified leads or meetings?",
-          "No outcome is guaranteed. The scope can define research criteria and record acceptance checks, but buyer response and sales conversion depend on market conditions and the client's offer."
+          "No outcome is guaranteed. The scope can define research criteria and record acceptance checks, but buyer response and sales conversion depend on market conditions and the client's offer. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you research prospects in the US, UK, UAE, Australia, Canada and EU?",
-          "Target-market research can be scoped for those regions when suitable public sources and lawful processing requirements are confirmed. Each market's outreach and privacy rules must be reviewed separately."
+          "Target-market research can be scoped for those regions when suitable public sources and lawful processing requirements are confirmed. Each market's outreach and privacy rules must be reviewed separately. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Will you provide verified email addresses?",
-          "Only contact routes that can be supported by an approved source are recorded as verified. We do not invent or guess personal email addresses and label them as confirmed."
+          "Only contact routes that can be supported by an approved source are recorded as verified. We do not invent or guess personal email addresses and label them as confirmed. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you send cold emails or LinkedIn messages?",
-          "Outreach is not implied by research. It requires a separate scope covering approved copy, sending accounts, jurisdictional rules, consent or lawful basis, suppression lists and client approval."
+          "Outreach is not implied by research. It requires a separate scope covering approved copy, sending accounts, jurisdictional rules, consent or lawful basis, suppression lists and client approval. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "How much does outsourced lead generation cost?",
+          "Cost depends on target-market difficulty, research depth, source quality, qualification fields, verification method and whether outreach is included. Pricing should distinguish research from campaign execution. Any preliminary range is indicative rather than binding; a quote requires agreed criteria, sample records, volume and compliance responsibilities."
+        ],
+        [
+          "How do you qualify B2B prospects?",
+          "Qualification can use client-approved firmographic filters, geography, industry, company size, role relevance, public business signals and exclusion criteria. Each record should retain its source and research date where practical. The client approves the definition of a qualified prospect before production so acceptance is measurable."
+        ],
+        [
+          "What privacy rules apply to international lead research?",
+          "Rules differ by country, contact type, data source and intended use. Before processing, the client must establish the lawful basis, permitted data fields, notice obligations, suppression handling, retention and outreach rules. Research delivery does not itself authorise bulk messaging or remove the client's compliance responsibilities."
+        ],
+        [
+          "How do you report lead research quality?",
+          "A report can show records researched, source coverage, missing fields, duplicates, qualification outcomes, exceptions and sampled verification findings. The acceptance rules and sample size should be agreed in advance. Meeting bookings, replies and sales conversion are separate outcomes and are not guaranteed by a research service."
         ]
-      ]
+      ],
+      "definition": "Lead Generation is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "email-chat-support",
@@ -313,21 +369,39 @@
       "faq": [
         [
           "Can your team reply directly to customers?",
-          "Direct replies are possible for categories covered by approved knowledge and delegated permissions. New, sensitive or high-impact cases should be escalated or drafted for client approval."
+          "Direct replies are possible for categories covered by approved knowledge and delegated permissions. New, sensitive or high-impact cases should be escalated or drafted for client approval. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Do you provide 24/7 chat support?",
-          "No blanket 24/7 claim is made. Coverage hours, holidays, staffing and response expectations are agreed in writing for each engagement."
+          "No blanket 24/7 claim is made. Coverage hours, holidays, staffing and response expectations are agreed in writing for each engagement. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "What support metrics can be reported?",
-          "Depending on the platform, reporting can include ticket volume, queue age, first response, pending cases, escalations, reopenings and sampled quality findings. Definitions must be agreed before targets are set."
+          "Depending on the platform, reporting can include ticket volume, queue age, first response, pending cases, escalations, reopenings and sampled quality findings. Definitions must be agreed before targets are set. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you handle refunds and account-security complaints?",
-          "The team can route and document those cases using client instructions. Approval, account recovery and incident decisions remain with the client's authorised owners."
+          "The team can route and document those cases using client instructions. Approval, account recovery and incident decisions remain with the client's authorised owners. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "What is included in outsourced email support?",
+          "An agreed scope may include inbox triage, categorisation, approved template responses, routine status updates, ticket creation and escalation. The client provides current policies, knowledge articles, authority limits and escalation owners. Sensitive, financial, legal or account-security decisions remain with authorised client personnel."
+        ],
+        [
+          "How much does outsourced chat support cost?",
+          "Cost depends on coverage hours, expected concurrent conversations, language requirements, channel software, issue complexity, supervision and quality review. Hourly, dedicated monthly and fixed-scope options may be considered. Any initial rate is indicative, not binding, until volume assumptions and service boundaries are reviewed."
+        ],
+        [
+          "How do you handle customer complaints and escalations?",
+          "The workflow should classify complaint types, identify urgent or sensitive cases, record the customer's issue and route it to a named client owner. Agents follow approved scripts and do not promise refunds, compensation or policy exceptions without delegated authority. Escalation timing and reporting are agreed before launch."
+        ],
+        [
+          "What metrics should an email and chat support provider report?",
+          "Useful measures can include incoming volume, response time, backlog age, resolution status, reopen rate, escalation count and sampled quality findings. Definitions, exclusions, reporting periods and data sources must be agreed first. Targets should be based on a measured baseline rather than invented performance guarantees."
         ]
-      ]
+      ],
+      "definition": "Email & Chat Support is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "voice-call-centre",
@@ -375,21 +449,39 @@
       "faq": [
         [
           "Can you run outbound calling campaigns?",
-          "Only after the purpose, audience, list source, lawful contact basis, scripts, calling hours, opt-outs and jurisdictional requirements are reviewed and approved."
+          "Only after the purpose, audience, list source, lawful contact basis, scripts, calling hours, opt-outs and jurisdictional requirements are reviewed and approved. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Do you record calls?",
-          "Recording is not assumed. It requires an approved platform, lawful notice or consent where required, access controls, retention terms and a defined business purpose."
+          "Recording is not assumed. It requires an approved platform, lawful notice or consent where required, access controls, retention terms and a defined business purpose. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you provide local-language agents?",
-          "Language and proficiency requirements must be confirmed against actual staffing availability. No language is promised before a specific engagement is assessed."
+          "Language and proficiency requirements must be confirmed against actual staffing availability. No language is promised before a specific engagement is assessed. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you guarantee appointments or sales?",
-          "No. A voice-support scope can define activity, call dispositions and quality checks, but recipient response and commercial conversion are not guaranteed."
+          "No. A voice-support scope can define activity, call dispositions and quality checks, but recipient response and commercial conversion are not guaranteed. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "How much does call centre outsourcing in India cost?",
+          "Pricing depends on inbound or outbound activity, call complexity, approved hours, language requirements, telephony, recording controls, supervision and reporting. A quote should specify whether setup, platform and telecom costs are included. Any early estimate is indicative only and is not a binding commercial commitment."
+        ],
+        [
+          "What compliance checks are needed before outbound calling?",
+          "Review the list source, purpose, lawful contact basis, consent where required, do-not-call or suppression rules, caller identification, permitted hours, script claims and opt-out process for each target jurisdiction. The client approves the campaign and retains responsibility for legal review before any calls are placed."
+        ],
+        [
+          "Can calls be recorded for quality assurance?",
+          "Recording is optional and never assumed. Before enabling it, the parties must confirm applicable notice or consent requirements, platform configuration, access permissions, retention, deletion and approved review purposes. If recording is not appropriate, quality can be assessed through other client-approved operational checks."
+        ],
+        [
+          "What should an outsourced call centre service level agreement define?",
+          "The agreement should identify channels, operating hours, staffing assumptions, call categories, response or handling measures, escalation rules, quality sampling, reporting, exclusions and change control. It should distinguish activity measures from commercial outcomes. Coverage and targets are confirmed only after capacity and workflow review."
         ]
-      ]
+      ],
+      "definition": "Voice / Call Centre is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "crm-management",
@@ -437,21 +529,39 @@
       "faq": [
         [
           "Which CRM platforms can you support?",
-          "Platform support depends on the client's system, available roles, documentation and task complexity. The exact platform and required actions must be reviewed before confirming delivery."
+          "Platform support depends on the client's system, available roles, documentation and task complexity. The exact platform and required actions must be reviewed before confirming delivery. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you clean duplicate CRM records?",
-          "Potential duplicates can be identified and reviewed using agreed matching rules. Merging or deleting records with conflicting history requires client approval and a documented rollback or recovery approach."
+          "Potential duplicates can be identified and reviewed using agreed matching rules. Merging or deleting records with conflicting history requires client approval and a documented rollback or recovery approach. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Will CRM administration improve sales?",
-          "Accurate records can make follow-up and reporting more reliable, but sales outcomes depend on offer, market, process and sales execution. We do not guarantee revenue or conversion improvements."
+          "Accurate records can make follow-up and reporting more reliable, but sales outcomes depend on offer, market, process and sales execution. We do not guarantee revenue or conversion improvements. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you change our CRM automation?",
-          "Routine administration does not include configuration changes. Automation, integrations and destructive changes need a separate scope and approval from the CRM owner."
+          "Routine administration does not include configuration changes. Automation, integrations and destructive changes need a separate scope and approval from the CRM owner. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "How much does outsourced CRM administration cost?",
+          "Cost depends on platform, record volume, data condition, workflow complexity, permissions, reporting and whether support is hourly, project-based or dedicated. Configuration and integration work may require separate technical scoping. Any preliminary range is indicative and becomes binding only if included in an accepted written proposal."
+        ],
+        [
+          "How do you manage CRM data quality?",
+          "The process can define required fields, formats, duplicate matching, ownership rules, validation checks and exception queues. Changes should be tested on a sample and reviewed by the client before bulk updates. Destructive actions such as merges or deletions require explicit approval and a recovery plan."
+        ],
+        [
+          "Can an outsourced team access Salesforce or HubSpot?",
+          "Platform access depends on the client's subscription, available user roles, security policies and task requirements. Access should use named accounts and minimum necessary permissions, not shared administrator credentials. The client approves the environment, training, permitted changes and audit expectations before work begins."
+        ],
+        [
+          "What is the difference between CRM outsourcing and in-house administration?",
+          "Outsourcing can provide scoped operational capacity for repeatable data and workflow tasks. In-house administration may be better for complex architecture, constant stakeholder interaction or high-impact decisions. Compare total cost, platform knowledge, access risk, continuity and governance rather than assuming one model suits every organisation."
         ]
-      ]
+      ],
+      "definition": "CRM Management is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "accounting-documentation",
@@ -499,21 +609,39 @@
       "faq": [
         [
           "Is this a bookkeeping or accounting service?",
-          "The scope is limited to administrative data capture, document organisation and preparation for review. It does not include independent accounting judgement, audit, tax advice or statutory representation."
+          "The scope is limited to administrative data capture, document organisation and preparation for review. It does not include independent accounting judgement, audit, tax advice or statutory representation. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you enter invoices into our accounting software?",
-          "Potentially, where the client approves the platform, user role, coding instructions, review process and permitted actions. Posting or approval authority must be explicitly defined."
+          "Potentially, where the client approves the platform, user role, coding instructions, review process and permitted actions. Posting or approval authority must be explicitly defined. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you prepare bank reconciliations?",
-          "We can assist with matching supplied records and preparing an exception list under client instructions. The client's authorised finance professional reviews and approves reconciliation conclusions."
+          "We can assist with matching supplied records and preparing an exception list under client instructions. The client's authorised finance professional reviews and approves reconciliation conclusions. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "How is sensitive financial data handled?",
-          "The parties agree approved transfer, access, storage, retention and deletion instructions before work begins. Cross-border processing and statutory record requirements must be reviewed by the client."
+          "The parties agree approved transfer, access, storage, retention and deletion instructions before work begins. Cross-border processing and statutory record requirements must be reviewed by the client. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "How much does accounting documentation outsourcing cost?",
+          "Cost depends on document types, transaction volume, source quality, coding instructions, software, review requirements and reporting frequency. Administrative preparation is distinct from professional accounting advice. Any initial estimate is indicative only; a binding quote requires a documented scope and confirmation of permitted activities."
+        ],
+        [
+          "Can you prepare accounts payable records for review?",
+          "A scoped administrative workflow may capture invoice details, organise supporting documents, flag missing information and prepare exception lists. Payment approval, accounting judgement, tax treatment and statutory sign-off remain with the client's authorised finance professionals. The workflow and system permissions must be approved before access."
+        ],
+        [
+          "How do you handle GDPR and financial document security?",
+          "The parties should identify controller and processor roles, lawful purpose, permitted data, transfer mechanism, access controls, retention, deletion and incident notification duties. Financial documents should be shared through an approved channel with minimum necessary access. Jurisdiction-specific legal review remains the client's responsibility."
+        ],
+        [
+          "What is the difference between documentation support and bookkeeping?",
+          "Documentation support focuses on administrative capture, organisation, indexing and preparation for review under client instructions. Bookkeeping involves accounting classification and maintaining financial records, which may require professional competence and local regulatory consideration. The proposal must state the exact boundary and exclude unapproved accounting or tax advice."
         ]
-      ]
+      ],
+      "definition": "Accounting & Documentation is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     },
     {
       "slug": "it-technical-support",
@@ -561,21 +689,39 @@
       "faq": [
         [
           "What technical issues can you handle?",
-          "The initial scope can cover ticket triage, information gathering, documented basic troubleshooting and escalation. Supported platforms and permitted actions must be confirmed during discovery."
+          "The initial scope can cover ticket triage, information gathering, documented basic troubleshooting and escalation. Supported platforms and permitted actions must be confirmed during discovery. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Do you provide 24/7 IT support?",
-          "No general 24/7 coverage is claimed. Working hours, holidays, staffing and response targets are defined for each contract."
+          "No general 24/7 coverage is claimed. Working hours, holidays, staffing and response targets are defined for each contract. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Can you access production systems?",
-          "Only if the client explicitly approves the environment, named user, permissions, controls and exact task. Privileged or destructive actions are not implied by a support agreement."
+          "Only if the client explicitly approves the environment, named user, permissions, controls and exact task. Privileged or destructive actions are not implied by a support agreement. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
         ],
         [
           "Do you provide cybersecurity incident response?",
-          "No incident-response capability is implied. Suspected compromise or data exposure is escalated under the client's incident plan to its authorised security owner."
+          "No incident-response capability is implied. Suspected compromise or data exposure is escalated under the client's incident plan to its authorised security owner. Before work starts, both parties document the agreed scope, authorised access, review owner, escalation route, quality checks and acceptance criteria so responsibilities remain clear."
+        ],
+        [
+          "How much does outsourced IT support in India cost?",
+          "Cost depends on supported systems, ticket volume, issue complexity, access level, operating hours, escalation coverage and required technical skills. A proposal should separate routine triage from engineering or incident response. Any early range is indicative and not a binding price before scope validation."
+        ],
+        [
+          "What should an IT support outsourcing agreement include?",
+          "Define supported assets, ticket categories, operating hours, response targets, severity levels, access approvals, change restrictions, escalation contacts, reporting, exclusions and offboarding. State who owns incident decisions and privileged access. Do not assume that basic support includes security operations or 24-hour coverage."
+        ],
+        [
+          "How is remote access controlled for technical support?",
+          "Use client-approved remote access tools, named accounts, least-privilege permissions, multifactor authentication where available, session logging and time-limited access where supported. Production changes require an authorised change request. Access is granted only for the agreed task and revoked when no longer needed."
+        ],
+        [
+          "Can an outsourced help desk handle security incidents?",
+          "Routine support can identify and escalate suspected security events using the client's incident process. It does not imply forensic investigation, containment authority, breach notification or incident command. Those responsibilities stay with the client's designated security team unless a separately qualified and contracted capability is verified."
         ]
-      ]
+      ],
+      "definition": "IT / Technical Support is a scoped outsourced operational service delivered from the Hyderabad, Telangana, India operating base of SAYANJALI NEXUS GLOBAL OPERATIONS.",
+      "whoFor": "This service is intended for organisations with repeatable workflows that need defined task ownership, approved system access, documented quality checks and a delivery arrangement matched to actual capacity."
     }
   ]
 }
