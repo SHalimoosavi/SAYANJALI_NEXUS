@@ -57,7 +57,13 @@ try{
     const response=await page.goto("http://127.0.0.1:"+port+basePath+route.slice(1),{waitUntil:"networkidle",timeout:30000});
     if(!response?.ok())throw new Error(variant+" screenshot route failed: "+route+" at "+width+"px");
     await page.evaluate(()=>document.fonts.ready.then(()=>true));
-    await page.locator("main .ops-art img").first().waitFor({state:"visible"});
+    const images=page.locator("main .ops-art img");
+    for(let index=0;index<await images.count();index++){
+     const image=images.nth(index);
+     await image.scrollIntoViewIfNeeded();
+     await image.evaluate(element=>element.decode());
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(out,variant,"global-operations-"+name+"-"+width+".png"),fullPage:true});
    }
   }
