@@ -69,3 +69,7 @@
 .ops-extraction-summary strong{color:var(--gold-light)}
 .ops-process-steps li{background:var(--panel)}
 .ops-art-note{color:var(--muted)}
+
+/* Leadership portrait */
+.leader-card--portrait{display:grid;grid-template-columns:minmax(120px,.72fr) minmax(0,1fr);gap:1.1rem;align-items:center}.leader-card--portrait figure{margin:0;min-width:0}.director-picture{display:block}.director-picture img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:calc(var(--radius) - 4px)}
+@media(max-width:560px){.leader-card--portrait{grid-template-columns:minmax(96px,.72fr) minmax(0,1fr);gap:.8rem;padding:1rem}}
