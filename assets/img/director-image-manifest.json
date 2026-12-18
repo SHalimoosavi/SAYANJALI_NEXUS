@@ -1,0 +1,108 @@
+{
+  "source": {
+    "path": "source-assets/shabber-ali-khan-original.jpg",
+    "format": "jpeg",
+    "width": 1449,
+    "height": 2576,
+    "metadataStripped": false
+  },
+  "crop": {
+    "left": 200,
+    "top": 180,
+    "width": 1048,
+    "height": 1310
+  },
+  "treatment": "Unretouched crop of the supplied photograph. The portrait crop excludes the lower-left socket and cable; no face or background retouching.",
+  "images": [
+    {
+      "key": "portrait-480-avif",
+      "filename": "assets/img/shabber-ali-khan-portrait-4x5-480.avif",
+      "width": 480,
+      "height": 600,
+      "format": "avif",
+      "mime": "image/avif",
+      "bytes": 16145
+    },
+    {
+      "key": "portrait-480-webp",
+      "filename": "assets/img/shabber-ali-khan-portrait-4x5-480.webp",
+      "width": 480,
+      "height": 600,
+      "format": "webp",
+      "mime": "image/webp",
+      "bytes": 31904
+    },
+    {
+      "key": "portrait-960-avif",
+      "filename": "assets/img/shabber-ali-khan-portrait-4x5-960.avif",
+      "width": 960,
+      "height": 1200,
+      "format": "avif",
+      "mime": "image/avif",
+      "bytes": 52543
+    },
+    {
+      "key": "portrait-960-webp",
+      "filename": "assets/img/shabber-ali-khan-portrait-4x5-960.webp",
+      "width": 960,
+      "height": 1200,
+      "format": "webp",
+      "mime": "image/webp",
+      "bytes": 100624
+    },
+    {
+      "key": "portrait-jpeg",
+      "filename": "assets/img/shabber-ali-khan-portrait-4x5-960.jpg",
+      "width": 960,
+      "height": 1200,
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "bytes": 141334
+    },
+    {
+      "key": "square-480-avif",
+      "filename": "assets/img/shabber-ali-khan-square-1x1-480.avif",
+      "width": 480,
+      "height": 480,
+      "format": "avif",
+      "mime": "image/avif",
+      "bytes": 12103
+    },
+    {
+      "key": "square-480-webp",
+      "filename": "assets/img/shabber-ali-khan-square-1x1-480.webp",
+      "width": 480,
+      "height": 480,
+      "format": "webp",
+      "mime": "image/webp",
+      "bytes": 23076
+    },
+    {
+      "key": "square-960-avif",
+      "filename": "assets/img/shabber-ali-khan-square-1x1-960.avif",
+      "width": 960,
+      "height": 960,
+      "format": "avif",
+      "mime": "image/avif",
+      "bytes": 38776
+    },
+    {
+      "key": "square-960-webp",
+      "filename": "assets/img/shabber-ali-khan-square-1x1-960.webp",
+      "width": 960,
+      "height": 960,
+      "format": "webp",
+      "mime": "image/webp",
+      "bytes": 72016
+    },
+    {
+      "key": "square-jpeg",
+      "filename": "assets/img/shabber-ali-khan-square-1x1-960.jpg",
+      "width": 960,
+      "height": 960,
+      "format": "jpeg",
+      "mime": "image/jpeg",
+      "bytes": 115845
+    }
+  ]
+}
