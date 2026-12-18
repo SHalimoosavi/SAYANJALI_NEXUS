@@ -27,7 +27,11 @@ try{
  const audit=await new Promise((resolve,reject)=>{const child=spawn("npx",args,{stdio:"inherit"});const timer=setTimeout(()=>{child.kill("SIGTERM");reject(new Error("Lighthouse audit exceeded 300 seconds"));},300000);child.once("error",error=>{clearTimeout(timer);reject(error);});child.once("close",(code,signal)=>{clearTimeout(timer);resolve({status:code,signal});});});
  if(audit.status!==0)throw new Error("Lighthouse command failed with exit code "+audit.status+" (signal: "+audit.signal+")");
  const result=JSON.parse(fs.readFileSync(report,"utf8"));
- const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,Math.round((result.categories[k].score||0)*100)]));
+ const performance=result.categories.performance;
+ const metricIds=["first-contentful-paint","largest-contentful-paint","speed-index","total-blocking-time","cumulative-layout-shift","interactive"];
+ const metrics=Object.fromEntries(metricIds.map(id=>{const audit=result.audits[id];return [id,audit?{score:audit.score,displayValue:audit.displayValue||null,numericValue:audit.numericValue??null,scoreDisplayMode:audit.scoreDisplayMode}:null];}));
+ console.log("Lighthouse Contact diagnostics:",JSON.stringify({runtimeError:result.runtimeError||null,finalDisplayedUrl:result.finalDisplayedUrl||null,requestedUrl:result.requestedUrl||null,fetchTime:result.fetchTime||null,performanceScore:performance?.score??null,performanceScoreDisplayMode:performance?.scoreDisplayMode||null,metrics},null,2));
+ const scores=Object.fromEntries(["performance","accessibility","best-practices","seo"].map(k=>[k,result.categories[k].score===null?null:Math.round(result.categories[k].score*100)]));
  console.log("Lighthouse Contact scores:",JSON.stringify(scores));
  for(const [category,score] of Object.entries(scores))if(score<90)console.error("Target missed:",category,score,"(target 90+)");
  if(Object.values(scores).some(score=>score<90))process.exitCode=1;

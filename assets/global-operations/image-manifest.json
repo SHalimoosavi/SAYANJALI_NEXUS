@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/build-global-operations-artwork.mjs",
+  "palette": {
+    "green": "#008000",
+    "silver": "#C0C0C0",
+    "brown": "#8B4513",
+    "gold": "#FFD700",
+    "black": "#0A0A0A",
+    "paper": "#F2F2F2"
+  },
+  "budgets": {
+    "svgBytes": 30000,
+    "avifBytes": 100000,
+    "webpBytes": 150000,
+    "ogBytes": 200000,
+    "pillarPageBytes": 500000,
+    "servicePageBytes": 180000
+  },
+  "assets": [
+    {
+      "path": "assets/global-operations/pillar-hero.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2877
+    },
+    {
+      "path": "assets/global-operations/pillar-hero-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 10296
+    },
+    {
+      "path": "assets/global-operations/pillar-hero-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 6269
+    },
+    {
+      "path": "assets/global-operations/pillar-hero-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 24266
+    },
+    {
+      "path": "assets/global-operations/pillar-hero-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 13318
+    },
+    {
+      "path": "assets/global-operations/data-entry-processing.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2617
+    },
+    {
+      "path": "assets/global-operations/data-entry-processing-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 5602
+    },
+    {
+      "path": "assets/global-operations/data-entry-processing-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 3925
+    },
+    {
+      "path": "assets/global-operations/data-entry-processing-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 12070
+    },
+    {
+      "path": "assets/global-operations/data-entry-processing-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 6911
+    },
+    {
+      "path": "assets/global-operations/virtual-assistance.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2631
+    },
+    {
+      "path": "assets/global-operations/virtual-assistance-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6122
+    },
+    {
+      "path": "assets/global-operations/virtual-assistance-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4412
+    },
+    {
+      "path": "assets/global-operations/virtual-assistance-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 13110
+    },
+    {
+      "path": "assets/global-operations/virtual-assistance-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 7925
+    },
+    {
+      "path": "assets/global-operations/lead-generation.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2223
+    },
+    {
+      "path": "assets/global-operations/lead-generation-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6896
+    },
+    {
+      "path": "assets/global-operations/lead-generation-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4820
+    },
+    {
+      "path": "assets/global-operations/lead-generation-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 15456
+    },
+    {
+      "path": "assets/global-operations/lead-generation-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 8622
+    },
+    {
+      "path": "assets/global-operations/email-chat-support.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2171
+    },
+    {
+      "path": "assets/global-operations/email-chat-support-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6314
+    },
+    {
+      "path": "assets/global-operations/email-chat-support-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4785
+    },
+    {
+      "path": "assets/global-operations/email-chat-support-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 14494
+    },
+    {
+      "path": "assets/global-operations/email-chat-support-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 8414
+    },
+    {
+      "path": "assets/global-operations/voice-call-centre.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2027
+    },
+    {
+      "path": "assets/global-operations/voice-call-centre-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6788
+    },
+    {
+      "path": "assets/global-operations/voice-call-centre-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4801
+    },
+    {
+      "path": "assets/global-operations/voice-call-centre-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 14850
+    },
+    {
+      "path": "assets/global-operations/voice-call-centre-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 8558
+    },
+    {
+      "path": "assets/global-operations/crm-management.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2255
+    },
+    {
+      "path": "assets/global-operations/crm-management-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6408
+    },
+    {
+      "path": "assets/global-operations/crm-management-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4793
+    },
+    {
+      "path": "assets/global-operations/crm-management-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 14390
+    },
+    {
+      "path": "assets/global-operations/crm-management-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 8389
+    },
+    {
+      "path": "assets/global-operations/accounting-documentation.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2644
+    },
+    {
+      "path": "assets/global-operations/accounting-documentation-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 5174
+    },
+    {
+      "path": "assets/global-operations/accounting-documentation-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4048
+    },
+    {
+      "path": "assets/global-operations/accounting-documentation-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 11492
+    },
+    {
+      "path": "assets/global-operations/accounting-documentation-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 7136
+    },
+    {
+      "path": "assets/global-operations/it-technical-support.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2196
+    },
+    {
+      "path": "assets/global-operations/it-technical-support-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 6276
+    },
+    {
+      "path": "assets/global-operations/it-technical-support-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4353
+    },
+    {
+      "path": "assets/global-operations/it-technical-support-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 14368
+    },
+    {
+      "path": "assets/global-operations/it-technical-support-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 7386
+    },
+    {
+      "path": "assets/global-operations/delivery-process.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 3996
+    },
+    {
+      "path": "assets/global-operations/delivery-process-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 8258
+    },
+    {
+      "path": "assets/global-operations/delivery-process-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 5112
+    },
+    {
+      "path": "assets/global-operations/delivery-process-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 18160
+    },
+    {
+      "path": "assets/global-operations/delivery-process-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 9947
+    },
+    {
+      "path": "assets/global-operations/hyderabad-centre.svg",
+      "format": "svg",
+      "width": 960,
+      "height": 720,
+      "bytes": 2616
+    },
+    {
+      "path": "assets/global-operations/hyderabad-centre-480.webp",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 7012
+    },
+    {
+      "path": "assets/global-operations/hyderabad-centre-480.avif",
+      "format": "avif",
+      "width": 480,
+      "height": 360,
+      "bytes": 4697
+    },
+    {
+      "path": "assets/global-operations/hyderabad-centre-960.webp",
+      "format": "webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 14118
+    },
+    {
+      "path": "assets/global-operations/hyderabad-centre-960.avif",
+      "format": "avif",
+      "width": 960,
+      "height": 720,
+      "bytes": 7826
+    },
+    {
+      "path": "assets/global-operations/og-pillar.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53349
+    },
+    {
+      "path": "assets/global-operations/og-data-entry-processing.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 42112
+    },
+    {
+      "path": "assets/global-operations/og-virtual-assistance.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 40832
+    },
+    {
+      "path": "assets/global-operations/og-lead-generation.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 40772
+    },
+    {
+      "path": "assets/global-operations/og-email-chat-support.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 41601
+    },
+    {
+      "path": "assets/global-operations/og-voice-call-centre.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 41216
+    },
+    {
+      "path": "assets/global-operations/og-crm-management.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 41734
+    },
+    {
+      "path": "assets/global-operations/og-accounting-documentation.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 44297
+    },
+    {
+      "path": "assets/global-operations/og-it-technical-support.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 42308
+    }
+  ],
+  "pages": {
+    "pillar": {
+      "images": [
+        "pillar-hero",
+        "delivery-process",
+        "hyderabad-centre"
+      ],
+      "og": "og-pillar.jpg"
+    },
+    "services": [
+      {
+        "slug": "data-entry-processing",
+        "images": [
+          "data-entry-processing"
+        ],
+        "og": "og-data-entry-processing.jpg"
+      },
+      {
+        "slug": "virtual-assistance",
+        "images": [
+          "virtual-assistance"
+        ],
+        "og": "og-virtual-assistance.jpg"
+      },
+      {
+        "slug": "lead-generation",
+        "images": [
+          "lead-generation"
+        ],
+        "og": "og-lead-generation.jpg"
+      },
+      {
+        "slug": "email-chat-support",
+        "images": [
+          "email-chat-support"
+        ],
+        "og": "og-email-chat-support.jpg"
+      },
+      {
+        "slug": "voice-call-centre",
+        "images": [
+          "voice-call-centre"
+        ],
+        "og": "og-voice-call-centre.jpg"
+      },
+      {
+        "slug": "crm-management",
+        "images": [
+          "crm-management"
+        ],
+        "og": "og-crm-management.jpg"
+      },
+      {
+        "slug": "accounting-documentation",
+        "images": [
+          "accounting-documentation"
+        ],
+        "og": "og-accounting-documentation.jpg"
+      },
+      {
+        "slug": "it-technical-support",
+        "images": [
+          "it-technical-support"
+        ],
+        "og": "og-it-technical-support.jpg"
+      }
+    ]
+  }
+}

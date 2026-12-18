@@ -1,0 +1,106 @@
+{
+  "services": [
+    {
+      "name": "Data Entry & Processing",
+      "description": "Structured data entry, spreadsheet updates, data cleansing, record validation and document-to-data workflows."
+    },
+    {
+      "name": "Virtual Assistance",
+      "description": "Administrative coordination, inbox support, scheduling, research and recurring business administration."
+    },
+    {
+      "name": "Lead Generation",
+      "description": "B2B company research, prospect list preparation, lead qualification and sales administration using agreed criteria."
+    },
+    {
+      "name": "Email & Chat Support",
+      "description": "Written customer enquiries, ticket triage, response workflows and escalation using client-approved knowledge and tone."
+    },
+    {
+      "name": "Voice / Call Centre",
+      "description": "Inbound enquiry handling, appointment coordination and approved outbound calling, subject to local calling and consent rules."
+    },
+    {
+      "name": "CRM Management",
+      "description": "CRM record hygiene, contact updates, pipeline administration, activity logging and operational reporting."
+    },
+    {
+      "name": "Accounting & Documentation",
+      "description": "Invoice and expense data entry, document organization and reconciliation preparation; excludes regulated advice, audit and tax representation."
+    },
+    {
+      "name": "IT / Technical Support",
+      "description": "Helpdesk triage, issue documentation, basic troubleshooting and escalation under client-approved access and runbooks."
+    }
+  ],
+  "clientSegments": [
+    {
+      "name": "E-commerce & online businesses",
+      "description": "Product catalogue updates, order data workflows, customer inbox support and operational reporting."
+    },
+    {
+      "name": "Recruitment & staffing firms",
+      "description": "Candidate record administration, scheduling coordination, CRM updates and research support."
+    },
+    {
+      "name": "Property & professional services",
+      "description": "Enquiry coordination, record updates, document processing and routine administration."
+    },
+    {
+      "name": "SaaS, IT & digital agencies",
+      "description": "Ticket triage, CRM hygiene, lead research, reporting and documented technical support."
+    },
+    {
+      "name": "Accounting and advisory practices",
+      "description": "Administrative document handling and data preparation within the client's professional oversight."
+    },
+    {
+      "name": "Logistics, trading & service businesses",
+      "description": "Structured data processing, customer communication and back-office coordination."
+    }
+  ],
+  "engagementModels": [
+    {
+      "name": "Dedicated monthly team",
+      "description": "Reserved team capacity with agreed responsibilities, working hours, reporting and monthly billing."
+    },
+    {
+      "name": "Hourly operational support",
+      "description": "Flexible support billed against approved hours, task boundaries and time records."
+    },
+    {
+      "name": "Fixed-scope project",
+      "description": "A defined deliverable, volume, acceptance criteria, timeline and fixed project fee."
+    }
+  ],
+  "deliverySteps": [
+    {
+      "name": "Discovery",
+      "description": "Understand the workflow, volume, systems, business hours, risks and success measures."
+    },
+    {
+      "name": "Scope and controls",
+      "description": "Agree deliverables, responsibilities, access, confidentiality, data handling, escalation and service levels."
+    },
+    {
+      "name": "Pilot or onboarding",
+      "description": "Start with a paid, limited pilot or documented onboarding before scaling."
+    },
+    {
+      "name": "Delivery and QA",
+      "description": "Allocate work, apply agreed checks, track exceptions and report progress."
+    },
+    {
+      "name": "Review and improve",
+      "description": "Review performance and adjust scope only through agreed change control."
+    }
+  ],
+  "safeguards": [
+    "Client-specific access, least-privilege permissions and named user accounts.",
+    "Confidentiality obligations and written data-handling instructions before production access.",
+    "Documented task procedures, quality checks and exception escalation.",
+    "Working hours, holidays, language requirements and response targets agreed in each contract.",
+    "Client data is not used for unrelated purposes, public demonstrations or model training.",
+    "Security and compliance commitments are limited to controls implemented and evidenced."
+  ]
+}

@@ -29,7 +29,8 @@ for(const route of routes){
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
- const expectedOg=route==="/about/"?aboutOgUrl:brandOgUrl;
+ const globalOgName=route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):null;
+ const expectedOg=globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/about/"?aboutOgUrl:brandOgUrl);
  const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
  const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
  if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
@@ -39,10 +40,28 @@ for(const route of routes){
  if(!html.includes('<link rel="icon" href="'+abs("/favicon.ico")+'" sizes="16x16 32x32 48x48" type="image/x-icon">'))errors.push(route+" favicon.ico link mismatch");
  if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
- if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(!html.includes('hreflang="en-IN"'))errors.push(route+" hreflang missing");
+ if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(route.startsWith("/global-operations/")&&html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
  if(route!=="/contact/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
+ if(route.startsWith("/global-operations/")){
+  const imageTags=[...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
+  for(const tag of imageTags)for(const attr of ["alt=","width=","height="])if(!tag.includes(attr))errors.push(route+" image missing "+attr);
+  const mainImages=imageTags.filter(tag=>!tag.includes('class="brand-mark"'));
+  if(mainImages.length!==(route==="/global-operations/"?3:1))errors.push(route+" expected "+(route==="/global-operations/"?3:1)+" Global Operations illustration(s), found "+mainImages.length);
+  if(!html.includes('type="image/avif"')||!html.includes('type="image/webp"')||!html.includes('480w')||!html.includes('960w')||!html.includes('sizes="(max-width: 760px) 100vw, 48vw"'))errors.push(route+" responsive AVIF/WebP picture sources missing");
+  if(!html.includes('loading="eager"')||!html.includes('fetchpriority="high"'))errors.push(route+" hero image is not eager/high-priority");
+  if(route==="/global-operations/"){
+   if(!html.includes('rel="preload" as="image"')||!html.includes('pillar-hero-960.avif'))errors.push("Global Operations pillar hero preload missing");
+   if((html.match(/loading="lazy"/g)||[]).length<2)errors.push("Pillar process and Hyderabad images must lazy-load");
+   if(!html.includes("Five-stage delivery process")||!html.includes("ops-process-steps")||!html.includes("Hyderabad delivery centre"))errors.push("Pillar visual text alternatives or delivery-centre section missing");
+  }
+  const jsonText=(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1];
+  const graph=jsonText?JSON.parse(jsonText)["@graph"]||[]:[];
+  const serviceNode=graph.find(x=>x["@type"]==="Service"&&x.url===abs(route));
+  if(!serviceNode?.image||!html.includes(serviceNode.image))errors.push(route+" Service schema image must reference an illustration included on the page");
+ }
+
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
@@ -62,6 +81,7 @@ for(const route of routes){
  for(const m of html.matchAll(/<(input|textarea|select)\b[^>]*>/gi)){const id=(m[0].match(/\bid=["']([^"']+)/i)||[])[1];if(!id||(!html.includes('for="'+id+'"')&&!html.includes("for='"+id+"'")))errors.push(route+" unlabelled control "+(id||m[1]));}
  const script=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);let graph=[];
  try{const parsed=JSON.parse(script?.[1]||"null");graph=parsed["@graph"]||[];}catch(e){errors.push(route+" invalid JSON-LD: "+e.message);}
+if(route.startsWith("/global-operations/")){const visible=html.split("<main id=\"main\">")[1]?.split("</main>")[0]||"";const words=visible.replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").trim().split(/\s+/).filter(Boolean).length;if(words<800)errors.push(route+" visible main content below 800 words: "+words);if(!visible.includes("<strong>Definition:</strong>")||!visible.includes("<strong>Who it is for:</strong>"))errors.push(route+" definition or audience summary missing");if(!visible.includes("Pricing status: indicative only, not binding."))errors.push(route+" indicative/non-binding pricing notice missing");const faqItems=[...visible.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];if(faqItems.length<8||faqItems.length>12)errors.push(route+" FAQ count outside 8–12: "+faqItems.length);for(const item of faqItems){const answer=item[2].replace(/<[^>]*>/g," ").replace(/&[^;]+;/g," ").trim().split(/\s+/).filter(Boolean).length;if(answer<40||answer>60)errors.push(route+" FAQ answer length outside 40–60 words: "+answer);}const graphNode=graph.find(x=>x["@type"]==="Service");if(!graphNode)errors.push(route+" Service schema missing");if(!graph.some(x=>x["@type"]==="ProfessionalService"))errors.push(route+" ProfessionalService schema missing");const faqNode=graph.find(x=>x["@type"]==="FAQPage");if(!faqNode||faqNode.mainEntity?.length!==faqItems.length)errors.push(route+" FAQPage schema count mismatch");const crumb=graph.find(x=>x["@type"]==="BreadcrumbList");if(!crumb||crumb.itemListElement?.length<(route==="/global-operations/"?2:3))errors.push(route+" BreadcrumbList hierarchy missing");}
   const organization=graph.find(x=>x["@type"]==="Organization");
   if(!organization)errors.push(route+" Organization schema missing");
   else{
@@ -115,6 +135,24 @@ const robots=fs.readFileSync("robots.txt","utf8");if(!robots.includes("Allow: /a
 const sitemapText=fs.readFileSync("sitemap.xml","utf8");for(const key of ["full-512-png","mark-512-png"]){const item=brandItem(key);if(!sitemapText.includes("<image:loc>"+abs(item.filename)+"</image:loc>"))errors.push("Image sitemap missing "+key);}
 for(const p of ["llms.txt","llms-full.txt"]){const text=fs.readFileSync(p,"utf8");if(!text.includes(abs(brandItem("full-512-png").filename))||!text.includes(abs(brandItem("mark-512-png").filename)))errors.push(p+" missing published brand logo URLs");}
 if(!fs.readFileSync("assets/site.css","utf8").includes(".brand-mark{display:block;width:42px;height:42px"))errors.push("Dark-header brand mark styling missing");
+
+const imageManifestPath=path.join(root,"assets/global-operations/image-manifest.json");
+if(!fs.existsSync(imageManifestPath))errors.push("Global Operations image manifest missing");
+else{
+ const manifest=JSON.parse(fs.readFileSync(imageManifestPath,"utf8")),assetByPath=new Map(manifest.assets.map(x=>[x.path,x]));
+ for(const item of manifest.assets){
+  const file=path.join(root,item.path);
+  if(!fs.existsSync(file)){errors.push("Missing Global Operations image: "+item.path);continue;}
+  const actual=fs.statSync(file).size;if(actual!==item.bytes)errors.push("Image manifest size mismatch: "+item.path);
+  const limit=item.format==="svg"?manifest.budgets.svgBytes:item.format==="avif"?manifest.budgets.avifBytes:item.format==="webp"?manifest.budgets.webpBytes:manifest.budgets.ogBytes;
+  if(actual>limit)errors.push("Image exceeds "+item.format+" budget: "+item.path+" ("+actual+" > "+limit+")");
+  if(item.format==="jpeg"&&(item.width!==1200||item.height!==630))errors.push("Social image must be 1200x630: "+item.path);
+ }
+ const totalFor=keys=>keys.reduce((sum,key)=>sum+(assetByPath.get("assets/global-operations/"+key+"-960.webp")?.bytes||0),0);
+ const pillarBytes=totalFor(manifest.pages.pillar.images);if(pillarBytes>manifest.budgets.pillarPageBytes)errors.push("Pillar image total exceeds budget: "+pillarBytes);
+ for(const page of manifest.pages.services){const bytes=totalFor(page.images);if(bytes>manifest.budgets.servicePageBytes)errors.push(page.slug+" image total exceeds budget: "+bytes);}
+ if(manifest.pages.services.length!==8||manifest.assets.filter(x=>x.format==="jpeg").length!==9)errors.push("Expected eight service illustrations and nine unique social images");
+}
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
 if(!fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("Sitemap: "+site.siteUrl+"sitemap.xml"))errors.push("robots.txt sitemap mismatch");
 if(!fs.readFileSync(path.join(root,"404.html"),"utf8").includes('name="robots" content="noindex, follow"'))errors.push("404 noindex missing");
@@ -138,4 +176,5 @@ if(process.argv.includes("--external")){
  });
  await Promise.all(workers);
 }
+const queryCsv=fs.readFileSync(path.join(root,"docs/seo/global-operations-query-map.csv"),"utf8").trim().split(/\r?\n/);if(queryCsv.length!==1001)errors.push("Global Operations query map must contain exactly 1000 rows: "+(queryCsv.length-1));const queryRows=queryCsv.slice(1).map(x=>x.slice(1,-1).split('","')[2]);const serviceNames=["Data Entry & Processing","Virtual Assistance","Lead Generation","Email & Chat Support","Voice / Call Centre","CRM Management","Accounting & Documentation","IT / Technical Support"];for(const name of serviceNames){const count=queryRows.filter(x=>x===name).length;if(count!==125)errors.push("Query map cluster count for "+name+" is "+count+", expected 125");}const robotsText=fs.readFileSync(path.join(root,"robots.txt"),"utf8");if(!/User-agent:\s*\*\s*\nAllow:\s*\//.test(robotsText))errors.push("robots.txt must allow all legitimate crawlers");for(const file of ["llms.txt","llms-full.txt"]){const llm=fs.readFileSync(path.join(root,file),"utf8");if(!llm.includes("SAYANJALI NEXUS GLOBAL OPERATIONS")||!llm.includes("Hyderabad, Telangana, India")||!llm.includes("shalimoosavi@gmail.com")||!llm.includes("indicative only"))errors.push(file+" missing accurate Global Operations facts or pricing qualification");}
 console.log(JSON.stringify({verifiedDate:site.verifiedDate,pages:routes.length,products:products.length,openSourceRows:repoData.items.length,og,bytes:{home:homeSize,css,js,homeFirstLoad:homeSize+css+js},externalUrls:external.size,contrast:pairs.map(([fg,bg])=>({fg,bg,ratio:Number(contrast(fg,bg).toFixed(2))})),errors},null,2));if(errors.length)process.exitCode=1;
