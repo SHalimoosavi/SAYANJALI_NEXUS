@@ -11,12 +11,12 @@ const image=sharp(source).rotate();
 const meta=await image.metadata();
 if(meta.format!=="jpeg"||meta.width!==1449||meta.height!==2576)throw new Error("Director source must remain the supplied 1449x2576 JPEG; received "+meta.format+" "+meta.width+"x"+meta.height);
 const {left,top,width,height}=data.crop;
-if(left<0||top<0||left+width>meta.width||top+height>meta.height||width!==1449||height!==1811)throw new Error("Director portrait crop is invalid.");
+if(left<0||top<0||left+width>meta.width||top+height>meta.height||width!==1048||height!==1310)throw new Error("Director portrait crop is invalid.");
 const outputDir=path.join(root,"assets/img");
 fs.mkdirSync(outputDir,{recursive:true});
 const images=[];
 async function render(kind,size,format){
- const crop=kind==="portrait"?{left,top,width,height}:{left:0,top,width:1449,height:1449};
+ const crop=kind==="portrait"?{left,top,width,height}:{left:200,top,width:1048,height:1048};
  const target=kind==="portrait"?{width:size,height:Math.round(size*1.25)}:{width:size,height:size};
  const pipeline=sharp(source).rotate().extract(crop).resize(target.width,target.height,{fit:"fill"});
  let output;
