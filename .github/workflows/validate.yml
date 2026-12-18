@@ -74,6 +74,16 @@ jobs:
         run: node scripts/lighthouse-founder.mjs
       - name: Audit homepage with Lighthouse
         run: node scripts/lighthouse-home.mjs
+      - name: Audit all Global Operations pages with Lighthouse
+        run: node scripts/lighthouse-global-operations.mjs
+      - name: Upload Global Operations Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-operations-lighthouse-reports
+          path: /tmp/sayanjali-global-operations-lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Commit generated brand assets, lockfile and static pages to feature branch
         if: github.event_name == 'push' && (github.ref == 'refs/heads/brand-logo-favicon' || github.ref == 'refs/heads/careers-founder-photo-polish' || github.ref == 'refs/heads/contact-page-rebuild')
         run: |
