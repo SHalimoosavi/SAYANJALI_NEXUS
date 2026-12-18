@@ -29,7 +29,8 @@ for(const route of routes){
  if(!html.includes('<link rel="canonical" href="'+abs(route)+'">'))errors.push(route+" canonical mismatch");
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
- const expectedOg=route==="/about/"?aboutOgUrl:brandOgUrl;
+ const globalOgName=route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):null;
+ const expectedOg=globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/about/"?aboutOgUrl:brandOgUrl);
  const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
  const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
  if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
@@ -43,6 +44,24 @@ for(const route of routes){
  if(route!=="/contact/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
+ if(route.startsWith("/global-operations/")){
+  const imageTags=[...html.matchAll(/<img\\b[^>]*>/g)].map(x=>x[0]);
+  for(const tag of imageTags)for(const attr of ["alt=","width=","height="])if(!tag.includes(attr))errors.push(route+" image missing "+attr);
+  const mainImages=imageTags.filter(tag=>!tag.includes('class="brand-mark"'));
+  if(mainImages.length!==(route==="/global-operations/"?3:1))errors.push(route+" expected "+(route==="/global-operations/"?3:1)+" Global Operations illustration(s), found "+mainImages.length);
+  if(!html.includes('type="image/avif"')||!html.includes('type="image/webp"')||!html.includes('480w')||!html.includes('960w')||!html.includes('sizes="(max-width: 760px) 100vw, 48vw"'))errors.push(route+" responsive AVIF/WebP picture sources missing");
+  if(!html.includes('loading="eager"')||!html.includes('fetchpriority="high"'))errors.push(route+" hero image is not eager/high-priority");
+  if(route==="/global-operations/"){
+   if(!html.includes('rel="preload" as="image"')||!html.includes('pillar-hero-960.avif'))errors.push("Global Operations pillar hero preload missing");
+   if((html.match(/loading="lazy"/g)||[]).length<2)errors.push("Pillar process and Hyderabad images must lazy-load");
+   if(!html.includes("Five-stage delivery process")||!html.includes("ops-process-steps")||!html.includes("Hyderabad delivery centre"))errors.push("Pillar visual text alternatives or delivery-centre section missing");
+  }
+  const jsonText=(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)||[])[1];
+  const graph=jsonText?JSON.parse(jsonText)["@graph"]||[]:[];
+  const serviceNode=graph.find(x=>x["@type"]==="Service"&&x.url===abs(route));
+  if(!serviceNode?.image||!html.includes(serviceNode.image))errors.push(route+" Service schema image must reference an illustration included on the page");
+ }
+
  for(const word of banned)if(html.toLowerCase().includes(word.toLowerCase()))errors.push(route+" contains forbidden phrase: "+word);
  const runtimeUrls=[...html.matchAll(/<script[^>]+src="([^"]+)"/g),...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map(m=>m[1]).filter(u=>u.startsWith("http"));if(runtimeUrls.some(u=>!u.startsWith(site.siteUrl))||/fonts\.googleapis\.com/i.test(html))errors.push(route+" has remote runtime resource");
  if(/<img\b(?![^>]*\balt=)[^>]*>/i.test(html))errors.push(route+" image without alt");
@@ -116,6 +135,24 @@ const robots=fs.readFileSync("robots.txt","utf8");if(!robots.includes("Allow: /a
 const sitemapText=fs.readFileSync("sitemap.xml","utf8");for(const key of ["full-512-png","mark-512-png"]){const item=brandItem(key);if(!sitemapText.includes("<image:loc>"+abs(item.filename)+"</image:loc>"))errors.push("Image sitemap missing "+key);}
 for(const p of ["llms.txt","llms-full.txt"]){const text=fs.readFileSync(p,"utf8");if(!text.includes(abs(brandItem("full-512-png").filename))||!text.includes(abs(brandItem("mark-512-png").filename)))errors.push(p+" missing published brand logo URLs");}
 if(!fs.readFileSync("assets/site.css","utf8").includes(".brand-mark{display:block;width:42px;height:42px"))errors.push("Dark-header brand mark styling missing");
+
+const imageManifestPath=path.join(root,"assets/global-operations/image-manifest.json");
+if(!fs.existsSync(imageManifestPath))errors.push("Global Operations image manifest missing");
+else{
+ const manifest=JSON.parse(fs.readFileSync(imageManifestPath,"utf8")),assetByPath=new Map(manifest.assets.map(x=>[x.path,x]));
+ for(const item of manifest.assets){
+  const file=path.join(root,item.path);
+  if(!fs.existsSync(file)){errors.push("Missing Global Operations image: "+item.path);continue;}
+  const actual=fs.statSync(file).size;if(actual!==item.bytes)errors.push("Image manifest size mismatch: "+item.path);
+  const limit=item.format==="svg"?manifest.budgets.svgBytes:item.format==="avif"?manifest.budgets.avifBytes:item.format==="webp"?manifest.budgets.webpBytes:manifest.budgets.ogBytes;
+  if(actual>limit)errors.push("Image exceeds "+item.format+" budget: "+item.path+" ("+actual+" > "+limit+")");
+  if(item.format==="jpeg"&&(item.width!==1200||item.height!==630))errors.push("Social image must be 1200x630: "+item.path);
+ }
+ const totalFor=keys=>keys.reduce((sum,key)=>sum+(assetByPath.get("assets/global-operations/"+key+"-960.webp")?.bytes||0),0);
+ const pillarBytes=totalFor(manifest.pages.pillar.images);if(pillarBytes>manifest.budgets.pillarPageBytes)errors.push("Pillar image total exceeds budget: "+pillarBytes);
+ for(const page of manifest.pages.services){const bytes=totalFor(page.images);if(bytes>manifest.budgets.servicePageBytes)errors.push(page.slug+" image total exceeds budget: "+bytes);}
+ if(manifest.pages.services.length!==8||manifest.assets.filter(x=>x.format==="jpeg").length!==9)errors.push("Expected eight service illustrations and nine unique social images");
+}
 const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
 if(!fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("Sitemap: "+site.siteUrl+"sitemap.xml"))errors.push("robots.txt sitemap mismatch");
 if(!fs.readFileSync(path.join(root,"404.html"),"utf8").includes('name="robots" content="noindex, follow"'))errors.push("404 noindex missing");
