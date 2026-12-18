@@ -64,3 +64,8 @@
 .ops-art-note{color:#C0C0C0;font-size:.9rem;border-left:3px solid #8B4513;padding-left:.8rem}
 @media(max-width:760px){.ops-hero-grid,.ops-process-layout,.ops-delivery-centre{grid-template-columns:1fr}.ops-hero h1{max-width:22ch}.ops-hero-grid .ops-art{max-width:620px}.ops-process-layout .ops-art{order:0}}
 @media(prefers-reduced-motion:reduce){.ops-art,.ops-hero-grid,.ops-process-layout,.ops-delivery-centre{animation:none!important;transition:none!important}}
+
+/* Contrast corrections for the Global Operations visual system */
+.ops-extraction-summary strong{color:#8B4513}
+.ops-process-steps li{background:#0A0A0A}
+.ops-art-note{color:#8B4513}
