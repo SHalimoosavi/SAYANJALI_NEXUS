@@ -5,6 +5,7 @@ on:
       - Founder-profile-photo
       - build/company-site-v2
       - main
+      - fix/main-ci-validate
       - careers-founder-photo-polish
       - brand-logo-favicon
       - contact-page-rebuild
