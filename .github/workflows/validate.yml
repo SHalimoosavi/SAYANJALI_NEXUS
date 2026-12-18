@@ -5,6 +5,7 @@ on:
       - Founder-profile-photo
       - build/company-site-v2
       - main
+      - fix/main-ci-validate
       - careers-founder-photo-polish
       - brand-logo-favicon
       - contact-page-rebuild
@@ -81,7 +82,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Capture before and after Global Operations screenshots
         env:
-          GLOBAL_OPS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GLOBAL_OPS_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node scripts/global-operations-visual-snapshots.mjs
       - name: Capture corporate brand-kit template previews
         run: node scripts/brand-kit-visual-snapshots.mjs
