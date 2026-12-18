@@ -37,6 +37,8 @@ const graph=jsonLd?JSON.parse(jsonLd)["@graph"]||[]:[];
 const person=graph.find(x=>x["@type"]==="Person"&&x.name===data.name);
 if(!person||person.jobTitle!==data.title||person.worksFor?.["@id"]!=="https://shalimoosavi.github.io/SAYANJALI_NEXUS/#organization")errors.push("Director Person schema must match visible identity and Organization");
 if(person&&Object.keys(person).some(k=>!["@type","@id","name","jobTitle","worksFor"].includes(k)))errors.push("Director Person schema contains unapproved facts");
+const careers=fs.readFileSync("careers/index.html","utf8");
+if(careers.includes(data.name)||careers.includes("shabber-ali-khan"))errors.push("Director profile must not alter Careers pages");
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
 for(const key of ["portrait-jpeg","square-jpeg"]){const item=manifest.images.find(x=>x.key===key);if(!item||!sitemap.includes("https://shalimoosavi.github.io/SAYANJALI_NEXUS/"+item.filename))errors.push("Director image sitemap missing "+key);}
 console.log(JSON.stringify({variants:manifest.images?.length,sourceExcludedFromAssets:!fs.existsSync("assets/img/shabber-ali-khan-original.jpg"),errors},null,2));
