@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-async function buildGlobalOperationsArtwork(root=process.cwd()){
+export async function buildGlobalOperationsArtwork(root=process.cwd()){
  const fs=await import("node:fs"),path=await import("node:path"),sharp=(await import("sharp")).default;
  const C={green:"#008000",silver:"#C0C0C0",brown:"#8B4513",gold:"#FFD700",black:"#0A0A0A",paper:"#F2F2F2"};
  const common=(content,title,description)=>`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720"><title>${title}</title><desc>${description}</desc><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="${C.silver}" stroke-opacity=".12" stroke-width="1"/></pattern><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${C.paper}" stop-opacity=".12"/><stop offset="1" stop-color="${C.silver}" stop-opacity=".025"/></linearGradient></defs><rect x="16" y="16" width="928" height="688" rx="34" fill="${C.black}" stroke="${C.silver}" stroke-opacity=".45" stroke-width="2"/><rect x="18" y="18" width="924" height="684" rx="32" fill="url(#grid)"/><path d="M52 88H236" stroke="${C.gold}" stroke-width="5" stroke-linecap="round"/><circle cx="852" cy="112" r="54" fill="${C.green}" fill-opacity=".16"/><circle cx="852" cy="112" r="33" fill="none" stroke="${C.green}" stroke-opacity=".8" stroke-width="2"/>${content}<path d="M52 642H908" stroke="${C.silver}" stroke-opacity=".35" stroke-width="2"/><g fill="${C.paper}" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" opacity=".72"><text x="54" y="675">SAYANJALI NEXUS  /  GLOBAL OPERATIONS</text></g></svg>`;
