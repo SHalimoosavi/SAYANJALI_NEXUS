@@ -27,13 +27,13 @@ async function render(kind,size,format){
  const dest=path.join(root,filename.startsWith("assets/")?filename:data.images[key]);
  fs.writeFileSync(dest,output);
  const m=await sharp(output).metadata();
- if(m.width!==target.width||m.height!==target.height||m.format!==format)throw new Error("Invalid generated image: "+dest);
+ const actualFormat=format==="avif"&&m.format==="heif"?"avif":m.format;if(m.width!==target.width||m.height!==target.height||actualFormat!==format)throw new Error("Invalid generated image: "+dest);
  images.push({key,filename:data.images[key],width:m.width,height:m.height,format,mime:"image/"+(format==="jpeg"?"jpeg":format),bytes:output.length});
 }
 for(const kind of ["portrait","square"]){
  for(const size of [480,960])for(const format of ["avif","webp"])await render(kind,size,format);
  const size=960;
- const crop=kind==="portrait"?{left,top,width,height}:{left:0,top,width:928,height:928};
+ const crop=kind==="portrait"?{left,top,width,height}:{left:0,top,width:1449,height:1449};
  const target=kind==="portrait"?{width:size,height:1200}:{width:size,height:size};
  const output=await sharp(source).rotate().extract(crop).resize(target.width,target.height,{fit:"fill"}).jpeg({quality:84,mozjpeg:true,progressive:true}).toBuffer();
  const key=kind+"-jpeg",filename=data.images[key];
