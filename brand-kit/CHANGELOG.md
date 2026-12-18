@@ -8,3 +8,5 @@
 
 ## 1.0.0 — 18 December 2026
 - Initial corporate brand-kit source and templates.
+
+- CI verification run requested on the final PR head.
