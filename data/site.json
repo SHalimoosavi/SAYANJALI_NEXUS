@@ -122,8 +122,40 @@
       "description": "Explore careers at SAYANJALI NEXUS in Hyderabad, India. View current remote freelance opportunities and apply online with your CV for consideration."
     },
     "/global-operations/": {
-      "title": "Global Operations & BPO | SAYANJALI NEXUS",
-      "description": "Back-office support for international businesses: data processing, virtual assistance, CRM administration, lead research and customer operations from India."
+      "title": "SAYANJALI NEXUS Global Operations: BPO India",
+      "description": "Explore eight scoped outsourcing services from Hyderabad, India: data processing, virtual assistance, lead research, customer support, CRM, documentation and IT support."
+    },
+    "/global-operations/data-entry-processing/": {
+      "title": "Data Entry Outsourcing from India | SAYANJALI NEXUS",
+      "description": "Outsource data entry and processing to Hyderabad, India. Scope spreadsheet updates, record validation, document workflows, quality checks and reporting."
+    },
+    "/global-operations/virtual-assistance/": {
+      "title": "Virtual Assistant Outsourcing India | SAYANJALI NEXUS",
+      "description": "Explore virtual assistant support from Hyderabad, India for scheduling, inbox coordination, research, documentation and recurring business administration."
+    },
+    "/global-operations/lead-generation/": {
+      "title": "B2B Lead Generation Outsourcing India | SAYANJALI NEXUS",
+      "description": "Outsource B2B lead research from Hyderabad, India. Define target accounts, source criteria, verification, qualification fields and compliant outreach boundaries."
+    },
+    "/global-operations/email-chat-support/": {
+      "title": "Email & Chat Support Outsourcing India | SAYANJALI",
+      "description": "Explore outsourced email and chat support from Hyderabad, India with approved response guidance, ticket triage, escalation, reporting and scoped coverage."
+    },
+    "/global-operations/voice-call-centre/": {
+      "title": "Voice & Call Centre Outsourcing India | SAYANJALI",
+      "description": "Discuss scoped inbound and approved outbound call support from Hyderabad, India with scripts, consent checks, escalation and jurisdiction-specific review."
+    },
+    "/global-operations/crm-management/": {
+      "title": "CRM Management Outsourcing India | SAYANJALI NEXUS",
+      "description": "Outsource CRM administration from Hyderabad, India: record hygiene, duplicate review, pipeline updates, activity logging, field rules and reporting support."
+    },
+    "/global-operations/accounting-documentation/": {
+      "title": "Accounting Documentation Outsourcing India | SAYANJALI",
+      "description": "Explore accounting administration and document processing from Hyderabad, India: invoice data entry, expense records, document control and reconciliation preparation."
+    },
+    "/global-operations/it-technical-support/": {
+      "title": "IT Support Outsourcing India | SAYANJALI NEXUS",
+      "description": "Discuss remote IT helpdesk and technical support from Hyderabad, India: ticket triage, runbook troubleshooting, documentation and controlled escalation."
     }
   }
 }
