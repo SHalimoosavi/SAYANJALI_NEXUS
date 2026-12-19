@@ -39,8 +39,9 @@ for(const person of [...data.people].sort((a,b)=>a.order-b.order)){
  const pos=position(person.objectPosition),side=Math.min(width,height);
  const x=left+Math.round((width-side)*pos.x),y=top+Math.round((height-side)*pos.y);
  let pipeline=oriented.extract({left:x,top:y,width:side,height:side});
- const handling=alpha.hasRealTransparency?"composited onto "+background:"source background retained; no compositing";
- if(alpha.hasRealTransparency)pipeline=pipeline.flatten({background});
+ const preserveFounder=person.id==="syed-ali-hasan-moosavi";
+ const handling=preserveFounder?"source background retained; no compositing":alpha.hasRealTransparency?"composited onto "+background:"source background retained; no compositing";
+ if(alpha.hasRealTransparency&&!preserveFounder)pipeline=pipeline.flatten({background});
  const square=await pipeline.png().toBuffer();
  const sourceRecord={personId:person.id,path:person.source,format:meta.format,width:meta.width,height:meta.height,alphaChannelPresent:alpha.alphaChannelPresent,alphaRange:alpha.alphaRange,hasRealTransparency:alpha.hasRealTransparency,backgroundHandling:handling,crop:{left,top,width:side,height:side,unit:"pixels",configured:crop},objectPosition:person.objectPosition};
  sources.push(sourceRecord);
