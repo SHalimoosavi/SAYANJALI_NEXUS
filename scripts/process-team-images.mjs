@@ -31,7 +31,7 @@ for(const person of [...data.people].sort((a,b)=>a.order-b.order)){
  const source=fs.readFileSync(sourcePath),alpha=await alphaInfo(source);
  const oriented=sharp(source).rotate();
  const meta=alpha.meta;
- const crop=person.crop;
+ const crop=person.crop||{left:0,top:0,width:1,height:1,unit:"normalized"};
  if(!crop||crop.unit!=="normalized")throw new Error("Normalized crop required for "+person.id);
  const left=Math.round(crop.left*meta.width),top=Math.round(crop.top*meta.height);
  const width=Math.round(crop.width*meta.width),height=Math.round(crop.height*meta.height);
