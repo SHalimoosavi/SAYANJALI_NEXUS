@@ -5,7 +5,7 @@ const root=process.cwd(),data=JSON.parse(fs.readFileSync("data/team.json","utf8"
 const manifestPath="assets/img/team-image-manifest.json",errors=[];
 if(!fs.existsSync(manifestPath))throw new Error("Team image manifest missing; run process-team-images.mjs first");
 const manifest=JSON.parse(fs.readFileSync(manifestPath,"utf8"));
-const photoPeople=data.people.filter(p=>p.kind==="photo");
+const photoPeople=data.people.filter(p=>p.source);
 const expectedFormats=["avif","webp","jpeg"],expectedSizes=[480,960];
 for(const person of photoPeople){
  const source=manifest.sources.find(x=>x.personId===person.id);
