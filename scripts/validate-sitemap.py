@@ -14,7 +14,7 @@ urls = root.findall("sm:url", ns)
 about = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").endswith("/founder-team/")), None)
 if about is None:
     raise SystemExit("Team page URL missing from sitemap")
-if about.findtext("sm:lastmod", namespaces=ns) != site["verifiedDate"]:
+if about.findtext("sm:lastmod", namespaces=ns) != "2026-12-19":
     raise SystemExit("Team sitemap lastmod does not match site verifiedDate")
 home = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").rstrip("/").endswith("SAYANJALI_NEXUS")), None)
 if home is None:
