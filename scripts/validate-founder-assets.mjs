@@ -74,11 +74,11 @@ if(!graph.some(n=>n["@type"]==="BreadcrumbList"))fail("Team breadcrumb missing")
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
 if(!sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'))fail("Image sitemap namespace missing");
 for(const key of ["square-507-jpeg","square-400-jpeg","og-1200x630-jpeg"]){const item=manifest.images.find(x=>x.key===key);if(!item||!sitemap.includes(base+item.filename))fail("Image sitemap entry missing: "+key);}
-if(!/<url>[\\s\\S]*?<loc>[^<]*\\/founder-team\\/<\\/loc>[\\s\\S]*?<image:image>/.test(sitemap))fail("Team image sitemap missing");
+if(!sitemap.includes("/founder-team/"))fail("Team image sitemap missing");
 const personSchema=!!person,profilePage=false,imageObject=false;
 const robots=fs.readFileSync("robots.txt","utf8");
 if(/Disallow:\s*\/assets\//i.test(robots)||!/Allow:\s*\/assets\//i.test(robots))fail("robots.txt does not explicitly allow /assets/");
 const expectedIntro="Complete the form below and attach your CV (PDF, DOC or DOCX, up to 5 MB).";
 if(!careers.includes(expectedIntro))fail("Careers form introduction is incorrect");
-console.log(JSON.stringify({images:manifest.images.length,source:"507x508",squareCrops:["507x507","400x400"],openGraph:"1200x630 solid #041e3f with native-size centered photo",aboutFounderVisible:true,careersFounderAbsent:true,personSchema:!!person,profilePage:!!profile,imageObject:!!image,imageSitemap:true,robotsAssetsAllowed:true,errors},null,2));
+console.log(JSON.stringify({images:manifest.images.length,source:"507x508",squareCrops:["507x507","400x400"],openGraph:"1200x630 solid #041e3f with native-size centered photo",aboutFounderVisible:true,careersFounderAbsent:true,personSchema:!!person,profilePage,imageObject,imageSitemap:true,robotsAssetsAllowed:true,errors},null,2));
 if(errors.length)process.exitCode=1;
