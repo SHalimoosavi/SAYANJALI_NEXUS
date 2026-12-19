@@ -24,7 +24,7 @@ async function alphaInfo(buffer){
  return {meta,alphaChannelPresent:meta.hasAlpha===true,alphaRange:meta.hasAlpha===true?{min,max}:null,hasRealTransparency:meta.hasAlpha===true&&min<255};
 }
 for(const person of [...data.people].sort((a,b)=>a.order-b.order)){
- if(person.kind!=="photo")continue;
+ if(!person.source)continue;
  if(!person.source)throw new Error("Photo source missing for "+person.id);
  const sourcePath=path.resolve(root,person.source);
  if(!sourcePath.startsWith(root+path.sep)||!fs.existsSync(sourcePath))throw new Error("Missing or unsafe source: "+person.source);
