@@ -38,6 +38,12 @@ try{
   const directorBuild=spawnSync(process.execPath,[directorProcessor],{cwd:baselineRoot,encoding:"utf8",stdio:"inherit"});
   if(directorBuild.status!==0)throw new Error("Baseline director image generation failed at "+baseSha);
  }
+ const teamProcessor=path.join(baselineRoot,"scripts/process-team-images.mjs");
+ if(fs.existsSync(teamProcessor)&&fs.existsSync(path.join(baselineRoot,"data/team.json"))){
+  fs.copyFileSync(path.join(root,"scripts/process-team-images.mjs"),teamProcessor);
+  const teamBuild=spawnSync(process.execPath,[teamProcessor],{cwd:baselineRoot,encoding:"utf8",stdio:"inherit"});
+  if(teamBuild.status!==0)throw new Error("Baseline team image generation failed at "+baseSha);
+ }
  const build=spawnSync(process.execPath,[path.join(baselineRoot,"scripts/build.mjs")],{cwd:baselineRoot,encoding:"utf8",stdio:"inherit"});
  if(build.status!==0)throw new Error("Baseline build failed at "+baseSha);
  const beforeServer=makeServer(baselineRoot),afterServer=makeServer(root);
