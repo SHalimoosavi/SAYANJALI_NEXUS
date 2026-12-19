@@ -9,5 +9,8 @@
     "sharp": "^0.35.6",
     "png-to-ico": "^2.1.0",
     "svgo": "^4.0.0"
+  },
+  "scripts": {
+    "images:process": "node scripts/process-founder-image.mjs && node scripts/process-director-image.mjs && node scripts/process-brand-images.mjs"
   }
 }

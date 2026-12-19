@@ -35,12 +35,8 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts
       - name: Install locked dependencies
         run: npm ci
-      - name: Process founder image
-        run: node scripts/process-founder-image.mjs
-      - name: Process director image
-        run: node scripts/process-director-image.mjs
-      - name: Process supplied brand logo and favicon assets
-        run: node scripts/process-brand-images.mjs
+      - name: Process all website image assets
+        run: npm run images:process
       - name: Generate static pages
         run: node scripts/build.mjs
       - name: Validate founder image assets and entity data
