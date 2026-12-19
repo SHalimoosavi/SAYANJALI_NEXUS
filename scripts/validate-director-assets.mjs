@@ -25,8 +25,8 @@ for(const [key,[width,height,format]] of Object.entries(expected)){
  if(bytes.length!==item.bytes)errors.push("Manifest byte count mismatch: "+filename);
  if(m.exif||m.iptc||m.xmp)errors.push("Image metadata remains: "+filename);
 }
-const about=fs.readFileSync("about/index.html","utf8");
-if(!about.includes('alt="'+data.alt+'"'))errors.push("Director portrait alt text mismatch");
+const about=fs.readFileSync("founder-team/index.html","utf8");
+if(!about.includes('alt="Portrait of '+data.name+', '+data.title+'"'))errors.push("Director portrait alt text mismatch");
 if(!about.includes('width="960"')||!about.includes('height="1200"'))errors.push("Director portrait intrinsic dimensions missing");
 if(!about.includes('loading="lazy"'))errors.push("Director portrait must load lazily");
 if(!about.includes(data.name)||!about.includes(data.title))errors.push("Visible director identity missing");
