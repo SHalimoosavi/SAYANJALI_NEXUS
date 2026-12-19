@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "frame": {
+    "aspectRatio": "1 / 1",
+    "maxWidthPx": 380,
+    "borderRadiusPx": 14,
+    "objectFit": "cover"
+  },
+  "spellingQuestion": {
+    "field": "nameSpelling",
+    "canonical": "Shabber Ali Khan",
+    "openQuestion": "Please confirm whether the published spelling should be Shabber or Shaber."
+  },
+  "people": [
+    {
+      "id": "syed-ali-hasan-moosavi",
+      "displayName": "Syed Ali Hasan Moosavi",
+      "nameSpelling": "Syed Ali Hasan Moosavi",
+      "title": "Founder & Managing Director",
+      "text": "Works across AI product development, blockchain infrastructure, enterprise software, cybersecurity and automation.",
+      "source": "source-assets/founder-syed-ali-hasan-moosavi.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1,
+        "height": 1,
+        "unit": "normalized"
+      },
+      "objectPosition": "50% 50%",
+      "order": 1,
+      "kind": "photo",
+      "alt": "Syed Ali Hasan Moosavi, Founder & Managing Director of SAYANJALI NEXUS"
+    },
+    {
+      "id": "hyder-ali-khan",
+      "displayName": "Hyder Ali Khan",
+      "nameSpelling": "Hyder Ali Khan",
+      "title": "Co-Founder",
+      "text": "",
+      "source": null,
+      "crop": null,
+      "objectPosition": "50% 50%",
+      "order": 2,
+      "kind": "monogram",
+      "monogram": "HA",
+      "alt": ""
+    },
+    {
+      "id": "ausaja-abbas",
+      "displayName": "Ausaja Abbas",
+      "nameSpelling": "Ausaja Abbas",
+      "title": "Director",
+      "text": "",
+      "source": null,
+      "crop": null,
+      "objectPosition": "50% 50%",
+      "order": 3,
+      "kind": "monogram",
+      "monogram": "AA",
+      "alt": ""
+    },
+    {
+      "id": "shabber-ali-khan",
+      "displayName": "Shabber Ali Khan",
+      "nameSpelling": "Shabber Ali Khan",
+      "title": "Director and Treasurer",
+      "text": "",
+      "source": "source-assets/team/shabber-ali-khan.png",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1,
+        "height": 1,
+        "unit": "normalized"
+      },
+      "objectPosition": "50% 38%",
+      "order": 4,
+      "kind": "photo",
+      "alt": "Portrait of Shabber Ali Khan, Director and Treasurer"
+    }
+  ]
+}
