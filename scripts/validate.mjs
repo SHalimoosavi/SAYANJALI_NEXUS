@@ -104,7 +104,7 @@ for(const [route,count] of inbound)if(count===0)errors.push("Orphan page "+route
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8"),about=fs.readFileSync(path.join(root,"about/index.html"),"utf8"),contact=fs.readFileSync(path.join(root,"contact/index.html"),"utf8"),eco=fs.readFileSync(path.join(root,"ecosystem/index.html"),"utf8");
 for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.footer,site.copyright])if(!home.includes(x))errors.push("Locked home fact missing: "+x);
 if(!about.includes(esc(site.about)))errors.push("Locked About description missing");
-const teamHtml=fs.readFileSync(path.join(root,"founder-team/index.html"),"utf8");const team=read("data/team.json");for(const p of team.people)for(const x of [p.displayName,p.title,p.text].filter(Boolean))if(!teamHtml.includes(esc(x)))errors.push("Locked team fact missing: "+x);
+const teamHtml=fs.readFileSync(path.join(root,"founder-team/index.html"),"utf8");const team=read("data/team.json");const teamEsc=s=>esc(s).replaceAll("'","&#39;");for(const p of team.people)for(const x of [p.displayName,p.title,p.text].filter(Boolean))if(!teamHtml.includes(teamEsc(x)))errors.push("Locked team fact missing: "+x);
 const teamGraph=JSON.parse((teamHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}")["@graph"]||[];
 const teamOg=(teamHtml.match(/<meta property="og:description" content="([^"]*)"/)||[])[1]||"";
 for(const p of team.people){
@@ -112,7 +112,7 @@ for(const p of team.people){
  if(!person||person.jobTitle!==p.title)errors.push("Team Person jobTitle mismatch: "+p.displayName);
  if(!teamOg.includes(p.displayName+" — "+p.title))errors.push("Team Open Graph description missing current title: "+p.displayName);
  if(p.source&&!teamHtml.includes('alt="Portrait of '+esc(p.displayName)+", "+esc(p.title)+'"'))errors.push("Team portrait alt/title mismatch: "+p.displayName);
- if(p.text&&!teamHtml.includes(esc(p.text)))errors.push("Team description missing: "+p.displayName);
+ if(p.text&&!teamHtml.includes(teamEsc(p.text)))errors.push("Team description missing: "+p.displayName);
  if(p.textStatus==="draft, pending founder approval"&&!p.text)errors.push("Draft team description status has no description: "+p.displayName);
 }
 for(const file of ["llms.txt","llms-full.txt"]){const content=fs.readFileSync(path.join(root,file),"utf8");for(const p of team.people)if(!content.includes(p.displayName+" — "+p.title))errors.push(file+" missing current team title: "+p.displayName);}
