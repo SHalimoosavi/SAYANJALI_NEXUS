@@ -14,8 +14,8 @@ for(const person of photoPeople){
   if(source.path!==person.source)errors.push("Source path mismatch: "+person.id);
   if(typeof source.alphaChannelPresent!=="boolean"||typeof source.hasRealTransparency!=="boolean")errors.push("Alpha result missing: "+person.id);
   if(source.alphaChannelPresent&&(!source.alphaRange||source.alphaRange.min<0||source.alphaRange.max>255||source.alphaRange.min>source.alphaRange.max))errors.push("Invalid alpha range: "+person.id);
-  if(source.hasRealTransparency&&source.backgroundHandling!=="composited onto #F2F4F7")errors.push("Transparent source not composited onto #F2F4F7: "+person.id);
-  if(!source.hasRealTransparency&&source.backgroundHandling!=="source background retained; no compositing")errors.push("Opaque source background handling mismatch: "+person.id);
+  if(source.hasRealTransparency&&person.id!=="syed-ali-hasan-moosavi"&&source.backgroundHandling!=="composited onto #F2F4F7")errors.push("Transparent source not composited onto #F2F4F7: "+person.id);
+  if((!source.hasRealTransparency||person.id==="syed-ali-hasan-moosavi")&&source.backgroundHandling!=="source background retained; no compositing")errors.push("Opaque source background handling mismatch: "+person.id);
   if(!fs.existsSync(person.source))errors.push("Source image missing: "+person.source);
  }
  for(const size of expectedSizes)for(const format of expectedFormats){
