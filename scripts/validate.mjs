@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),"utf8"));
 const site=read("data/site.json"),contactData=read("data/contact.json"),products=read("data/products.json"),verticals=read("data/verticals.json"),repoData=read("data/repos.json"),jobs=read("data/jobs.json"),brandManifest=read("assets/brand/brand-image-manifest.json"),founderManifest=read("assets/img/founder-image-manifest.json");
-const routes=[...Object.keys(site.pageMeta),...products.map(p=>"/products/"+p.slug+"/"),...jobs.map(j=>"/careers/"+j.slug+"/")];
+const routes=[...Object.keys(site.pageMeta),"/founder-team/",...products.map(p=>"/products/"+p.slug+"/"),...jobs.map(j=>"/careers/"+j.slug+"/")];
 const abs=p=>site.siteUrl+p.replace(/^\//,"");
 const brandItem=key=>brandManifest.images.find(x=>x.key===key);
 const brandOgUrl=abs(brandItem("open-graph").filename);
@@ -30,7 +30,7 @@ for(const route of routes){
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
  const globalOgName=route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):null;
- const expectedOg=globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/about/"?aboutOgUrl:brandOgUrl);
+ const expectedOg=globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/founder-team/"?aboutOgUrl:brandOgUrl);
  const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
  const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
  if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
@@ -103,8 +103,8 @@ const defined=new Set([...graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map
 for(const [route,count] of inbound)if(count===0)errors.push("Orphan page "+route);
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8"),about=fs.readFileSync(path.join(root,"about/index.html"),"utf8"),contact=fs.readFileSync(path.join(root,"contact/index.html"),"utf8"),eco=fs.readFileSync(path.join(root,"ecosystem/index.html"),"utf8");
 for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.footer,site.copyright])if(!home.includes(x))errors.push("Locked home fact missing: "+x);
-for(const x of [site.about,site.philosophy,site.vision,site.founderQuote,site.ventures,...site.mission])if(!about.includes(esc(x)))errors.push("Locked About fact missing: "+x);
-for(const p of site.leaders)for(const x of [p.name,p.title,p.bio])if(!about.includes(esc(x)))errors.push("Locked leader fact missing: "+x);
+if(!about.includes(esc(site.about)))errors.push("Locked About description missing");
+const teamHtml=fs.readFileSync(path.join(root,"founder-team/index.html"),"utf8");const team=read("data/team.json");for(const p of team.people)for(const x of [p.displayName,p.title,p.text].filter(Boolean))if(!teamHtml.includes(esc(x)))errors.push("Locked team fact missing: "+x);
 const contactValues=[...contactData.company.phones,...contactData.company.emails,contactData.company.location,contactData.founder.phone,contactData.founder.email,contactData.founder.whatsapp,contactData.coFounder.phone,contactData.coFounder.email,contactData.coFounder.whatsapp];
 for(const value of contactValues)if(!contact.includes(value))errors.push("Contact source value missing from Contact page: "+value);
 const contactAnchors=[...contact.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
@@ -114,7 +114,7 @@ const expectedWhatsApp=new Set([contactData.founder.whatsapp,contactData.coFound
 for(const href of contactAnchors.filter(x=>/^(tel:|mailto:|https:\/\/wa\.me\/)/.test(x)))if(!expectedTel.has(href)&&!expectedMail.has(href)&&!expectedWhatsApp.has(href))errors.push("Contact link not present in data/contact.json: "+href);
 for(const href of [...expectedTel,...expectedMail,...expectedWhatsApp])if(!contactAnchors.includes(href))errors.push("Missing contact link from data/contact.json: "+href);
 for(const v of verticals)if(!eco.includes(esc(v.name))||!eco.includes(esc(v.description)))errors.push("Vertical fact missing: "+v.name);
-if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");if(!home.includes("careers.sayanjali@gmail.com"))errors.push("Homepage recruitment email missing");if(!about.includes("careers.sayanjali@gmail.com"))errors.push("About page recruitment email missing");if(contact.includes("careers.sayanjali@gmail.com"))errors.push("Contact page must not expose the Careers recruitment email");
+if(!home.includes(site.googleVerification))errors.push("Google verification tag missing");if(!home.includes("careers.sayanjali@gmail.com"))errors.push("Homepage recruitment email missing");if(!about.includes("/founder-team/"))errors.push("About team link missing");if(contact.includes("careers.sayanjali@gmail.com"))errors.push("Contact page must not expose the Careers recruitment email");
 if(!contact.includes("Careers and open roles"))errors.push("Contact page Careers and open roles link missing");
 const contactGraph=JSON.parse((contact.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}")["@graph"]||[];
 const contactNode=contactGraph.find(x=>x["@type"]==="ContactPage");
