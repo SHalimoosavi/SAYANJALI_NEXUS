@@ -35,7 +35,7 @@
       "id": "hyder-ali-khan",
       "displayName": "Hyder Ali Khan",
       "nameSpelling": "Hyder Ali Khan",
-      "title": "Co-founder",
+      "title": "Co-Founder and Executive Director",
       "text": "Leading funding operations, marketing strategy, and business growth. Driving expansion and building global partnerships across verticals.",
       "source": null,
       "crop": null,
@@ -49,7 +49,7 @@
       "id": "ausaja-abbas",
       "displayName": "Ausaja Abbas",
       "nameSpelling": "Ausaja Abbas",
-      "title": "Director",
+      "title": "Director and Real Estate Head",
       "text": "Strategic direction and organizational leadership. Contributing to the long-term vision and operational excellence of the enterprise.",
       "source": null,
       "crop": null,
@@ -64,7 +64,7 @@
       "displayName": "Shabber Ali Khan",
       "nameSpelling": "Shabber Ali Khan",
       "title": "Director and Treasurer",
-      "text": "",
+      "text": "Oversees the company's treasury and financial stewardship as Director and Treasurer.",
       "source": "source-assets/team/shabber-ali-khan.png",
       "crop": {
         "left": 0,
@@ -76,7 +76,8 @@
       "objectPosition": "50% 38%",
       "order": 4,
       "kind": "photo",
-      "alt": "Portrait of Shabber Ali Khan, Director and Treasurer"
+      "alt": "Portrait of Shabber Ali Khan, Director and Treasurer",
+      "textStatus": "draft, pending founder approval"
     }
   ]
 }
