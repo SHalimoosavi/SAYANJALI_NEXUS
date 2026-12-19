@@ -12,12 +12,12 @@ try{
  const page=await browser.newPage();
  for(const width of [375,1440]){
   await page.setViewportSize({width,height:width===375?812:1000});
-  await page.goto("http://127.0.0.1:4174"+basePath+"about/",{waitUntil:"networkidle"});
-  const portrait=page.locator(".leader-card--portrait img");
+  await page.goto("http://127.0.0.1:4174"+basePath+"founder-team/",{waitUntil:"networkidle"});
+  const portrait=page.locator("[data-team-portrait] img").first();
   await portrait.waitFor({state:"visible"});
   await portrait.scrollIntoViewIfNeeded();
   await portrait.evaluate(img=>img.decode());
-  const section=page.locator(".leader-card--portrait").locator("xpath=ancestor::section[1]");
+  const section=page.locator("[data-team-card]").filter({has:page.locator("img")}).first().locator("xpath=ancestor::section[1]");
   if(!(await section.isVisible()))throw new Error("Leadership section is not visible at "+width+"px");
   const out=path.join(root,"artifacts","screenshots","director-leadership-"+width+".png");
   fs.mkdirSync(path.dirname(out),{recursive:true});

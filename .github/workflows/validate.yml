@@ -53,6 +53,8 @@ jobs:
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='source-assets/' --exclude='node_modules/' --exclude='_site/' ./ /tmp/sayanjali-pages-preview/
           test ! -e /tmp/sayanjali-pages-preview/source-assets
           test -f /tmp/sayanjali-pages-preview/assets/img/founder-image-manifest.json
+      - name: Validate unified team portraits and Pages source exclusion
+        run: node scripts/validate-team-assets.mjs /tmp/sayanjali-pages-preview
       - name: Report dependency audit findings
         run: |
           npm audit --json > /tmp/npm-audit.json || true

@@ -1,0 +1,35 @@
+name: Team page acceptance
+on:
+  push:
+    branches: [feat/founder-team-page]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - run: npm run images:process
+      - run: node scripts/build.mjs
+      - run: node scripts/check-team-browser.mjs
+      - run: node scripts/lighthouse-team.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: team-browser-screenshots-and-sizes
+          path: artifacts/team/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: team-lighthouse-reports
+          path: artifacts/lighthouse/
+          if-no-files-found: error

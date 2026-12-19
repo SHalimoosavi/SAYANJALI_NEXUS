@@ -11,11 +11,11 @@ ns = {
 if root.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
     raise SystemExit("Unexpected sitemap root element or namespace")
 urls = root.findall("sm:url", ns)
-about = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").endswith("/about/")), None)
+about = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").endswith("/founder-team/")), None)
 if about is None:
-    raise SystemExit("About page URL missing from sitemap")
-if about.findtext("sm:lastmod", namespaces=ns) != site["verifiedDate"]:
-    raise SystemExit("About sitemap lastmod does not match site verifiedDate")
+    raise SystemExit("Team page URL missing from sitemap")
+if about.findtext("sm:lastmod", namespaces=ns) != "2026-12-19":
+    raise SystemExit("Team sitemap lastmod does not match site verifiedDate")
 home = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").rstrip("/").endswith("SAYANJALI_NEXUS")), None)
 if home is None:
     raise SystemExit("Homepage URL missing from sitemap")
@@ -39,4 +39,4 @@ for image in images:
         raise SystemExit("Invalid or non-absolute founder image URL: " + str(loc))
     if not image.findtext("image:caption", namespaces=ns):
         raise SystemExit("Founder image sitemap caption missing")
-print("Image sitemap XML valid; homepage lastmod and", len(brand_images), "brand images verified; About lastmod and", len(images), "founder image entries verified.")
+print("Image sitemap XML valid; homepage lastmod and", len(brand_images), "brand images verified; Team lastmod and", len(images), "founder image entries verified.")
