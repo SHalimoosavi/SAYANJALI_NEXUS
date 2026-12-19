@@ -105,6 +105,7 @@ const home=fs.readFileSync(path.join(root,"index.html"),"utf8"),about=fs.readFil
 for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.footer,site.copyright])if(!home.includes(x))errors.push("Locked home fact missing: "+x);
 if(!about.includes(esc(site.about)))errors.push("Locked About description missing");
 const teamHtml=fs.readFileSync(path.join(root,"founder-team/index.html"),"utf8");const team=read("data/team.json");for(const p of team.people)for(const x of [p.displayName,p.title,p.text].filter(Boolean))if(!teamHtml.includes(esc(x)))errors.push("Locked team fact missing: "+x);
+const directorData=read("data/director.json");const shabber=team.people.find(p=>p.id==="shabber-ali-khan");if(!shabber||directorData.name!==shabber.displayName||directorData.title!==shabber.title||directorData.alt!=="Portrait of "+shabber.displayName+", "+shabber.title)errors.push("Director data is out of sync with canonical team data.");
 const teamGraph=JSON.parse((teamHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}")["@graph"]||[];
 const teamOg=(teamHtml.match(/<meta property="og:description" content="([^"]*)"/)||[])[1]||"";
 for(const p of team.people){
