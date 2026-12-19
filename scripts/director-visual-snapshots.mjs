@@ -13,7 +13,7 @@ try{
  for(const width of [375,1440]){
   await page.setViewportSize({width,height:width===375?812:1000});
   await page.goto("http://127.0.0.1:4174"+basePath+"founder-team/",{waitUntil:"networkidle"});
-  const portrait=page.locator("[data-team-portrait] img");
+  const portrait=page.locator("[data-team-portrait] img").first();
   await portrait.waitFor({state:"visible"});
   await portrait.scrollIntoViewIfNeeded();
   await portrait.evaluate(img=>img.decode());
