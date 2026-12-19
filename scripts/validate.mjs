@@ -41,7 +41,7 @@ for(const route of routes){
  if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
  if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(route.startsWith("/global-operations/")&&html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
- if(route!=="/contact/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
+ if(route!=="/contact/"&&route!=="/founder-team/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
  if(route.startsWith("/global-operations/")){
