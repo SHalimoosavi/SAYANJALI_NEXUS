@@ -55,6 +55,8 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='source-assets/' --exclude='node_modules/' --exclude='_site/' ./ _site/
           test ! -e _site/source-assets
+      - name: Validate unified team portraits and Pages source exclusion
+        run: node scripts/validate-team-assets.mjs _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
