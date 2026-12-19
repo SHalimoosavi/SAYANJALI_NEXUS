@@ -12,7 +12,7 @@ try{
  const page=await browser.newPage();
  for(const width of [375,1440]){
   await page.setViewportSize({width,height:width===375?812:1000});
-  await page.goto("http://127.0.0.1:4174"+basePath+"about/",{waitUntil:"networkidle"});
+  await page.goto("http://127.0.0.1:4174"+basePath+"founder-team/",{waitUntil:"networkidle"});
   const portrait=page.locator(".leader-card--portrait img");
   await portrait.waitFor({state:"visible"});
   await portrait.scrollIntoViewIfNeeded();
