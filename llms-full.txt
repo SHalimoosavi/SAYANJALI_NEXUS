@@ -300,3 +300,10 @@ FAQs:
 - What should an IT support outsourcing agreement include? Define supported assets, ticket categories, operating hours, response targets, severity levels, access approvals, change restrictions, escalation contacts, reporting, exclusions and offboarding. State who owns incident decisions and privileged access. Do not assume that basic support includes security operations or 24-hour coverage.
 - How is remote access controlled for technical support? Use client-approved remote access tools, named accounts, least-privilege permissions, multifactor authentication where available, session logging and time-limited access where supported. Production changes require an authorised change request. Access is granted only for the agreed task and revoked when no longer needed.
 - Can an outsourced help desk handle security incidents? Routine support can identify and escalate suspected security events using the client's incident process. It does not imply forensic investigation, containment authority, breach notification or incident command. Those responsibilities stay with the client's designated security team unless a separately qualified and contracted capability is verified.
+
+## Founder & Team
+https://shalimoosavi.github.io/SAYANJALI_NEXUS/founder-team/
+- Syed Ali Hasan Moosavi — Founder and Managing Director
+- Hyder Ali Khan — Co-Founder and Executive Director
+- Ausaja Abbas — Director and Real Estate Head
+- Shabber Ali Khan — Director and Treasurer

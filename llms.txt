@@ -84,3 +84,10 @@ https://shalimoosavi.github.io/SAYANJALI_NEXUS/global-operations/
 - CRM Management: CRM administration that keeps customer and pipeline records usable. https://shalimoosavi.github.io/SAYANJALI_NEXUS/global-operations/crm-management/
 - Accounting & Documentation: Administrative finance documentation under the client's professional oversight. https://shalimoosavi.github.io/SAYANJALI_NEXUS/global-operations/accounting-documentation/
 - IT / Technical Support: Documented remote helpdesk triage and first-line technical assistance. https://shalimoosavi.github.io/SAYANJALI_NEXUS/global-operations/it-technical-support/
+
+## Founder & Team
+https://shalimoosavi.github.io/SAYANJALI_NEXUS/founder-team/
+- Syed Ali Hasan Moosavi — Founder and Managing Director
+- Hyder Ali Khan — Co-Founder and Executive Director
+- Ausaja Abbas — Director and Real Estate Head
+- Shabber Ali Khan — Director and Treasurer
