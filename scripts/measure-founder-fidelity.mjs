@@ -9,11 +9,11 @@ try{
  const img=page.locator('.founder-profile img').first();await img.waitFor();
  const src=await img.evaluate(e=>e.currentSrc);
  await img.evaluate(e=>{e.style.cssText='display:block;width:380px;height:380px;object-fit:cover;background:#0a0a0a;border-radius:0';});
- const live=await img.screenshot();
+ const live=await sharp(await img.screenshot()).resize(380,380,{fit:"fill"}).png().toBuffer();
  const candidate=fs.readFileSync('assets/img/team/syed-ali-hasan-moosavi-480.jpg');
  await page.setContent('<img id="candidate" style="display:block;width:380px;height:380px;object-fit:cover;background:#0a0a0a" src="data:image/jpeg;base64,'+candidate.toString('base64')+'">');
  await page.locator('#candidate').evaluate(e=>e.decode());
- const next=await page.locator('#candidate').screenshot();
+ const next=await sharp(await page.locator('#candidate').screenshot()).resize(380,380,{fit:'fill'}).png().toBuffer();
  const norm=b=>sharp(b).removeAlpha().raw().toBuffer();
  const a=await norm(live),b=await norm(next);let sum=0,max=0,changed=0,signed=0;
  for(let i=0;i<a.length;i++){const d=b[i]-a[i];sum+=Math.abs(d);signed+=d;max=Math.max(max,Math.abs(d));if(Math.abs(d)>5)changed++;}
