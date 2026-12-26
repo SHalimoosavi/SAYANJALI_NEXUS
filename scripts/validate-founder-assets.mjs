@@ -69,7 +69,7 @@ for(const route of ["careers/index.html",...jobs.map(j=>"careers/"+j.slug+"/inde
 }
 const graph=graphFor("founder-team/index.html"),person=graph.find(n=>n["@type"]==="Person"&&n.name===data.name),org=graph.find(n=>n["@type"]==="Organization");
 if(!person||person.jobTitle!==data.title||person.worksFor?.["@id"]!==base+"#organization")fail("Founder Person mismatch");
-if(!org||org.founder?.["@id"]!==person?.["@id"])fail("Organization founder reference mismatch");
+if(!org||!Array.isArray(org.founder)||!org.founder.some(x=>x["@id"]===person?.["@id"]))fail("Organization founder reference mismatch");
 if(!graph.some(n=>n["@type"]==="BreadcrumbList"))fail("Team breadcrumb missing");
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
 if(!sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'))fail("Image sitemap namespace missing");
