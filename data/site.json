@@ -1,7 +1,7 @@
 {
   "siteUrl": "https://shalimoosavi.github.io/SAYANJALI_NEXUS/",
-  "verifiedDate": "2026-12-09",
-  "verificationLabel": "Verified 9 December 2026",
+  "verifiedDate": "2026-12-27",
+  "verificationLabel": "Verified 27 December 2026",
   "company": "SAYANJALI NEXUS PRIVATE LIMITED",
   "heroLocation": "Hyderabad, India",
   "location": "Hyderabad, Telangana, India",
@@ -38,7 +38,7 @@
     },
     "/about/": {
       "title": "About SAYANJALI NEXUS | Hyderabad Technology Company",
-      "description": "SAYANJALI NEXUS PRIVATE LIMITED is based in Hyderabad, India, and develops AI, blockchain and enterprise software. Meet its leadership, vision and mission."
+      "description": "SAYANJALI NEXUS is a Hyderabad technology company founded by Syed Ali Hasan Moosavi and Hyder Ali Khan. Explore its leadership, vision and mission."
     },
     "/products/": {
       "title": "Software Products | SAYANJALI NEXUS",
@@ -139,6 +139,10 @@
     "/global-operations/it-technical-support/": {
       "title": "IT Support Outsourcing India | SAYANJALI NEXUS",
       "description": "Discuss remote IT helpdesk and technical support from Hyderabad, India: ticket triage, runbook troubleshooting, documentation and controlled escalation."
+    },
+    "/founder-team/hyder-ali-khan/": {
+      "title": "Hyder Ali Khan | Co-Founder and CEO | SAYANJALI NEXUS",
+      "description": "Meet Hyder Ali Khan, Co-Founder, Executive Director and CEO of SAYANJALI NEXUS, a Hyderabad technology company. Read his leadership profile and role."
     }
   }
 }
