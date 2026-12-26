@@ -30,7 +30,9 @@ for(const route of routes){
  if(!html.includes('name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"'))errors.push(route+" robots meta missing");
  for(const tag of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','property="og:image"','property="og:image:width"','property="og:image:height"','property="og:image:alt"','property="og:locale"','name="twitter:card"','name="twitter:title"','name="twitter:description"','name="twitter:image"','name="twitter:image:alt"'])if(!html.includes(tag))errors.push(route+" missing "+tag);
  const globalOgName=route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):null;
- const expectedOg=globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/founder-team/"?aboutOgUrl:brandOgUrl);
+ const hyderRoute="/founder-team/hyder-ali-khan/";
+ const hyderOg=abs(read("assets/img/team-image-manifest.json").images.find(x=>x.personId==="hyder-ali-khan"&&x.size===960&&x.format==="jpeg").filename);
+ const expectedOg=route===hyderRoute?hyderOg:globalOgName?abs("/assets/global-operations/"+globalOgName):(route==="/founder-team/"?aboutOgUrl:brandOgUrl);
  const ogValue=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
  const twitterValue=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];
  if(ogValue!==expectedOg)errors.push(route+" og:image does not use the approved brand/default image");
@@ -42,7 +44,7 @@ for(const route of routes){
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
  if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(route.startsWith("/global-operations/")&&html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
  if(route!=="/contact/"&&route!=="/founder-team/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
- if(!html.includes("Last updated: 9 December 2026"))errors.push(route+" visible update date missing");
+ if(!html.includes("Last updated: 27 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
  if(route.startsWith("/global-operations/")){
   const imageTags=[...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
@@ -96,7 +98,7 @@ if(route.startsWith("/global-operations/")){const visible=html.split("<main id=\
  if(route.startsWith("/careers/")){if(graph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"))errors.push(route+" must not include Person or ImageObject schema");if(/founder-card|Application status/i.test(html))errors.push(route+" contains removed founder card or Application status section");if(!html.includes("Complete the form below and attach your CV (PDF, DOC or DOCX, up to 5 MB).")&&route==="/careers/")errors.push("Careers form introduction mismatch");if(route==="/careers/"&&!html.includes("If online submission is unavailable"))errors.push("Careers email fallback line missing");}
  if(route.startsWith("/careers/")&&route!=="/careers/"){const jobNode=graph.find(x=>x["@type"]==="JobPosting");if(!jobNode)errors.push(route+" JobPosting schema missing");else{for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(!jobNode[key])errors.push(route+" JobPosting missing "+key);if(jobNode.validThrough&&Date.parse(jobNode.validThrough+"T23:59:59Z")<Date.now())errors.push(route+" JobPosting is expired");if(jobNode.baseSalary)errors.push(route+" must not publish an unverified baseSalary");if(jobNode.hiringOrganization?.logo!==abs(brandItem("full-512-png").filename))errors.push(route+" JobPosting hiringOrganization logo mismatch");}}
 const defined=new Set([...graph.filter(x=>x["@id"]&&Object.keys(x).length>1).map(x=>x["@id"]),...graph.filter(x=>x["@type"]==="Organization"&&x.logo?.["@id"]).map(x=>x.logo["@id"])]);
- for(const node of graph){for(const m of JSON.stringify(node).matchAll(/"@id":"([^"]+)"/g)){if(!defined.has(m[1])&&!((route.startsWith("/careers/")||route==="/about/")&&m[1]===site.siteUrl+"#person-syed-ali-hasan-moosavi"))errors.push(route+" unresolved schema @id "+m[1]);}}
+ for(const node of graph){for(const m of JSON.stringify(node).matchAll(/"@id":"([^"]+)"/g)){if(!defined.has(m[1])&&!(route.startsWith("/careers/")&&[site.siteUrl+"#person-syed-ali-hasan-moosavi",site.siteUrl+"#person-hyder-ali-khan"].includes(m[1])))errors.push(route+" unresolved schema @id "+m[1]);}}
  for(const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){const href=m[1];if(href.startsWith("mailto:")||href.startsWith("tel:"))continue;if(href.startsWith("#")){if(!html.includes('id="'+href.slice(1)+'"'))errors.push(route+" broken anchor "+href);continue;}if(href.startsWith(site.siteUrl)){const u=new URL(href);let target="/"+u.pathname.slice(new URL(site.siteUrl).pathname.length);if(!target.endsWith("/")&&!path.extname(target))target+="/";if(routes.includes(target))inbound.set(target,(inbound.get(target)||0)+1);else if(!["/favicon.svg","/favicon.ico","/apple-touch-icon.png","/site.webmanifest","/assets/site.css","/assets/site.js","/og/default.png"].includes(target))errors.push(route+" internal link not registered "+target);}else if(href.startsWith("http://")||href.startsWith("https://"))external.add(href);}
  if(fs.statSync(file).size>60*1024)errors.push(route+" HTML exceeds 60 KB");
 }
@@ -106,6 +108,13 @@ for(const x of [site.company,site.tagline,site.heroLocation,site.heroLine,site.f
 if(!about.includes(esc(site.about)))errors.push("Locked About description missing");
 const teamHtml=fs.readFileSync(path.join(root,"founder-team/index.html"),"utf8");const team=read("data/team.json");const teamEsc=s=>esc(s).replaceAll("'","&#39;");for(const p of team.people)for(const x of [p.displayName,p.title,p.text].filter(Boolean))if(!teamHtml.includes(teamEsc(x)))errors.push("Locked team fact missing: "+x);
 const directorData=read("data/director.json");const shabber=team.people.find(p=>p.id==="shabber-ali-khan");if(!shabber||directorData.name!==shabber.displayName||directorData.title!==shabber.title||directorData.alt!=="Portrait of "+shabber.displayName+", "+shabber.title)errors.push("Director data is out of sync with canonical team data.");
+const hyderRoute="/founder-team/hyder-ali-khan/";
+const hyder=team.people.find(p=>p.id==="hyder-ali-khan");
+const hyderHtml=fs.readFileSync(fileFor(hyderRoute),"utf8");
+const hyderGraph=JSON.parse((hyderHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}")["@graph"]||[];
+const hyderNode=hyderGraph.find(x=>x["@id"]===site.siteUrl+"#person-hyder-ali-khan");
+if(!hyderNode||hyderNode.jobTitle!==hyder.title||hyderNode.url!==abs(hyderRoute)||hyderNode.address?.addressLocality!=="Hyderabad")errors.push("Hyder profile schema mismatch");
+for(const [label,html] of [["home",home],["about",about],["profile",hyderHtml]])for(const value of [hyder.displayName,hyder.title,hyder.text])if(!html.includes(teamEsc(value)))errors.push(label+" missing Hyder fact: "+value);
 const teamGraph=JSON.parse((teamHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)||[])[1]||"{}")["@graph"]||[];
 const teamOg=(teamHtml.match(/<meta property="og:description" content="([^"]*)"/)||[])[1]||"";
 for(const p of team.people){
