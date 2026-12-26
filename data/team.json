@@ -37,13 +37,18 @@
       "nameSpelling": "Hyder Ali Khan",
       "title": "Co-Founder and Executive Director",
       "text": "Leading funding operations, marketing strategy, and business growth. Driving expansion and building global partnerships across verticals.",
-      "source": null,
-      "crop": null,
+      "source": "source-assets/hyder-ali-khan-original.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0.03125,
+        "width": 1,
+        "height": 0.75,
+        "unit": "normalized"
+      },
       "objectPosition": "50% 50%",
       "order": 2,
-      "kind": "monogram",
-      "monogram": "HK",
-      "alt": ""
+      "kind": "photo",
+      "alt": "Portrait of Hyder Ali Khan, Co-Founder and Executive Director"
     },
     {
       "id": "ausaja-abbas",
