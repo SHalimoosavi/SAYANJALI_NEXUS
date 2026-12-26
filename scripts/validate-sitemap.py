@@ -14,7 +14,7 @@ urls = root.findall("sm:url", ns)
 about = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").endswith("/founder-team/")), None)
 if about is None:
     raise SystemExit("Team page URL missing from sitemap")
-if about.findtext("sm:lastmod", namespaces=ns) != "2026-12-19":
+if about.findtext("sm:lastmod", namespaces=ns) != site["verifiedDate"]:
     raise SystemExit("Team sitemap lastmod does not match site verifiedDate")
 home = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").rstrip("/").endswith("SAYANJALI_NEXUS")), None)
 if home is None:
@@ -40,3 +40,9 @@ for image in images:
     if not image.findtext("image:caption", namespaces=ns):
         raise SystemExit("Founder image sitemap caption missing")
 print("Image sitemap XML valid; homepage lastmod and", len(brand_images), "brand images verified; Team lastmod and", len(images), "founder image entries verified.")
+
+hyder = next((u for u in urls if (u.findtext("sm:loc", namespaces=ns) or "").endswith("/founder-team/hyder-ali-khan/")), None)
+if hyder is None or hyder.findtext("sm:lastmod", namespaces=ns) != site["verifiedDate"]:
+    raise SystemExit("Hyder profile sitemap or lastmod missing")
+if not any((i.findtext("image:loc", namespaces=ns) or "").endswith(".jpg") for i in hyder.findall("image:image", ns)):
+    raise SystemExit("Hyder profile image missing")
