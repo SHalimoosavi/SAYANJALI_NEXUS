@@ -7,7 +7,7 @@ export function organizationSchema(site,manifest,contact){
   const logo=brandImage(manifest,"full-512-png");
   const imageUrl=site.siteUrl+logo.filename.replace(/^\//,"");
   const image={"@type":"ImageObject","@id":site.siteUrl+"#brand-logo","url":imageUrl,"contentUrl":imageUrl,"width":logo.width,"height":logo.height,"encodingFormat":"image/png"};
-  return {"@type":"Organization","@id":site.siteUrl+"#organization","name":site.company,"legalName":site.company,"url":site.siteUrl,"logo":image,"image":image,"founder":{"@id":site.siteUrl+"#person-syed-ali-hasan-moosavi"},"sameAs":[site.external.github],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},"email":contact.company.emails[0],"telephone":contact.company.phones[1],"contactPoint":{"@type":"ContactPoint","contactType":"general enquiries","email":contact.company.emails[0],"telephone":contact.company.phones[1],"areaServed":"IN"}};
+  return {"@type":"Organization","@id":site.siteUrl+"#organization","name":site.company,"legalName":site.company,"url":site.siteUrl,"logo":image,"image":image,"founder":[{"@id":site.siteUrl+"#person-syed-ali-hasan-moosavi"},{"@id":site.siteUrl+"#person-hyder-ali-khan"}],"sameAs":[site.external.github],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},"email":contact.company.emails[0],"telephone":contact.company.phones[1],"contactPoint":{"@type":"ContactPoint","contactType":"general enquiries","email":contact.company.emails[0],"telephone":contact.company.phones[1],"areaServed":"IN"}};
 }
 export function brandLockup(siteUrl,manifest){
   const mark=brandImage(manifest,"mark-112-webp");
