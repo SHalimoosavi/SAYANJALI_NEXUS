@@ -66,5 +66,17 @@
   {
     "question": "Does the website submit contact details to a server?",
     "answer": "No. Contact and demo links compose an email in the visitor's own email application; the static site has no form backend."
+  },
+  {
+    "question": "Who is Hyder Ali Khan?",
+    "answer": "Hyder Ali Khan is Co-Founder, Executive Director and CEO of SAYANJALI NEXUS PRIVATE LIMITED. He leads operations, human resources, funding, marketing strategy and business growth, and drives expansion and global partnerships across verticals."
+  },
+  {
+    "question": "Who is the CEO of SAYANJALI NEXUS?",
+    "answer": "Hyder Ali Khan is the Co-Founder, Executive Director and CEO of SAYANJALI NEXUS PRIVATE LIMITED."
+  },
+  {
+    "question": "Who founded SAYANJALI NEXUS?",
+    "answer": "SAYANJALI NEXUS was founded by Syed Ali Hasan Moosavi, Founder and Managing Director, and Hyder Ali Khan, Co-Founder, Executive Director and CEO."
   }
 ]

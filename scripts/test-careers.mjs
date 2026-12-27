@@ -124,7 +124,7 @@ const generatedSchemaStart=generated.indexOf('<script type="application/ld+json"
 const generatedGraph=JSON.parse(generated.slice(generatedSchemaStart+'<script type="application/ld+json">'.length,generatedSchemaEnd))["@graph"];
 assert.equal(generatedGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"Careers schema must not include Person or ImageObject nodes");
 const careersOrganization=generatedGraph.find(x=>x["@type"]==="Organization");
-assert.equal(careersOrganization.founder?.["@id"],site.siteUrl+"#person-syed-ali-hasan-moosavi","Careers Organization must retain the shared founder reference without embedding a Person node");
+assert.ok((Array.isArray(careersOrganization.founder)?careersOrganization.founder:[careersOrganization.founder]).some(person=>person?.["@id"]===site.siteUrl+"#person-syed-ali-hasan-moosavi"),"Careers Organization must retain the shared founder reference without embedding a Person node");
 
 // Build an unconfigured Careers page in an isolated temporary directory.
 // The checked-in production config is read-only and is never changed by this test.
@@ -150,7 +150,7 @@ try {
  const offlineGraph=JSON.parse(offlineHtml.slice(offlineSchemaStart+offlineMarker.length,offlineSchemaEnd))["@graph"];
  assert.equal(offlineGraph.some(x=>x["@type"]==="Person"||x["@type"]==="ImageObject"),false,"unconfigured Careers schema must not include founder nodes");
  const offlineOrganization=offlineGraph.find(x=>x["@type"]==="Organization");
- assert.equal(offlineOrganization.founder?.["@id"],site.siteUrl+"#person-syed-ali-hasan-moosavi","unconfigured Careers Organization must retain the shared founder reference");
+ assert.ok((Array.isArray(offlineOrganization.founder)?offlineOrganization.founder:[offlineOrganization.founder]).some(person=>person?.["@id"]===site.siteUrl+"#person-syed-ali-hasan-moosavi"),"unconfigured Careers Organization must retain the shared founder reference");
  fs.mkdirSync(path.join(tempDir,"careers"),{recursive:true});
  fs.writeFileSync(path.join(tempDir,"careers","index.html"),offlineHtml);
  assert.ok(fs.existsSync(path.join(tempDir,"careers","index.html")),"offline build output should exist only in the temporary directory");

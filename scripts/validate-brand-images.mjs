@@ -82,7 +82,9 @@ for(const file of htmlFiles){
  if(!html.includes('href="'+siteUrl+'site.webmanifest"'))fail(label+" web manifest link missing");
  if(!html.includes('href="'+siteUrl+'assets/brand/sayanjali-nexus-mark-icon-192.png"'))fail(label+" 192px PNG favicon link missing");
  const globalOpsOg=label.startsWith("global-operations/")?(label==="global-operations/index.html"?"og-pillar.jpg":"og-"+label.split("/")[1]+".jpg"):null;
- const expectedOg=globalOpsOg?siteUrl+"assets/global-operations/"+globalOpsOg:(label==="founder-team/index.html"?siteUrl+founderOg:siteUrl+brandOg.filename.replace(/^\//,""));
+ const hyderProfileOg=label==="founder-team/hyder-ali-khan/index.html"?"assets/img/team/hyder-ali-khan-960.jpg":null;
+ const expectedOg=globalOpsOg?siteUrl+"assets/global-operations/"+globalOpsOg:label==="founder-team/index.html"?siteUrl+founderOg:hyderProfileOg?siteUrl+hyderProfileOg:siteUrl+brandOg.filename.replace(/^\//,"");
+ if(hyderProfileOg&&!fs.existsSync(hyderProfileOg))fail(label+" approved profile portrait social image is missing");
  if(globalOpsOg&&!fs.existsSync(path.join(root,"assets/global-operations",globalOpsOg)))fail(label+" unique Global Operations social image is missing");
  const og=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
  const tw=(html.match(/<meta name="twitter:image" content="([^"]+)"/)||[])[1];

@@ -48,6 +48,9 @@ try {
   const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
   const jobs=JSON.parse(fs.readFileSync(path.join(root,"data/jobs.json"),"utf8"));
   const careersConfig=JSON.parse(fs.readFileSync(path.join(root,"data/careers-config.json"),"utf8"));
+  const teamManifest=JSON.parse(fs.readFileSync(path.join(root,"assets/img/team-image-manifest.json"),"utf8"));
+  const hyderSocial=teamManifest.images.find(image=>image.personId==="hyder-ali-khan"&&image.size===960&&image.format==="jpeg");
+  if(!hyderSocial)throw Error("Hyder social image missing from team manifest");
   const routes=[...Object.keys(site.pageMeta),...products.map(product=>"/products/"+product.slug+"/"),...jobs.map(job=>"/careers/"+job.slug+"/")];
   for(const width of [320,375,768,1024,1440]){
     await page.setViewportSize({width,height:900});
@@ -61,7 +64,7 @@ try {
       if(!loaded){errors.push("Navigation failed after 3 attempts at "+width+"px on "+route+": "+lastError);continue;}
       const brandImages=await page.locator(".site-header .brand img.brand-mark, .site-footer .brand img.brand-mark").evaluateAll(items=>items.map(img=>({complete:img.complete,naturalWidth:img.naturalWidth,alt:img.alt,width:img.getAttribute("width"),height:img.getAttribute("height"),loading:img.getAttribute("loading")})));
       if(brandImages.length!==2||brandImages.some(img=>!img.complete||img.naturalWidth===0||!img.alt||!img.width||!img.height||img.loading==="lazy"))errors.push("Header/footer emblem failed to render or has invalid intrinsic attributes on "+route+" at "+width+"px");
-      const expectedSocial=route==="/founder-team/"?"syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg":(route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):"sayanjali-nexus-og-1200x630.png");
+      const expectedSocial=route==="/founder-team/hyder-ali-khan/"?hyderSocial.filename:route==="/founder-team/"?"syed-ali-hasan-moosavi-founder-sayanjali-nexus-og-1200x630.jpg":(route.startsWith("/global-operations/")?(route==="/global-operations/"?"og-pillar.jpg":"og-"+route.split("/")[2]+".jpg"):"sayanjali-nexus-og-1200x630.png");
       const social=await page.locator('meta[property="og:image"]').getAttribute("content");
       const twitter=await page.locator('meta[name="twitter:image"]').getAttribute("content");
       if(!social?.includes(expectedSocial)||!twitter?.includes(expectedSocial))errors.push("Wrong social preview image on "+route);
