@@ -42,6 +42,19 @@
     "common.language": "Langue",
     "common.pageNotFound": "Cette page est introuvable.",
     "common.goHome": "Retour à la page d’accueil",
-    "common.browseProducts": "Découvrir les produits"
+    "common.browseProducts": "Découvrir les produits",
+    "content.site.heroLine": "Une entreprise axée sur la technologie qui développe des produits d’IA, une blockchain indépendante de couche 1 et des logiciels d’entreprise — conçus en interne et publiés au grand jour.",
+    "content.site.about": "SAYANJALI NEXUS PRIVATE LIMITED est une entreprise technologique active dans l’intelligence artificielle, la blockchain, les logiciels d’entreprise et l’infrastructure destinée aux développeurs, avec des projets à long terme dans l’agriculture, la logistique et les initiatives communautaires.",
+    "content.site.philosophy": "Ancrée dans la philosophie de « The Giver » — une entreprise qui ne se contente pas de développer des activités, mais cherche à construire un monde meilleur.",
+    "content.site.founderQuote": "La technologie ne doit pas seulement créer de la richesse. Elle doit aussi produire un impact, des opportunités et un avenir meilleur pour l’humanité.",
+    "content.site.footerQuote": "L’avenir appartient à ceux qui construisent des écosystèmes, et pas seulement des entreprises.",
+    "content.site.vision": "Devenir un écosystème d’innovation reconnu à l’échelle mondiale, qui transforme les secteurs grâce à la technologie, à la durabilité, à la santé, à l’agriculture et à l’impact public.",
+    "content.site.mission.0": "Construire des écosystèmes technologiques évolutifs au service de millions de personnes",
+    "content.site.mission.1": "Renforcer les communautés grâce à des initiatives de solidarité ciblées",
+    "content.site.mission.2": "Transformer numériquement les secteurs traditionnels à grande échelle",
+    "content.site.mission.3": "Créer des infrastructures durables et éthiques",
+    "content.site.mission.4": "Faire progresser l’innovation avec une valeur sociétale à long terme.",
+    "content.site.ventures": "Accompagner des initiatives liées — ACE Livestock Farms, Al Falah Tahari Hotel & Tandoori Chai et ZAINAB NEXUS — grâce à la documentation et aux outils numériques.",
+    "content.site.footer": "Construire des écosystèmes qui servent l’humanité grâce à la technologie, à la durabilité, à la santé, à l’agriculture et à l’innovation."
   }
 }
