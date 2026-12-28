@@ -193,6 +193,7 @@
     "status.Prototype": "پروٹوٹائپ",
     "status.Planned": "منصوبہ بند",
     "status.Active": "فعال",
-    "status.Early work": "ابتدائی کام"
+    "status.Early work": "ابتدائی کام",
+    "page.team.questions": "قیادت سے متعلق سوالات"
   }
 }
