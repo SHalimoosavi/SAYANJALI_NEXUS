@@ -36,6 +36,7 @@ jobs:
         run: |
           npm ci
           npm run images:process
+          npm run test:i18n
           node scripts/build.mjs
       - name: Validate branch
         working-directory: branch
