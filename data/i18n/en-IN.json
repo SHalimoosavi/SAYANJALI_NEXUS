@@ -204,6 +204,8 @@
     "faq.home.2.question": "Who leads SAYANJALI NEXUS PRIVATE LIMITED?",
     "faq.home.2.answer": "The leadership profiles published on this site are Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas and Shabber Ali Khan, with their stated titles shown on the About page.",
     "faq.home.3.question": "What products does SAYANJALI NEXUS build?",
-    "faq.home.3.answer": "Its public software portfolio includes AI, blockchain, enterprise SaaS, security, trade and compliance, developer tooling, education and workflow projects."
+    "faq.home.3.answer": "Its public software portfolio includes AI, blockchain, enterprise SaaS, security, trade and compliance, developer tooling, education and workflow projects.",
+    "page.home.founderProfileLink": "Read founder profile",
+    "page.about.brandAlt": "SAYANJALI NEXUS PRIVATE LIMITED full logo"
   }
 }
