@@ -178,6 +178,21 @@
     "team.hyder-ali-khan.title": "شریک بانی، ایگزیکٹو ڈائریکٹر اور CEO",
     "team.hyder-ali-khan.alt": "Hyder Ali Khan کا پورٹریٹ، شریک بانی، ایگزیکٹو ڈائریکٹر اور CEO",
     "team.shabber-ali-khan.title": "ڈائریکٹر اور خزانچی",
-    "team.shabber-ali-khan.alt": "Shabber Ali Khan کا پورٹریٹ، ڈائریکٹر اور خزانچی"
+    "team.shabber-ali-khan.alt": "Shabber Ali Khan کا پورٹریٹ، ڈائریکٹر اور خزانچی",
+    "faq.leadership.location.question": "SAYANJALI NEXUS PRIVATE LIMITED کہاں واقع ہے؟",
+    "faq.leadership.location.answer": "کمپنی کا صدر دفتر حیدرآباد، تلنگانہ، بھارت میں ہے۔",
+    "faq.leadership.hyder.question": "حیدر علی خان کون ہیں؟",
+    "faq.leadership.hyder.answer": "حیدر علی خان SAYANJALI NEXUS PRIVATE LIMITED کے شریک بانی، ایگزیکٹو ڈائریکٹر اور CEO ہیں۔ وہ آپریشنز، انسانی وسائل، فنڈنگ، مارکیٹنگ حکمتِ عملی اور کاروباری ترقی کی قیادت کرتے ہیں، اور مختلف شعبوں میں توسیع اور عالمی شراکت داری کو آگے بڑھاتے ہیں۔",
+    "faq.leadership.ceo.question": "SAYANJALI NEXUS کے CEO کون ہیں؟",
+    "faq.leadership.ceo.answer": "حیدر علی خان SAYANJALI NEXUS PRIVATE LIMITED کے شریک بانی، ایگزیکٹو ڈائریکٹر اور CEO ہیں۔",
+    "faq.leadership.founder.question": "SAYANJALI NEXUS کی بنیاد کس نے رکھی؟",
+    "faq.leadership.founder.answer": "SAYANJALI NEXUS کی بنیاد Syed Ali Hasan Moosavi، بانی اور منیجنگ ڈائریکٹر، اور Hyder Ali Khan، شریک بانی، ایگزیکٹو ڈائریکٹر اور CEO نے رکھی۔",
+    "status.Beta": "بیٹا",
+    "status.Testnet-stage": "ٹیسٹ نیٹ مرحلہ",
+    "status.Experimental": "تجرباتی",
+    "status.Prototype": "پروٹوٹائپ",
+    "status.Planned": "منصوبہ بند",
+    "status.Active": "فعال",
+    "status.Early work": "ابتدائی کام"
   }
 }
