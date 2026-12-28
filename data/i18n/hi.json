@@ -195,6 +195,15 @@
     "status.Active": "सक्रिय",
     "status.Early work": "प्रारंभिक कार्य",
     "page.team.questions": "नेतृत्व से जुड़े प्रश्न",
-    "team.ausaja-abbas.title": "निदेशक और रियल एस्टेट प्रमुख"
+    "team.ausaja-abbas.title": "निदेशक और रियल एस्टेट प्रमुख",
+    "faq.home.0.question": "SAYANJALI NEXUS PRIVATE LIMITED क्या करती है?",
+    "faq.home.0.answer": "SAYANJALI NEXUS PRIVATE LIMITED एक प्रौद्योगिकी-आधारित उद्यम है, जो AI उत्पाद, ब्लॉकचेन इन्फ्रास्ट्रक्चर, एंटरप्राइज़ सॉफ्टवेयर और डेवलपर इन्फ्रास्ट्रक्चर बनाता है।",
+    "faq.home.1.question": "SAYANJALI NEXUS PRIVATE LIMITED कहाँ स्थित है?",
+    "faq.home.1.answer": "कंपनी का मुख्यालय हैदराबाद, तेलंगाना, भारत में है।",
+    "faq.home.2.question": "SAYANJALI NEXUS PRIVATE LIMITED का नेतृत्व कौन करता है?",
+    "faq.home.2.answer": "इस वेबसाइट पर प्रकाशित नेतृत्व प्रोफ़ाइल Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas और Shabber Ali Khan की हैं; उनके पद About पेज पर दिए गए हैं।",
+    "faq.home.3.question": "SAYANJALI NEXUS कौन से उत्पाद बनाता है?",
+    "faq.home.3.answer": "इसके सार्वजनिक सॉफ्टवेयर पोर्टफोलियो में AI, ब्लॉकचेन, एंटरप्राइज़ SaaS, सुरक्षा, व्यापार और अनुपालन, डेवलपर टूलिंग, शिक्षा और वर्कफ़्लो प्रोजेक्ट शामिल हैं।",
+    "page.common.faqHeading": "अक्सर पूछे जाने वाले प्रश्न"
   }
 }
