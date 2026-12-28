@@ -232,6 +232,15 @@
     "productDetail.relatedProducts": "متعلقہ مصنوعات",
     "productDetail.noRelated": "اس پروجیکٹ کے لیے مصنوعات کا کوئی اضافی تعلق دستاویزی شکل میں موجود نہیں۔",
     "productDetail.browseProducts": "تمام مصنوعات دیکھیں",
-    "productDetail.viewVerticals": "ایکو سسٹم کے شعبے دیکھیں"
+    "productDetail.viewVerticals": "ایکو سسٹم کے شعبے دیکھیں",
+    "product.nexusintel-ai.features.0": "تنظیماتِ اداروں کا انتظام اور مختلف صارف اداروں کے ڈیٹا کی علیحدگی",
+    "product.nexusintel-ai.features.1": "سبسکرپشن کا انتظام اور فیچر فلیگز",
+    "product.nexusintel-ai.features.2": "کردار پر مبنی رسائی کنٹرول اور JWT کوکی سیشنز",
+    "product.nexusintel-ai.features.3": "CRM امکانات اور سودوں کا انتظام",
+    "product.nexusintel-ai.features.4": "پائپ لائن کی بصری نمائش اور انتظامی انٹیلیجنس بریفنگز",
+    "product.nexusintel-ai.architecture": "Next.js فرنٹ اینڈ، FastAPI بیک اینڈ سے رابطہ کرتا ہے۔ SQLAlchemy ڈیٹا تک رسائی کی تہہ فراہم کرتا ہے؛ README میں PostgreSQL اور ملٹی ٹیننٹ سروس ڈھانچے کی وضاحت ہے۔",
+    "product.nexusintel-ai.tests": "جائزہ لیے گئے README حصے میں حتمی طور پر تصدیق شدہ ٹیسٹوں کی تعداد درج نہیں۔ کامیابی کا دعویٰ کرنے سے پہلے ریپوزٹری کے تازہ ترین CI شواہد الگ سے جانچنے ہوں گے۔",
+    "product.nexusintel-ai.limitations": "README کے مطابق پروڈکشن استحکام اور سیکیورٹی کو مضبوط بنانا جاری کام ہیں۔ خودمختار AI ایجنٹس واضح طور پر مستقبل کے روڈمیپ میں شامل ہیں۔",
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI ایک بیٹا SaaS پلیٹ فارم ہے جو Python اور FastAPI کے ساتھ ملٹی ٹیننٹ CRM، سبسکرپشن، رسائی کنٹرول اور انتظامی انٹیلیجنس فراہم کرنے کے لیے بنایا گیا ہے۔"
   }
 }
