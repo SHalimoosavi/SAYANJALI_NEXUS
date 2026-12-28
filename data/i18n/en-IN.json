@@ -42,6 +42,19 @@
     "common.language": "Language",
     "common.pageNotFound": "This page could not be found.",
     "common.goHome": "Go to homepage",
-    "common.browseProducts": "Browse products"
+    "common.browseProducts": "Browse products",
+    "content.site.heroLine": "A technology-driven enterprise building AI products, an independent Layer-1 blockchain, and enterprise software — engineered in-house, shipped in public.",
+    "content.site.about": "SAYANJALI NEXUS PRIVATE LIMITED is a technology-driven enterprise building across Artificial Intelligence, Blockchain, Enterprise Software, and Developer Infrastructure — with agriculture, logistics, and community ventures on the long-term roadmap.",
+    "content.site.philosophy": "Rooted in the philosophy of \"The Giver\" — an enterprise that does not merely build business, but builds a better world.",
+    "content.site.founderQuote": "Technology must not only build wealth. It must build impact, opportunity, and a better future for humanity.",
+    "content.site.footerQuote": "The future belongs to those who build ecosystems, not just companies.",
+    "content.site.vision": "To become a globally respected innovation ecosystem that transforms industries through technology, sustainability, healthcare, agriculture, and public impact.",
+    "content.site.mission.0": "Build scalable technology ecosystems that serve millions",
+    "content.site.mission.1": "Empower communities through targeted welfare initiatives",
+    "content.site.mission.2": "Digitally transform traditional industries at scale",
+    "content.site.mission.3": "Create sustainable and ethical infrastructure",
+    "content.site.mission.4": "Drive innovation with long-term societal value.",
+    "content.site.ventures": "Supporting connected ventures — ACE Livestock Farms, Al Falah Tahari Hotel & Tandoori Chai, and ZAINAB NEXUS — with documentation and digital tooling.",
+    "content.site.footer": "Building ecosystems that empower humanity through technology, sustainability, healthcare, agriculture, and innovation."
   }
 }
