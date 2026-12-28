@@ -170,9 +170,22 @@ This is the latest progress checkpoint and supersedes older status statements ab
 - Added machine-drafted translations of those 13 strings for `pt-BR`, `es`, `fr`, `de`, `ur`, `hi` and `te`. These are translation drafts, not native-reviewed copy.
 - Wired the shared builder's site narrative fields to strict locale keys before rendering. The default builder still explicitly loads `en-IN`; this milestone does not generate or publish localized route trees.
 - Added tests asserting the English narrative keys exactly match the existing `data/site.json` values, protecting the current English source content from accidental drift.
-- The locale bundle now includes 55 shared-shell and company-narrative keys in each locale. This is not a complete page translation; the remaining page-specific content, metadata, structured data, forms, scripts, standalone pages and legal text still need extraction and translation.
+- The locale bundles currently contain 53 keys each (shared-shell labels plus 13 company-narrative strings); a direct repository read confirmed exact key parity across all eight bundles, with no missing or extra keys. This is not a complete page translation; the remaining page-specific content, metadata, structured data, forms, scripts, standalone pages and legal text still need extraction and translation.
 - Locale publication flags remain false for all seven non-English locales. Existing English output remains the only generated/published locale.
 - Latest implementation commits include `5d92498d5f35112eb582e15a2b29ac661e35c65f` (English content keys), the seven locale-bundle updates, `71b8fe6dd239749a28ea27a27c0a68a780abb731` (builder wiring) and `dc58ce560e71e948ec609cfa91afb443c67b6229` (source-parity tests).
 - Current i18n workflow run after the previous code head: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357187572 — queued at last poll; rerun status on latest branch head before treating this milestone as validated.
 - Current PR #19 remains draft, unmerged and not merge-ready.
 - No changes to `.github/workflows/static.yml` or `.github/workflows/validate.yml` were made.
+
+
+## Latest verification note — 28 December 2026
+
+- Directly fetched and parsed all eight locale JSON files from `feat/multilingual-website`: each has exactly 53 string keys, with no missing or extra keys relative to `en-IN`.
+- Locale metadata and direction values were confirmed: `ur` is `rtl`; all other configured locales are `ltr`.
+- This is a repository-content inspection, not a substitute for the pending Node.js test workflow.
+- Latest branch head: `889058423fa2c24b2fefad81a96c998695b026a4`.
+- Latest-head Actions runs are queued:
+  - i18n build/check: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357663543
+  - Team acceptance: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357671583
+  - Company validation: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357671608
+- No conclusion is available for those runs yet.
