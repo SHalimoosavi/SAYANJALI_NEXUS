@@ -158,6 +158,20 @@
     "meta.products.description": "Découvrez les logiciels d’IA, le SaaS d’entreprise, la sécurité, la conformité, les outils pour développeurs et les projets blockchain, avec des niveaux de maturité clairement indiqués.",
     "meta.team.title": "Fondateur et équipe | SAYANJALI NEXUS",
     "meta.team.description": "Découvrez le fondateur et les directeurs de SAYANJALI NEXUS PRIVATE LIMITED, leurs fonctions de direction et leurs contributions à l’entreprise technologique d’Hyderabad.",
-    "page.home.buildPublic": "Développé au grand jour. Livré en toute transparence."
+    "page.home.buildPublic": "Développé au grand jour. Livré en toute transparence.",
+    "page.home.fact.verticals": "Pôles",
+    "page.home.fact.repositories": "Dépôts publics non forkés",
+    "page.home.fact.products": "Pages produits",
+    "page.home.fact.verification": "Vérification",
+    "page.home.fact.asOf": "au 17 novembre 2026",
+    "page.home.link.about": "À propos",
+    "page.home.link.careers": "Carrières",
+    "page.home.link.openSource": "Open source",
+    "page.home.link.docs": "Documentation",
+    "page.home.link.engineering": "Ingénierie",
+    "page.home.link.roadmap": "Feuille de route",
+    "page.home.link.faq": "FAQ",
+    "page.home.link.press": "Presse",
+    "page.home.link.security": "Sécurité"
   }
 }
