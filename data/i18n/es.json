@@ -42,6 +42,19 @@
     "common.language": "Idioma",
     "common.pageNotFound": "No se pudo encontrar esta página.",
     "common.goHome": "Ir a la página de inicio",
-    "common.browseProducts": "Ver productos"
+    "common.browseProducts": "Ver productos",
+    "content.site.heroLine": "Una empresa impulsada por la tecnología que desarrolla productos de IA, una blockchain independiente de capa 1 y software empresarial: diseñados internamente y publicados de forma abierta.",
+    "content.site.about": "SAYANJALI NEXUS PRIVATE LIMITED es una empresa tecnológica que trabaja en inteligencia artificial, blockchain, software empresarial e infraestructura para desarrolladores, con iniciativas de agricultura, logística y comunidad en su hoja de ruta a largo plazo.",
+    "content.site.philosophy": "Basada en la filosofía de “The Giver”: una empresa que no se limita a crear negocios, sino que busca construir un mundo mejor.",
+    "content.site.founderQuote": "La tecnología no debe crear únicamente riqueza. También debe generar impacto, oportunidades y un futuro mejor para la humanidad.",
+    "content.site.footerQuote": "El futuro pertenece a quienes construyen ecosistemas, no solo empresas.",
+    "content.site.vision": "Convertirnos en un ecosistema de innovación reconocido mundialmente que transforme sectores mediante la tecnología, la sostenibilidad, la salud, la agricultura y el impacto público.",
+    "content.site.mission.0": "Crear ecosistemas tecnológicos escalables que presten servicio a millones de personas",
+    "content.site.mission.1": "Fortalecer comunidades mediante iniciativas de bienestar específicas",
+    "content.site.mission.2": "Transformar digitalmente las industrias tradicionales a gran escala",
+    "content.site.mission.3": "Crear infraestructuras sostenibles y éticas",
+    "content.site.mission.4": "Impulsar la innovación con valor social a largo plazo.",
+    "content.site.ventures": "Apoyar iniciativas conectadas —ACE Livestock Farms, Al Falah Tahari Hotel & Tandoori Chai y ZAINAB NEXUS— con documentación y herramientas digitales.",
+    "content.site.footer": "Construir ecosistemas que fortalezcan a la humanidad mediante la tecnología, la sostenibilidad, la salud, la agricultura y la innovación."
   }
 }
