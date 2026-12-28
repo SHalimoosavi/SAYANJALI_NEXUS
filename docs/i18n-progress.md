@@ -275,3 +275,12 @@ The current implementation is still a partial extraction milestone, not a produc
 - No route generation, locale publication, SEO alternate links, RTL styling/fonts, Careers changes or browser screenshot coverage is claimed by this milestone.
 - All seven non-English locales remain unpublished. PR #19 remains the single draft delivery PR, unmerged and not ready.
 - Latest commit in this milestone: `733da0a3a8556ef32f4778b910d679ab5e1cb604`. GitHub Actions must validate this and subsequent documentation commits; no passing result is claimed yet.
+
+
+### Product-specific content translation — 29 December 2026
+
+- [x] Added product-specific translation keys for NexusIntel AI description, five feature statements, architecture, evidence/test qualification, limitations and metadata in all seven non-English locale bundles.
+- [x] Updated the shared product-detail renderer to read these values from the strict locale dictionary rather than `data/products.json` for the NexusIntel detail page.
+- [x] Added English source-parity and seven-locale non-English coverage assertions for the translated NexusIntel content.
+- [ ] Translate the remaining 25 product detail records and their FAQs, status explanations, and all locale metadata before claiming product catalogue completion.
+- Translation quality remains machine-drafted and requires native review. All non-English locales remain unpublished.
