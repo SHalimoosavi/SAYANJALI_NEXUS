@@ -178,6 +178,21 @@
     "team.hyder-ali-khan.title": "Mitgründer, Executive Director und CEO",
     "team.hyder-ali-khan.alt": "Porträt von Hyder Ali Khan, Mitgründer, Executive Director und CEO",
     "team.shabber-ali-khan.title": "Direktor und Schatzmeister",
-    "team.shabber-ali-khan.alt": "Porträt von Shabber Ali Khan, Direktor und Schatzmeister"
+    "team.shabber-ali-khan.alt": "Porträt von Shabber Ali Khan, Direktor und Schatzmeister",
+    "faq.leadership.location.question": "Wo befindet sich SAYANJALI NEXUS PRIVATE LIMITED?",
+    "faq.leadership.location.answer": "Das Unternehmen hat seinen Sitz in Hyderabad, Telangana, Indien.",
+    "faq.leadership.hyder.question": "Wer ist Hyder Ali Khan?",
+    "faq.leadership.hyder.answer": "Hyder Ali Khan ist Mitgründer, Executive Director und CEO von SAYANJALI NEXUS PRIVATE LIMITED. Er leitet Betrieb, Personalwesen, Finanzierung, Marketingstrategie und Unternehmenswachstum und treibt die Expansion sowie globale Partnerschaften über die Geschäftsbereiche hinweg voran.",
+    "faq.leadership.ceo.question": "Wer ist der CEO von SAYANJALI NEXUS?",
+    "faq.leadership.ceo.answer": "Hyder Ali Khan ist Mitgründer, Executive Director und CEO von SAYANJALI NEXUS PRIVATE LIMITED.",
+    "faq.leadership.founder.question": "Wer hat SAYANJALI NEXUS gegründet?",
+    "faq.leadership.founder.answer": "SAYANJALI NEXUS wurde von Syed Ali Hasan Moosavi, Gründer und Geschäftsführer, sowie Hyder Ali Khan, Mitgründer, Executive Director und CEO, gegründet.",
+    "status.Beta": "Beta",
+    "status.Testnet-stage": "Testnet-Stadium",
+    "status.Experimental": "Experimentell",
+    "status.Prototype": "Prototyp",
+    "status.Planned": "Geplant",
+    "status.Active": "Aktiv",
+    "status.Early work": "Frühe Arbeiten"
   }
 }
