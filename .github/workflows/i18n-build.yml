@@ -52,8 +52,8 @@ jobs:
       - name: Compare English output with main
         run: |
           set -euo pipefail
-          find baseline -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\\n' | sort > baseline-files.txt
-          find branch -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\\n' | sort > branch-files.txt
+          find baseline -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\n' | sort > baseline-files.txt
+          find branch -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\n' | sort > branch-files.txt
           diff -u baseline-files.txt branch-files.txt
           : > english-diff.txt
           while IFS= read -r file; do
