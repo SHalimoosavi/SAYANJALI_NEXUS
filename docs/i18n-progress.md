@@ -160,3 +160,19 @@ This section supersedes earlier staged-release and progress wording above where 
 - Current-head company-site validation run #353: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357072623 — queued at last poll.
 - Earlier runs #52356444493, #52356451092 and #52356451095 were triggered on an earlier head and remained in progress during the last poll; do not treat them as final-head evidence.
 - PR #19 remains draft, unmerged and not merge-ready.
+
+
+## Company narrative extraction milestone — 28 December 2026
+
+This is the latest progress checkpoint and supersedes older status statements above.
+
+- Added 13 content keys to every locale bundle for the company narrative currently sourced from `data/site.json`: hero line, about copy, philosophy, founder quote, footer quote, vision, five mission statements, ventures and footer statement.
+- Added machine-drafted translations of those 13 strings for `pt-BR`, `es`, `fr`, `de`, `ur`, `hi` and `te`. These are translation drafts, not native-reviewed copy.
+- Wired the shared builder's site narrative fields to strict locale keys before rendering. The default builder still explicitly loads `en-IN`; this milestone does not generate or publish localized route trees.
+- Added tests asserting the English narrative keys exactly match the existing `data/site.json` values, protecting the current English source content from accidental drift.
+- The locale bundle now includes 55 shared-shell and company-narrative keys in each locale. This is not a complete page translation; the remaining page-specific content, metadata, structured data, forms, scripts, standalone pages and legal text still need extraction and translation.
+- Locale publication flags remain false for all seven non-English locales. Existing English output remains the only generated/published locale.
+- Latest implementation commits include `5d92498d5f35112eb582e15a2b29ac661e35c65f` (English content keys), the seven locale-bundle updates, `71b8fe6dd239749a28ea27a27c0a68a780abb731` (builder wiring) and `dc58ce560e71e948ec609cfa91afb443c67b6229` (source-parity tests).
+- Current i18n workflow run after the previous code head: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357187572 — queued at last poll; rerun status on latest branch head before treating this milestone as validated.
+- Current PR #19 remains draft, unmerged and not merge-ready.
+- No changes to `.github/workflows/static.yml` or `.github/workflows/validate.yml` were made.
