@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "El frontend de Next.js se comunica con un backend de FastAPI. SQLAlchemy proporciona la capa de acceso a datos; el README documenta PostgreSQL y una estructura de servicios multiinquilino.",
     "product.nexusintel-ai.tests": "La sección del README inspeccionada no documenta un recuento final de pruebas verificado. Las evidencias más recientes de CI del repositorio deben comprobarse por separado antes de afirmar que las pruebas se han superado.",
     "product.nexusintel-ai.limitations": "El README identifica la estabilización para producción y el refuerzo de la seguridad como trabajos en curso. Los agentes autónomos de IA figuran explícitamente como elementos futuros de la hoja de ruta.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI es una plataforma SaaS beta desarrollada con Python y FastAPI para CRM multiinquilino, suscripciones, control de acceso e inteligencia ejecutiva."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI es una plataforma SaaS beta desarrollada con Python y FastAPI para CRM multiinquilino, suscripciones, control de acceso e inteligencia ejecutiva.",
+    "productDetail.statusExplanation": "Esta clasificación de madurez refleja las evidencias disponibles en el repositorio. No implica una implementación para clientes ni preparación para producción.",
+    "productDetail.faqSourceQuestion": "¿Dónde está el código fuente?",
+    "productDetail.faqSourceAnswer": "El repositorio público está enlazado en la sección de datos principales.",
+    "productDetail.faqStatusQuestion": "¿Cuál es el estado actual?",
+    "productDetail.faqStatusAnswer": "La clasificación de madurez refleja las evidencias del repositorio, no una implementación confirmada para clientes ni preparación para producción.",
+    "productDetail.faqSetupQuestion": "¿Dónde están las instrucciones de instalación?",
+    "productDetail.faqSetupAnswer": "Consulta el README y los archivos de documentación del repositorio enlazado para obtener los comandos de configuración actuales.",
+    "productDetail.viewRepository": "Ver repositorio",
+    "productDetail.careersLink": "Empleo"
   }
 }
