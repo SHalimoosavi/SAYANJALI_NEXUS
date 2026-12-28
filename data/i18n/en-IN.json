@@ -62,7 +62,6 @@
     "page.home.cta.contact": "Contact",
     "page.home.founder": "Founder",
     "page.home.cofounder": "Co-Founder",
-    "page.home.hy​​derProfile": "Read Hyder’s profile",
     "page.home.founderTeam": "Founder & Team",
     "page.home.ecosystem": "A software and AI ecosystem",
     "page.home.aboutCompany": "About the company",
@@ -145,6 +144,7 @@
     "product.syj-os.description": "A browser-based virtual-device simulator prototype for exploring system interface and product concepts.",
     "product.syj-canvasforge.description": "A browser-based PDF, image and document editor that processes files on the client side.",
     "product.syj-property-sync.description": "A property-listing synchronization proof of concept demonstrating validation, normalization and duplicate detection.",
-    "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems."
+    "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems.",
+    "page.home.hyderProfile": "Read Hyder’s profile"
   }
 }
