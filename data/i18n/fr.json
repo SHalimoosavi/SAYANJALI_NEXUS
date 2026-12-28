@@ -232,6 +232,15 @@
     "productDetail.relatedProducts": "Produits associés",
     "productDetail.noRelated": "Aucune autre relation entre produits n'est documentée pour ce projet.",
     "productDetail.browseProducts": "Voir tous les produits",
-    "productDetail.viewVerticals": "Voir les domaines de l'écosystème"
+    "productDetail.viewVerticals": "Voir les domaines de l'écosystème",
+    "product.nexusintel-ai.features.0": "Gestion des organisations et isolation des locataires",
+    "product.nexusintel-ai.features.1": "Gestion des abonnements et indicateurs de fonctionnalités",
+    "product.nexusintel-ai.features.2": "Contrôle d’accès fondé sur les rôles et sessions JWT par cookie",
+    "product.nexusintel-ai.features.3": "Gestion des prospects et des transactions CRM",
+    "product.nexusintel-ai.features.4": "Visualisation du pipeline et synthèses d’intelligence de direction",
+    "product.nexusintel-ai.architecture": "Le frontend Next.js communique avec un backend FastAPI. SQLAlchemy fournit la couche d’accès aux données ; le README décrit PostgreSQL et une structure de services multi-tenant.",
+    "product.nexusintel-ai.tests": "La section du README examinée ne fournit aucun nombre final de tests vérifié. Les dernières preuves CI du dépôt doivent être vérifiées séparément avant d’affirmer que les tests ont réussi.",
+    "product.nexusintel-ai.limitations": "Le README indique que la stabilisation pour la production et le renforcement de la sécurité sont en cours. Les agents IA autonomes sont explicitement prévus dans une feuille de route future.",
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI est une plateforme SaaS bêta construite avec Python et FastAPI pour le CRM multi-tenant, les abonnements, le contrôle d’accès et l’intelligence de direction."
   }
 }
