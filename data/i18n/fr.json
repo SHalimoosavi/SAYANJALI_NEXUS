@@ -204,6 +204,8 @@
     "faq.home.2.answer": "Les profils de direction publiés sur ce site sont ceux de Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas et Shabber Ali Khan ; leurs fonctions sont indiquées sur la page À propos.",
     "faq.home.3.question": "Quels produits SAYANJALI NEXUS développe-t-elle ?",
     "faq.home.3.answer": "Son portefeuille logiciel public comprend des projets d’IA, de blockchain, de SaaS d’entreprise, de sécurité, de commerce et conformité, d’outils pour développeurs, d’éducation et de workflows.",
-    "page.common.faqHeading": "Questions fréquentes"
+    "page.common.faqHeading": "Questions fréquentes",
+    "page.home.founderProfileLink": "Lire le profil du fondateur",
+    "page.about.brandAlt": "Logo complet de SAYANJALI NEXUS PRIVATE LIMITED"
   }
 }
