@@ -158,6 +158,20 @@
     "meta.products.description": "AI సాఫ్ట్‌వేర్, ఎంటర్‌ప్రైజ్ SaaS, భద్రత, కంప్లయన్స్, డెవలపర్ టూల్స్ మరియు బ్లాక్‌చెయిన్ ప్రాజెక్టులను స్పష్టమైన పరిపక్వత సూచికలతో అన్వేషించండి.",
     "meta.team.title": "వ్యవస్థాపకుడు మరియు బృందం | SAYANJALI NEXUS",
     "meta.team.description": "SAYANJALI NEXUS PRIVATE LIMITED వ్యవస్థాపకుడు మరియు డైరెక్టర్లు, వారి నాయకత్వ బాధ్యతలు, హైదరాబాద్ టెక్నాలజీ సంస్థకు వారు అందిస్తున్న సహకారం గురించి తెలుసుకోండి.",
-    "page.home.buildPublic": "బహిరంగంగా నిర్మించాం. నిజాయితీగా అందించాం."
+    "page.home.buildPublic": "బహిరంగంగా నిర్మించాం. నిజాయితీగా అందించాం.",
+    "page.home.fact.verticals": "విభాగాలు",
+    "page.home.fact.repositories": "పబ్లిక్ non-fork repositories",
+    "page.home.fact.products": "ఉత్పత్తి పేజీలు",
+    "page.home.fact.verification": "ధృవీకరణ",
+    "page.home.fact.asOf": "17 నవంబర్ 2026 నాటికి",
+    "page.home.link.about": "మా గురించి",
+    "page.home.link.careers": "ఉద్యోగాలు",
+    "page.home.link.openSource": "ఓపెన్ సోర్స్",
+    "page.home.link.docs": "డాక్యుమెంటేషన్",
+    "page.home.link.engineering": "ఇంజినీరింగ్",
+    "page.home.link.roadmap": "రోడ్‌మ్యాప్",
+    "page.home.link.faq": "తరచుగా అడిగే ప్రశ్నలు",
+    "page.home.link.press": "ప్రెస్",
+    "page.home.link.security": "భద్రత"
   }
 }
