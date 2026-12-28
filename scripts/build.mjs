@@ -110,8 +110,9 @@ function productPage(p){
   [tr("productDetail.verified"),tr("productDetail.verified")]
  ];
  const faq=p.faq||[
-  {question:tr("productDetail.faqSourceQuestion"),answer:tr("productDetail.faqSourceAnswer")},
-  {question:tr("productDetail.faqStatusQuestion"),answer:tr("productDetail.faqStatusAnswer")},
+  {question:tr("productDetail.faqSourceQuestion"),answer:productText("description")},
+  {question:tr("productDetail.faqStatusQuestion"),answer:tr("status."+p.status)+". "+tr("productDetail.statusExplanation")},
+  {question:tr("productDetail.faqLimitationsQuestion"),answer:productText("limitations")},
   {question:tr("productDetail.faqSetupQuestion"),answer:tr("productDetail.faqSetupAnswer")}
  ];
  let body=hero(tr("productDetail.status")+" / "+tr("status."+p.status),esc(p.name),productText("description"),'<div class="actions">'+a(tr("productDetail.viewRepository"),"https://github.com/SHalimoosavi/"+p.repo,"button")+' '+a(tr("productDetail.careersLink"),"/careers/","button secondary")+a(tr("page.home.cta.contact"),"/contact/","button secondary")+'</div>');

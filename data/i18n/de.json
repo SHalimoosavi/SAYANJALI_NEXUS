@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "Das README nennt Produktionsstabilisierung und Sicherheitsverstärkung als laufende Arbeiten. Autonome KI-Agenten sind ausdrücklich zukünftige Roadmap-Punkte.",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI ist eine Beta-SaaS-Plattform mit Python und FastAPI für mandantenfähiges CRM, Abonnements, Zugriffskontrolle und Management-Intelligenz.",
     "productDetail.statusExplanation": "Diese Reifegrad-Einstufung basiert auf den verfügbaren Repository-Nachweisen. Sie bedeutet weder einen bestätigten Kundeneinsatz noch Produktionsreife.",
-    "productDetail.faqSourceQuestion": "Wo befindet sich der Quellcode?",
+    "productDetail.faqSourceQuestion": "Was leistet dieses Produkt?",
     "productDetail.faqSourceAnswer": "Das öffentliche Repository ist im Abschnitt „Auf einen Blick“ verlinkt.",
     "productDetail.faqStatusQuestion": "Wie ist der aktuelle Status?",
     "productDetail.faqStatusAnswer": "Die Reifegrad-Einstufung basiert auf Repository-Nachweisen und bestätigt weder einen Kundeneinsatz noch Produktionsreife.",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "Das Repository beschreibt ein FastAPI-Backend, ein Next.js-Frontend, PostgreSQL-Persistenz und Solidity-Verträge.",
     "product.syj-launchpad.tests": "Ein GitHub-Actions-Lauf wurde gefunden; ein unabhängig erneut ausgeführtes Testergebnis wird hier nicht behauptet.",
     "product.syj-launchpad.limitations": "Die Repository-Metadaten zeigen laufende Entwicklung; bereitgestellte Verkaufsverträge oder Produktionsbetrieb werden nicht behauptet.",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ist eine Web3-Prototypgrundlage mit FastAPI, Next.js, PostgreSQL und Solidity für Wallet- und Vesting-Abläufe."
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ist eine Web3-Prototypgrundlage mit FastAPI, Next.js, PostgreSQL und Solidity für Wallet- und Vesting-Abläufe.",
+    "productDetail.faqLimitationsQuestion": "Welche Einschränkungen bestehen derzeit?"
   }
 }

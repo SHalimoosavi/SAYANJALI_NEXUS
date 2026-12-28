@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "README ప్రకారం ప్రొడక్షన్ స్థిరీకరణ మరియు భద్రత బలోపేతం పనులు కొనసాగుతున్నాయి. స్వయంప్రతిపత్త AI ఏజెంట్లు భవిష్యత్ రోడ్‌మ్యాప్ అంశాలుగా స్పష్టంగా పేర్కొనబడ్డాయి.",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI అనేది Python మరియు FastAPIతో రూపొందించిన బీటా SaaS ప్లాట్‌ఫారమ్; మల్టీ-టెనెంట్ CRM, సబ్‌స్క్రిప్షన్‌లు, యాక్సెస్ నియంత్రణ మరియు ఎగ్జిక్యూటివ్ ఇంటెలిజెన్స్ కోసం.",
     "productDetail.statusExplanation": "ఈ మెచ్యూరిటీ వర్గీకరణ రిపోజిటరీలో అందుబాటులో ఉన్న ఆధారాలపై ఆధారపడి ఉంటుంది. ఇది కస్టమర్ డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ సిద్ధతను సూచించదు.",
-    "productDetail.faqSourceQuestion": "సోర్స్ కోడ్ ఎక్కడ ఉంది?",
+    "productDetail.faqSourceQuestion": "ఈ ఉత్పత్తి ఏమి చేస్తుంది?",
     "productDetail.faqSourceAnswer": "పబ్లిక్ రిపోజిటరీ ముఖ్య వివరాల విభాగంలో లింక్ చేయబడింది.",
     "productDetail.faqStatusQuestion": "ప్రస్తుత స్థితి ఏమిటి?",
     "productDetail.faqStatusAnswer": "మెచ్యూరిటీ వర్గీకరణ రిపోజిటరీ ఆధారాలపై ఆధారపడి ఉంటుంది; ఇది కస్టమర్ డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ సిద్ధతను నిర్ధారించదు.",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "రిపోజిటరీ FastAPI బ్యాకెండ్, Next.js ఫ్రంట్‌ఎండ్, PostgreSQL నిల్వ మరియు Solidity కాంట్రాక్ట్‌లను వివరిస్తుంది.",
     "product.syj-launchpad.tests": "GitHub Actions రన్ కనుగొనబడింది; పరీక్ష ఫలితాన్ని ఇక్కడ స్వతంత్రంగా మళ్లీ నడిపినట్లు చెప్పడం లేదు.",
     "product.syj-launchpad.limitations": "రిపోజిటరీ మెటాడేటా క్రియాశీల అభివృద్ధిని సూచిస్తుంది; డిప్లాయ్ చేసిన విక్రయ కాంట్రాక్ట్‌లు లేదా ప్రొడక్షన్ ఆపరేషన్‌లను ప్రకటించడం లేదు.",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad అనేది వాలెట్ మరియు వెస్టింగ్ వర్క్‌ఫ్లోల కోసం FastAPI, Next.js, PostgreSQL, Solidityతో రూపొందించిన ప్రోటోటైప్ Web3 పునాది."
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad అనేది వాలెట్ మరియు వెస్టింగ్ వర్క్‌ఫ్లోల కోసం FastAPI, Next.js, PostgreSQL, Solidityతో రూపొందించిన ప్రోటోటైప్ Web3 పునాది.",
+    "productDetail.faqLimitationsQuestion": "దీని ప్రస్తుత పరిమితులు ఏమిటి?"
   }
 }

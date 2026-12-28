@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "README کے مطابق پروڈکشن استحکام اور سیکیورٹی کو مضبوط بنانا جاری کام ہیں۔ خودمختار AI ایجنٹس واضح طور پر مستقبل کے روڈمیپ میں شامل ہیں۔",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI ایک بیٹا SaaS پلیٹ فارم ہے جو Python اور FastAPI کے ساتھ ملٹی ٹیننٹ CRM، سبسکرپشن، رسائی کنٹرول اور انتظامی انٹیلیجنس فراہم کرنے کے لیے بنایا گیا ہے۔",
     "productDetail.statusExplanation": "یہ پختگی کی درجہ بندی ریپوزٹری میں دستیاب شواہد پر مبنی ہے۔ اس کا مطلب صارفین کے لیے تعیناتی یا پروڈکشن کی تیاری نہیں ہے۔",
-    "productDetail.faqSourceQuestion": "سورس کوڈ کہاں دستیاب ہے؟",
+    "productDetail.faqSourceQuestion": "یہ پروڈکٹ کیا کرتی ہے؟",
     "productDetail.faqSourceAnswer": "عوامی ریپوزٹری بنیادی معلومات کے حصے میں منسلک ہے۔",
     "productDetail.faqStatusQuestion": "موجودہ حیثیت کیا ہے؟",
     "productDetail.faqStatusAnswer": "پختگی کی درجہ بندی ریپوزٹری کے شواہد پر مبنی ہے؛ یہ صارفین کے لیے تصدیق شدہ تعیناتی یا پروڈکشن کی تیاری کی ضمانت نہیں دیتی۔",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "ریپوزٹری FastAPI بیک اینڈ، Next.js فرنٹ اینڈ، PostgreSQL پر مبنی ڈیٹا اسٹوریج اور Solidity کنٹریکٹس بیان کرتی ہے۔",
     "product.syj-launchpad.tests": "GitHub Actions کی ایک رن ملی؛ یہاں کسی ٹیسٹ نتیجے کو آزادانہ طور پر دوبارہ چلانے کا دعویٰ نہیں کیا گیا۔",
     "product.syj-launchpad.limitations": "ریپوزٹری میٹا ڈیٹا فعال ترقی ظاہر کرتا ہے؛ تعینات شدہ سیل کنٹریکٹس یا پروڈکشن آپریشنز کا دعویٰ نہیں کیا جاتا۔",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ایک پروٹوٹائپ Web3 بنیاد ہے جو والیٹ اور ویسٹنگ ورک فلو کے لیے FastAPI، Next.js، PostgreSQL اور Solidity استعمال کرتی ہے۔"
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ایک پروٹوٹائپ Web3 بنیاد ہے جو والیٹ اور ویسٹنگ ورک فلو کے لیے FastAPI، Next.js، PostgreSQL اور Solidity استعمال کرتی ہے۔",
+    "productDetail.faqLimitationsQuestion": "اس کی موجودہ حدود کیا ہیں؟"
   }
 }

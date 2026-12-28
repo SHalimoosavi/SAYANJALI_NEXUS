@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "Le README indique que la stabilisation pour la production et le renforcement de la sécurité sont en cours. Les agents IA autonomes sont explicitement prévus dans une feuille de route future.",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI est une plateforme SaaS bêta construite avec Python et FastAPI pour le CRM multi-tenant, les abonnements, le contrôle d’accès et l’intelligence de direction.",
     "productDetail.statusExplanation": "Cette classification de maturité reflète les éléments disponibles dans le dépôt. Elle ne signifie ni déploiement chez des clients ni préparation à la production.",
-    "productDetail.faqSourceQuestion": "Où se trouve le code source ?",
+    "productDetail.faqSourceQuestion": "Que fait ce produit ?",
     "productDetail.faqSourceAnswer": "Le dépôt public est accessible depuis la section Informations clés.",
     "productDetail.faqStatusQuestion": "Quel est le statut actuel ?",
     "productDetail.faqStatusAnswer": "La classification de maturité reflète les éléments du dépôt, et non un déploiement client confirmé ou une préparation à la production.",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "Le dépôt décrit un backend FastAPI, un frontend Next.js, une persistance PostgreSQL et des contrats Solidity.",
     "product.syj-launchpad.tests": "Une exécution GitHub Actions a été trouvée ; aucun résultat de test n’est présenté comme ayant été revérifié indépendamment ici.",
     "product.syj-launchpad.limitations": "Les métadonnées du dépôt indiquent un développement actif ; aucun contrat de vente déployé ni aucune exploitation en production ne sont revendiqués.",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad est une base Web3 au stade du prototype, conçue avec FastAPI, Next.js, PostgreSQL et Solidity pour les flux de portefeuille et de vesting."
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad est une base Web3 au stade du prototype, conçue avec FastAPI, Next.js, PostgreSQL et Solidity pour les flux de portefeuille et de vesting.",
+    "productDetail.faqLimitationsQuestion": "Quelles sont ses limites actuelles ?"
   }
 }

@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "The README identifies production stabilisation and security hardening as current work. Autonomous AI agents are explicitly future roadmap items.",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI is a beta SaaS built with Python and FastAPI for tenant-aware CRM, subscription control, access roles and executive intelligence. See repository.",
     "productDetail.statusExplanation": "This maturity label reflects the available repository evidence. It does not imply customer deployment or production readiness.",
-    "productDetail.faqSourceQuestion": "Where is the source code?",
+    "productDetail.faqSourceQuestion": "What does this product do?",
     "productDetail.faqSourceAnswer": "The public repository is linked in Facts at a glance.",
     "productDetail.faqStatusQuestion": "What is the current status?",
     "productDetail.faqStatusAnswer": "The maturity label reflects repository evidence, not confirmed customer deployment or production readiness.",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "The repository describes a FastAPI backend, Next.js frontend, PostgreSQL persistence and Solidity contracts.",
     "product.syj-launchpad.tests": "A GitHub Actions workflow run was found; no independently rerun test result is claimed here.",
     "product.syj-launchpad.limitations": "Repository metadata shows active development; deployed sale contracts and production operations are not asserted.",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad is a prototype Web3 launchpad foundation built with FastAPI, Next.js, PostgreSQL and Solidity for wallet and vesting workflows."
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad is a prototype Web3 launchpad foundation built with FastAPI, Next.js, PostgreSQL and Solidity for wallet and vesting workflows.",
+    "productDetail.faqLimitationsQuestion": "What are its current limitations?"
   }
 }

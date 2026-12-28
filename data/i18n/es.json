@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "El README identifica la estabilización para producción y el refuerzo de la seguridad como trabajos en curso. Los agentes autónomos de IA figuran explícitamente como elementos futuros de la hoja de ruta.",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI es una plataforma SaaS beta desarrollada con Python y FastAPI para CRM multiinquilino, suscripciones, control de acceso e inteligencia ejecutiva.",
     "productDetail.statusExplanation": "Esta clasificación de madurez refleja las evidencias disponibles en el repositorio. No implica una implementación para clientes ni preparación para producción.",
-    "productDetail.faqSourceQuestion": "¿Dónde está el código fuente?",
+    "productDetail.faqSourceQuestion": "¿Qué hace este producto?",
     "productDetail.faqSourceAnswer": "El repositorio público está enlazado en la sección de datos principales.",
     "productDetail.faqStatusQuestion": "¿Cuál es el estado actual?",
     "productDetail.faqStatusAnswer": "La clasificación de madurez refleja las evidencias del repositorio, no una implementación confirmada para clientes ni preparación para producción.",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "El repositorio describe un backend FastAPI, un frontend Next.js, persistencia PostgreSQL y contratos Solidity.",
     "product.syj-launchpad.tests": "Se encontró una ejecución de GitHub Actions; aquí no se afirma que los resultados de pruebas se hayan vuelto a verificar de forma independiente.",
     "product.syj-launchpad.limitations": "Los metadatos del repositorio muestran desarrollo activo; no se afirma que haya contratos de venta desplegados ni operaciones en producción.",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad es una base Web3 en fase de prototipo creada con FastAPI, Next.js, PostgreSQL y Solidity para flujos de cartera y vesting."
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad es una base Web3 en fase de prototipo creada con FastAPI, Next.js, PostgreSQL y Solidity para flujos de cartera y vesting.",
+    "productDetail.faqLimitationsQuestion": "¿Cuáles son sus limitaciones actuales?"
   }
 }

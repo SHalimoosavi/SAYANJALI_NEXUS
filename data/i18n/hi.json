@@ -243,7 +243,7 @@
     "product.nexusintel-ai.limitations": "README के अनुसार प्रोडक्शन स्थिरीकरण और सुरक्षा सुदृढ़ीकरण पर काम जारी है। स्वायत्त AI एजेंट स्पष्ट रूप से भविष्य के रोडमैप का हिस्सा हैं।",
     "product.nexusintel-ai.metaDescription": "NexusIntel AI, Python और FastAPI से निर्मित बीटा SaaS प्लेटफ़ॉर्म है, जो मल्टी-टेनेंट CRM, सब्सक्रिप्शन, एक्सेस नियंत्रण और कार्यकारी इंटेलिजेंस के लिए है।",
     "productDetail.statusExplanation": "यह परिपक्वता वर्गीकरण रिपॉज़िटरी में उपलब्ध साक्ष्यों पर आधारित है। इसका अर्थ ग्राहक परिनियोजन या प्रोडक्शन-तत्परता नहीं है।",
-    "productDetail.faqSourceQuestion": "सोर्स कोड कहाँ उपलब्ध है?",
+    "productDetail.faqSourceQuestion": "यह उत्पाद क्या करता है?",
     "productDetail.faqSourceAnswer": "सार्वजनिक रिपॉज़िटरी मुख्य जानकारी अनुभाग में लिंक की गई है।",
     "productDetail.faqStatusQuestion": "वर्तमान स्थिति क्या है?",
     "productDetail.faqStatusAnswer": "परिपक्वता वर्गीकरण रिपॉज़िटरी के साक्ष्यों पर आधारित है; यह ग्राहक परिनियोजन या प्रोडक्शन-तत्परता की पुष्टि नहीं करता।",
@@ -364,6 +364,7 @@
     "product.syj-launchpad.architecture": "रिपॉज़िटरी FastAPI बैकएंड, Next.js फ्रंटएंड, PostgreSQL पर्सिस्टेंस और Solidity कॉन्ट्रैक्ट का वर्णन करती है।",
     "product.syj-launchpad.tests": "GitHub Actions का एक रन मिला; यहाँ किसी परीक्षण परिणाम को स्वतंत्र रूप से दोबारा चलाने का दावा नहीं है।",
     "product.syj-launchpad.limitations": "रिपॉज़िटरी मेटाडेटा सक्रिय विकास दिखाता है; तैनात बिक्री कॉन्ट्रैक्ट या प्रोडक्शन संचालन का दावा नहीं किया गया है।",
-    "product.syj-launchpad.metaDescription": "SYJ LaunchPad वॉलेट और वेस्टिंग वर्कफ़्लो के लिए FastAPI, Next.js, PostgreSQL और Solidity से बना प्रोटोटाइप Web3 आधार है।"
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad वॉलेट और वेस्टिंग वर्कफ़्लो के लिए FastAPI, Next.js, PostgreSQL और Solidity से बना प्रोटोटाइप Web3 आधार है।",
+    "productDetail.faqLimitationsQuestion": "इसकी वर्तमान सीमाएँ क्या हैं?"
   }
 }
