@@ -204,6 +204,8 @@
     "faq.home.2.answer": "Los perfiles de liderazgo publicados en este sitio corresponden a Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas y Shabber Ali Khan, con sus cargos indicados en la página Acerca de.",
     "faq.home.3.question": "¿Qué productos desarrolla SAYANJALI NEXUS?",
     "faq.home.3.answer": "Su cartera pública de software incluye proyectos de IA, blockchain, SaaS empresarial, seguridad, comercio y cumplimiento, herramientas para desarrolladores, educación y flujos de trabajo.",
-    "page.common.faqHeading": "Preguntas frecuentes"
+    "page.common.faqHeading": "Preguntas frecuentes",
+    "page.home.founderProfileLink": "Leer el perfil del fundador",
+    "page.about.brandAlt": "Logotipo completo de SAYANJALI NEXUS PRIVATE LIMITED"
   }
 }
