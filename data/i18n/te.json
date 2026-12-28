@@ -127,7 +127,7 @@
     "product.syj-edgemind.description": "తక్కువ మెమరీ పరికరాల కోసం ప్రైవేట్ ఆఫ్‌లైన్ AI రన్‌టైమ్ దిశ; quantized GGUF మోడళ్లు మరియు CPU inference ఉపయోగిస్తుంది.",
     "product.syj-llm.description": "ఆఫ్‌లైన్‌కు ప్రాధాన్యతనిచ్చే C++ LLM రన్‌టైమ్; llama.cpp మరియు GGUF ఆధారంగా స్థానిక మోడల్ రిజిస్ట్రీ, మెమరీ-అవగాహన అమలును అందిస్తుంది.",
     "product.syj-deploy.description": "అప్లికేషన్ ప్రాజెక్ట్‌లను క్లోన్ చేయడం, బిల్డ్ చేయడం, నడపడం, పర్యవేక్షించడం కోసం Git ఆధారిత స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ డాష్‌బోర్డ్.",
-    "product.syj-launchpad.description": "multi-chain sales, wallet authentication, vesting మరియు claims కోసం open-source self-hosted Web3 launchpad పునాది.",
+    "product.syj-launchpad.description": "మల్టీ-చైన్ విక్రయాలు, వాలెట్ ధృవీకరణ, వెస్టింగ్ మరియు క్లెయిమ్‌ల కోసం ఓపెన్-సోర్స్ స్వీయ-హోస్టెడ్ Web3 లాంచ్‌ప్యాడ్ పునాది.",
     "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక workflows కోసం multi-tenant human capital management మరియు applicant tracking platform.",
     "product.devxchange.description": "software, SaaS, applications మరియు AI projects కోసం developer-focused marketplace; verification మరియు licensing workflowsతో.",
     "product.syj-video-forge.description": "static frontend, local backend మరియు pluggable inference providers కలిగిన open-source text-to-video మరియు image-to-video application.",
@@ -355,6 +355,15 @@
     "product.syj-deploy.architecture": "రిపోజిటరీ మెటాడేటా Express, సెషన్ నిర్వహణ, Socket.IO మరియు Git ఆపరేషన్‌లతో కూడిన Node.js అప్లికేషన్‌ను వివరిస్తుంది.",
     "product.syj-deploy.tests": "రిపోజిటరీ మెటాడేటాలో GitHub Actions రన్ కనిపించింది; ఇక్కడ పరీక్షల సంఖ్య పేర్కొనబడలేదు.",
     "product.syj-deploy.limitations": "స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ సేవలో ఆపరేటర్ హోస్ట్, సీక్రెట్‌లు, నెట్‌వర్క్ యాక్సెస్ మరియు బిల్డ్ వాతావరణాన్ని భద్రపరచాలి.",
-    "product.syj-deploy.metaDescription": "SYJ Deploy అనేది Git క్లోనింగ్, బిల్డ్‌లు, లాగ్‌లు మరియు డిప్లాయ్‌మెంట్ చరిత్ర కోసం Node.js, Express‌తో రూపొందించిన బీటా స్వీయ-హోస్టెడ్ డాష్‌బోర్డ్."
+    "product.syj-deploy.metaDescription": "SYJ Deploy అనేది Git క్లోనింగ్, బిల్డ్‌లు, లాగ్‌లు మరియు డిప్లాయ్‌మెంట్ చరిత్ర కోసం Node.js, Express‌తో రూపొందించిన బీటా స్వీయ-హోస్టెడ్ డాష్‌బోర్డ్.",
+    "product.syj-launchpad.features.0": "మల్టీ-చైన్ లాంచ్‌ప్యాడ్ పునాది",
+    "product.syj-launchpad.features.1": "వాలెట్ ధృవీకరణ",
+    "product.syj-launchpad.features.2": "వెస్టింగ్ మరియు క్లెయిమ్ వర్క్‌ఫ్లోలు",
+    "product.syj-launchpad.features.3": "FastAPI బ్యాకెండ్",
+    "product.syj-launchpad.features.4": "Next.js ఫ్రంట్‌ఎండ్",
+    "product.syj-launchpad.architecture": "రిపోజిటరీ FastAPI బ్యాకెండ్, Next.js ఫ్రంట్‌ఎండ్, PostgreSQL నిల్వ మరియు Solidity కాంట్రాక్ట్‌లను వివరిస్తుంది.",
+    "product.syj-launchpad.tests": "GitHub Actions రన్ కనుగొనబడింది; పరీక్ష ఫలితాన్ని ఇక్కడ స్వతంత్రంగా మళ్లీ నడిపినట్లు చెప్పడం లేదు.",
+    "product.syj-launchpad.limitations": "రిపోజిటరీ మెటాడేటా క్రియాశీల అభివృద్ధిని సూచిస్తుంది; డిప్లాయ్ చేసిన విక్రయ కాంట్రాక్ట్‌లు లేదా ప్రొడక్షన్ ఆపరేషన్‌లను ప్రకటించడం లేదు.",
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad అనేది వాలెట్ మరియు వెస్టింగ్ వర్క్‌ఫ్లోల కోసం FastAPI, Next.js, PostgreSQL, Solidityతో రూపొందించిన ప్రోటోటైప్ Web3 పునాది."
   }
 }
