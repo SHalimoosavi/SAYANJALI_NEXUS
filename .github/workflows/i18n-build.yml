@@ -51,15 +51,16 @@ jobs:
           node scripts/validate-team-assets.mjs _site
       - name: Compare English output with main
         run: |
+          set -euo pipefail
+          find baseline -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\\n' | sort > baseline-files.txt
+          find branch -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path '*/node_modules/*' -not -path '*/.git/*' -printf '%P\\n' | sort > branch-files.txt
+          diff -u baseline-files.txt branch-files.txt
           : > english-diff.txt
-          cd baseline
-          find . \( -name '*.html' -o -name sitemap.xml -o -name 'llms*.txt' \) -not -path './node_modules/*' | sort > ../files.txt
-          cd ..
-          while read -r f; do
-            diff -u "baseline/$f" "branch/$f" >> english-diff.txt 2>&1 || true
-          done < files.txt
-          echo "English diff lines: $(wc -l < english-diff.txt)"
-          head -200 english-diff.txt
+          while IFS= read -r file; do
+            diff -u "baseline/$file" "branch/$file" >> english-diff.txt
+          done < baseline-files.txt
+          test ! -s english-diff.txt
+          echo "English generated output is byte-for-byte identical to main."
       - name: Upload built site and diff
         if: always()
         uses: actions/upload-artifact@v4
