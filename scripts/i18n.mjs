@@ -18,9 +18,10 @@ export function loadLocale(root, locale = "en-IN") {
   let bundle;
   try { bundle = JSON.parse(fs.readFileSync(file, "utf8")); }
   catch (error) { throw new Error("Cannot load locale " + locale + " from " + file + ": " + error.message); }
-  if (bundle.locale !== locale || bundle.direction !== LOCALE_REGISTRY[locale].direction || !bundle.strings || typeof bundle.strings !== "object" || Array.isArray(bundle.strings)) {
+  if (bundle.locale !== locale || bundle.direction !== LOCALE_REGISTRY[locale].direction || typeof bundle.languageName !== "string" || !bundle.languageName.trim() || !bundle.strings || typeof bundle.strings !== "object" || Array.isArray(bundle.strings)) {
     throw new Error("Invalid locale bundle metadata or strings object: " + locale);
   }
+  if (locale !== "en-IN") assertLocaleParity(loadLocale(root, "en-IN"), bundle);
   return bundle;
 }
 
@@ -58,7 +59,9 @@ export function assertLocaleParity(source, target) {
   const missing = sourceKeys.filter(key => !Object.hasOwn(target.strings, key));
   const extra = targetKeys.filter(key => !Object.hasOwn(source.strings, key));
   const empty = targetKeys.filter(key => typeof target.strings[key] !== "string" || !target.strings[key].trim());
-  if (missing.length || extra.length || empty.length) {
-    throw new Error("Locale " + target.locale + " is incomplete. Missing: " + missing.join(", ") + "; extra: " + extra.join(", ") + "; empty: " + empty.join(", "));
+  const placeholders = key => [...String(source.strings[key] || "").matchAll(/\\{([a-zA-Z0-9_]+)\\}/g)].map(match => match[1]).sort().join(",");
+  const placeholderMismatch = sourceKeys.filter(key => Object.hasOwn(target.strings, key) && placeholders(key) !== [...String(target.strings[key] || "").matchAll(/\\{([a-zA-Z0-9_]+)\\}/g)].map(match => match[1]).sort().join(","));
+  if (missing.length || extra.length || empty.length || placeholderMismatch.length) {
+    throw new Error("Locale " + target.locale + " is incomplete. Missing: " + missing.join(", ") + "; extra: " + extra.join(", ") + "; empty: " + empty.join(", ") + "; placeholder mismatch: " + placeholderMismatch.join(", "));
   }
 }
