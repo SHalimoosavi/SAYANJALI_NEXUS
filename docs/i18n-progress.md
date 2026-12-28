@@ -1,7 +1,7 @@
 # Multilingual website implementation progress
 
 Last verified source branch: `feat/multilingual-website`
-Last verified source commit at this checkpoint: `8a65df8f63cf6a37d1f27096fb6f312bba23d24f` (the next documentation commit will advance the branch head).
+Last verified source commit at this checkpoint: `b1fba3206da062768829f4060b283e81d8f31cb5` (before this progress-file update).
 Latest i18n workflow: [run #1](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52355337027) — **success** (28 December 2026).
 Working branch: `feat/multilingual-website`
 
@@ -145,3 +145,18 @@ This section supersedes earlier staged-release and progress wording above where 
 - The i18n build run `52356444493` and company-site validation run `52356451092` were still queued at the last poll. Team page acceptance run `52356451095` was in progress; npm install had passed and Chromium installation was running. These are not final results.
 - The baseline run `52355337027` succeeded on the earlier baseline commit and is not evidence that the full multilingual scope is complete.
 - Keep PR #19 draft. Do not merge, deploy, or claim readiness until all listed requirements are implemented and the final branch head has passing checks.
+
+
+## Shared-shell translation bundle milestone — 28 December 2026
+
+- Added machine-drafted shared-shell bundles for `pt-BR`, `es`, `fr`, `de`, `ur`, `hi` and `te`, matching the current 42-key English shared-shell bundle.
+- All seven non-English bundles include locale metadata and the same interpolation placeholder contract for `common.lastUpdated`.
+- `scripts/i18n.mjs` now validates exact key parity, non-empty values and interpolation-placeholder parity when loading a non-English bundle.
+- `scripts/test-i18n.mjs` now loads and checks all seven bundles and verifies that incomplete locales remain unpublished.
+- This milestone translates shared navigation/footer/shell labels only. It does not translate page content or authorize localized route generation. All seven locale registry entries remain `published: false`.
+- Latest code head at the time of this update: `b1fba3206da062768829f4060b283e81d8f31cb5`.
+- Current-head i18n workflow run #23: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357065256 — queued at last poll.
+- Current-head Team page acceptance run #70: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357072656 — queued at last poll.
+- Current-head company-site validation run #353: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52357072623 — queued at last poll.
+- Earlier runs #52356444493, #52356451092 and #52356451095 were triggered on an earlier head and remained in progress during the last poll; do not treat them as final-head evidence.
+- PR #19 remains draft, unmerged and not merge-ready.
