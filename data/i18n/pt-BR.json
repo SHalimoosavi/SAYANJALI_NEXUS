@@ -127,7 +127,7 @@
     "product.syj-edgemind.description": "Uma direção de runtime de IA privada e offline para dispositivos com pouca memória, usando modelos GGUF quantizados e inferência por CPU.",
     "product.syj-llm.description": "Um runtime LLM em C++ com prioridade offline, baseado em llama.cpp e GGUF, com registro local de modelos e execução consciente da memória.",
     "product.syj-deploy.description": "Um painel de implantação autogerenciado e baseado em Git para clonar, compilar, executar e monitorar projetos de aplicativos.",
-    "product.syj-launchpad.description": "Uma base open source e self-hosted de launchpad Web3 para vendas multichain, autenticação de carteiras, vesting e resgates.",
+    "product.syj-launchpad.description": "Uma base Web3 de launchpad autogerenciada e de código aberto para vendas multichain, autenticação de carteiras, vesting e resgates.",
     "product.syj-hcm.description": "Uma plataforma multi-inquilino de gestão de capital humano e acompanhamento de candidatos para fluxos de trabalho de funcionários e recrutamento.",
     "product.devxchange.description": "Um projeto de marketplace voltado a desenvolvedores para software, SaaS, aplicações e projetos de IA, com fluxos de verificação e licenciamento.",
     "product.syj-video-forge.description": "Uma aplicação open source de texto para vídeo e imagem para vídeo, com frontend estático, backend local e provedores de inferência intercambiáveis.",
@@ -355,6 +355,15 @@
     "product.syj-deploy.architecture": "Os metadados do repositório descrevem um aplicativo Node.js com Express, gerenciamento de sessões, Socket.IO e operações Git.",
     "product.syj-deploy.tests": "Foi encontrada uma execução do GitHub Actions nos metadados do repositório; a quantidade de testes não foi informada aqui.",
     "product.syj-deploy.limitations": "Um serviço de implantação autogerenciado exige que o operador proteja o host, os segredos, o acesso à rede e o ambiente de compilação.",
-    "product.syj-deploy.metaDescription": "SYJ Deploy é um painel beta de implantação autogerenciado, criado com Node.js e Express para clonagem Git, compilações, registros e histórico de implantações."
+    "product.syj-deploy.metaDescription": "SYJ Deploy é um painel beta de implantação autogerenciado, criado com Node.js e Express para clonagem Git, compilações, registros e histórico de implantações.",
+    "product.syj-launchpad.features.0": "Base de launchpad multichain",
+    "product.syj-launchpad.features.1": "Autenticação de carteiras",
+    "product.syj-launchpad.features.2": "Fluxos de vesting e resgate",
+    "product.syj-launchpad.features.3": "Backend FastAPI",
+    "product.syj-launchpad.features.4": "Frontend Next.js",
+    "product.syj-launchpad.architecture": "O repositório descreve um backend FastAPI, frontend Next.js, persistência PostgreSQL e contratos Solidity.",
+    "product.syj-launchpad.tests": "Foi encontrada uma execução do GitHub Actions; nenhum resultado de teste foi executado novamente de forma independente aqui.",
+    "product.syj-launchpad.limitations": "Os metadados do repositório indicam desenvolvimento ativo; não se afirma que existam contratos de venda implantados ou operações em produção.",
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad é uma base Web3 em estágio de protótipo, criada com FastAPI, Next.js, PostgreSQL e Solidity para fluxos de carteira e vesting."
   }
 }
