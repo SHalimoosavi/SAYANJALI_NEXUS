@@ -130,7 +130,7 @@
     "product.syj-launchpad.description": "मल्टी-चेन बिक्री, वॉलेट प्रमाणीकरण, वेस्टिंग और क्लेम के लिए ओपन-सोर्स स्व-होस्टेड Web3 लॉन्चपैड आधार।",
     "product.syj-hcm.description": "कर्मचारी और भर्ती प्रक्रियाओं के लिए मल्टी-टेनेंट मानव पूंजी प्रबंधन और आवेदक ट्रैकिंग प्लेटफ़ॉर्म।",
     "product.devxchange.description": "सॉफ़्टवेयर, SaaS, एप्लिकेशन और AI परियोजनाओं के लिए डेवलपर-केंद्रित मार्केटप्लेस प्रोजेक्ट, जिसमें सत्यापन और लाइसेंसिंग वर्कफ़्लो हैं।",
-    "product.syj-video-forge.description": "static frontend, local backend और pluggable inference providers वाला open-source text-to-video और image-to-video application।",
+    "product.syj-video-forge.description": "टेक्स्ट-टू-वीडियो और इमेज-टू-वीडियो के लिए ओपन-सोर्स एप्लिकेशन, जिसमें स्टैटिक फ्रंटएंड, लोकल बैकएंड और प्लग करने योग्य इन्फ़रेंस प्रदाता हैं।",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation और distributed energy resource orchestration के लिए industrial edge middleware।",
     "product.syj-talentflow-cli.description": "resume parsing, candidate matching, interview preparation और recruiter communication के लिए recruitment automation CLI।",
     "product.syj-leadforge.description": "freelancers, web developers और agencies के लिए open-source lead qualification और website audit toolkit।",
@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "रिपॉज़िटरी Next.js फ्रंटएंड, Fastify सर्विस लेयर, Prisma डेटा एक्सेस और PostgreSQL-केंद्रित आर्किटेक्चर का वर्णन करती है।",
     "product.devxchange.tests": "GitHub Actions का एक रन मिला; निरीक्षण के समय कोई रिलीज़ प्रकाशित नहीं थी।",
     "product.devxchange.limitations": "रिपॉज़िटरी शुरुआती चरण का मार्केटप्लेस प्रोजेक्ट है। सक्रिय व्यावसायिक मार्केटप्लेस या पूर्ण भुगतान और डाउनलोड संचालन का दावा नहीं है।",
-    "product.devxchange.metaDescription": "DevXchange TypeScript, Next.js और Fastify से बना डेवलपर मार्केटप्लेस प्रोटोटाइप है, जिसमें लिस्टिंग, सत्यापन और लाइसेंसिंग की अवधारणाएँ हैं।"
+    "product.devxchange.metaDescription": "DevXchange TypeScript, Next.js और Fastify से बना डेवलपर मार्केटप्लेस प्रोटोटाइप है, जिसमें लिस्टिंग, सत्यापन और लाइसेंसिंग की अवधारणाएँ हैं।",
+    "product.syj-video-forge.features.0": "टेक्स्ट-टू-वीडियो वर्कफ़्लो",
+    "product.syj-video-forge.features.1": "इमेज-टू-वीडियो वर्कफ़्लो",
+    "product.syj-video-forge.features.2": "GitHub Pages के लिए स्टैटिक फ्रंटएंड",
+    "product.syj-video-forge.features.3": "लोकल बैकएंड",
+    "product.syj-video-forge.features.4": "प्लग करने योग्य इन्फ़रेंस प्रदाता डिज़ाइन",
+    "product.syj-video-forge.architecture": "रिपॉज़िटरी स्टैटिक वेब इंटरफ़ेस को लोकल बैकएंड और वर्कर/इन्फ़रेंस वातावरण से अलग रखती है।",
+    "product.syj-video-forge.tests": "GitHub Actions का एक रन मिला। रिपॉज़िटरी के QA मार्गदर्शन में भौतिक हार्डवेयर पर वास्तविक GPU इन्फ़रेंस सत्यापित नहीं है।",
+    "product.syj-video-forge.limitations": "README के अनुसार वास्तविक हार्डवेयर पर इन्फ़रेंस तब तक असत्यापित है जब तक रिपोर्ट की समीक्षा न हो। GitHub Pages केवल स्टैटिक UI होस्ट करता है।",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge टेक्स्ट-टू-वीडियो और इमेज-टू-वीडियो के लिए प्रयोगात्मक ऐप है, जिसमें स्टैटिक फ्रंटएंड, लोकल बैकएंड और प्लग करने योग्य इन्फ़रेंस प्रदाता हैं।"
   }
 }

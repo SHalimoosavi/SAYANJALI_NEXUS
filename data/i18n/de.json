@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "Das Repository beschreibt ein Next.js-Frontend, eine Fastify-Serviceebene, den Datenzugriff mit Prisma und eine PostgreSQL-orientierte Architektur.",
     "product.devxchange.tests": "Ein GitHub-Actions-Lauf wurde gefunden; zum Zeitpunkt der Prüfung war keine Version veröffentlicht.",
     "product.devxchange.limitations": "Das Repository ist ein frühes Marketplace-Projekt. Ein aktiver kommerzieller Marketplace sowie vollständige Zahlungs- und Downloadabläufe werden nicht behauptet.",
-    "product.devxchange.metaDescription": "DevXchange ist ein Marketplace-Prototyp für Entwickler mit TypeScript, Next.js und Fastify und Konzepten für Angebote, Verifizierung und Lizenzierung."
+    "product.devxchange.metaDescription": "DevXchange ist ein Marketplace-Prototyp für Entwickler mit TypeScript, Next.js und Fastify und Konzepten für Angebote, Verifizierung und Lizenzierung.",
+    "product.syj-video-forge.features.0": "Text-zu-Video-Ablauf",
+    "product.syj-video-forge.features.1": "Bild-zu-Video-Ablauf",
+    "product.syj-video-forge.features.2": "Statisches Frontend für GitHub Pages",
+    "product.syj-video-forge.features.3": "Lokales Backend",
+    "product.syj-video-forge.features.4": "Architektur mit austauschbaren Inferenzanbietern",
+    "product.syj-video-forge.architecture": "Das Repository trennt die statische Weboberfläche von einem lokalen Backend und der Worker-/Inferenzumgebung.",
+    "product.syj-video-forge.tests": "Ein GitHub-Actions-Lauf wurde gefunden. Reale GPU-Inferenz auf physischer Hardware ist laut QA-Hinweisen des Repositorys nicht verifiziert.",
+    "product.syj-video-forge.limitations": "Laut README bleibt die Inferenz auf echter Hardware ungeprüft, bis ein Bericht bewertet wurde. GitHub Pages hostet nur die statische Oberfläche.",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge ist eine experimentelle Text-zu-Video- und Bild-zu-Video-Anwendung mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern."
   }
 }

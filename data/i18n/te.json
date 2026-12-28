@@ -130,7 +130,7 @@
     "product.syj-launchpad.description": "మల్టీ-చైన్ విక్రయాలు, వాలెట్ ధృవీకరణ, వెస్టింగ్ మరియు క్లెయిమ్‌ల కోసం ఓపెన్-సోర్స్ స్వీయ-హోస్టెడ్ Web3 లాంచ్‌ప్యాడ్ పునాది.",
     "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం మల్టీ-టెనెంట్ హ్యూమన్ క్యాపిటల్ మేనేజ్‌మెంట్ మరియు అభ్యర్థుల ట్రాకింగ్ ప్లాట్‌ఫారమ్.",
     "product.devxchange.description": "సాఫ్ట్‌వేర్, SaaS, అప్లికేషన్‌లు మరియు AI ప్రాజెక్ట్‌ల కోసం డెవలపర్-కేంద్రీకృత మార్కెట్‌ప్లేస్ ప్రాజెక్ట్; ధృవీకరణ మరియు లైసెన్సింగ్ వర్క్‌ఫ్లోలు కలిగి ఉంటుంది.",
-    "product.syj-video-forge.description": "static frontend, local backend మరియు pluggable inference providers కలిగిన open-source text-to-video మరియు image-to-video application.",
+    "product.syj-video-forge.description": "టెక్స్ట్-టు-వీడియో మరియు ఇమేజ్-టు-వీడియో కోసం ఓపెన్-సోర్స్ అప్లికేషన్; స్టాటిక్ ఫ్రంట్‌ఎండ్, స్థానిక బ్యాకెండ్, ప్లగ్ చేయగల ఇన్‌ఫరెన్స్ ప్రొవైడర్లు కలిగి ఉంటుంది.",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation మరియు distributed energy resource orchestration కోసం industrial edge middleware.",
     "product.syj-talentflow-cli.description": "resume parsing, candidate matching, interview preparation మరియు recruiter communications కోసం recruitment automation CLI.",
     "product.syj-leadforge.description": "freelancers, web developers మరియు agencies కోసం open-source lead qualification మరియు website audit toolkit.",
@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "రిపోజిటరీ Next.js ఫ్రంట్‌ఎండ్, Fastify సర్వీస్ లేయర్, Prisma డేటా యాక్సెస్ మరియు PostgreSQL-ఆధారిత ఆర్కిటెక్చర్‌ను వివరిస్తుంది.",
     "product.devxchange.tests": "GitHub Actions రన్ కనుగొనబడింది; పరిశీలన సమయంలో ఎటువంటి రిలీజ్ ప్రచురించబడలేదు.",
     "product.devxchange.limitations": "రిపోజిటరీ ప్రారంభ దశ మార్కెట్‌ప్లేస్ ప్రాజెక్ట్. క్రియాశీల వాణిజ్య మార్కెట్‌ప్లేస్ లేదా పూర్తిస్థాయి చెల్లింపు, డౌన్‌లోడ్ ఆపరేషన్‌లను ప్రకటించడం లేదు.",
-    "product.devxchange.metaDescription": "DevXchange అనేది TypeScript, Next.js, Fastifyతో రూపొందించిన డెవలపర్ మార్కెట్‌ప్లేస్ ప్రోటోటైప్; లిస్టింగ్, ధృవీకరణ, లైసెన్సింగ్ భావనలు ఇందులో ఉన్నాయి."
+    "product.devxchange.metaDescription": "DevXchange అనేది TypeScript, Next.js, Fastifyతో రూపొందించిన డెవలపర్ మార్కెట్‌ప్లేస్ ప్రోటోటైప్; లిస్టింగ్, ధృవీకరణ, లైసెన్సింగ్ భావనలు ఇందులో ఉన్నాయి.",
+    "product.syj-video-forge.features.0": "టెక్స్ట్-టు-వీడియో వర్క్‌ఫ్లో",
+    "product.syj-video-forge.features.1": "ఇమేజ్-టు-వీడియో వర్క్‌ఫ్లో",
+    "product.syj-video-forge.features.2": "GitHub Pages కోసం స్టాటిక్ ఫ్రంట్‌ఎండ్",
+    "product.syj-video-forge.features.3": "స్థానిక బ్యాకెండ్",
+    "product.syj-video-forge.features.4": "ప్లగ్ చేయగల ఇన్‌ఫరెన్స్ ప్రొవైడర్ డిజైన్",
+    "product.syj-video-forge.architecture": "రిపోజిటరీ స్టాటిక్ వెబ్ ఇంటర్‌ఫేస్‌ను స్థానిక బ్యాకెండ్ మరియు వర్కర్/ఇన్‌ఫరెన్స్ వాతావరణం నుండి వేరు చేస్తుంది.",
+    "product.syj-video-forge.tests": "GitHub Actions రన్ కనుగొనబడింది. రిపోజిటరీ QA మార్గదర్శకంలో భౌతిక హార్డ్‌వేర్‌పై నిజమైన GPU ఇన్‌ఫరెన్స్ ధృవీకరించబడలేదు.",
+    "product.syj-video-forge.limitations": "README ప్రకారం నివేదిక సమీక్షించబడే వరకు నిజమైన హార్డ్‌వేర్‌పై ఇన్‌ఫరెన్స్ ధృవీకరించబడదు. GitHub Pages స్టాటిక్ UI మాత్రమే హోస్ట్ చేస్తుంది.",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge అనేది టెక్స్ట్-టు-వీడియో, ఇమేజ్-టు-వీడియో కోసం ప్రయోగాత్మక యాప్; స్టాటిక్ ఫ్రంట్‌ఎండ్, స్థానిక బ్యాకెండ్, ప్లగ్ చేయగల ఇన్‌ఫరెన్స్ ప్రొవైడర్లు కలిగి ఉంటుంది."
   }
 }

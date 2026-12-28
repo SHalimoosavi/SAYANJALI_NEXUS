@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "The repository describes a Next.js frontend, Fastify service layer, Prisma data access and PostgreSQL-oriented architecture.",
     "product.devxchange.tests": "A GitHub Actions workflow run was found; no release was published at the time of inspection.",
     "product.devxchange.limitations": "The repository is an early marketplace project. A live commercial marketplace and completed payment/download operations are not claimed.",
-    "product.devxchange.metaDescription": "DevXchange is a prototype developer marketplace built with TypeScript, Next.js and Fastify, with listing, verification and licensing workflow concepts."
+    "product.devxchange.metaDescription": "DevXchange is a prototype developer marketplace built with TypeScript, Next.js and Fastify, with listing, verification and licensing workflow concepts.",
+    "product.syj-video-forge.features.0": "Text-to-video workflow",
+    "product.syj-video-forge.features.1": "Image-to-video workflow",
+    "product.syj-video-forge.features.2": "Static frontend for GitHub Pages",
+    "product.syj-video-forge.features.3": "Local backend",
+    "product.syj-video-forge.features.4": "Pluggable inference-provider design",
+    "product.syj-video-forge.architecture": "The repository separates the static web interface from a local backend and worker/inference environment.",
+    "product.syj-video-forge.tests": "A GitHub Actions run was found. Real GPU inference on physical hardware is explicitly not verified in the repository's QA guidance.",
+    "product.syj-video-forge.limitations": "The README says real-hardware inference remains unverified until a report is reviewed. GitHub Pages hosts only the static UI.",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge is an experimental text-to-video and image-to-video app with a static frontend, local backend and pluggable inference providers."
   }
 }

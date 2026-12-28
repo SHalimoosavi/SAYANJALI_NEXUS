@@ -130,7 +130,7 @@
     "product.syj-launchpad.description": "ملٹی چین فروخت، والیٹ تصدیق، ویسٹنگ اور کلیمز کے لیے اوپن سورس خود میزبانی والا Web3 لانچ پیڈ بنیادی ڈھانچہ۔",
     "product.syj-hcm.description": "ملازمین اور بھرتی کے ورک فلو کے لیے ملٹی ٹیننٹ ہیومن کیپیٹل مینجمنٹ اور امیدواروں کی ٹریکنگ پلیٹ فارم۔",
     "product.devxchange.description": "سافٹ ویئر، SaaS، ایپلی کیشنز اور AI منصوبوں کے لیے ڈویلپرز پر مرکوز مارکیٹ پلیس منصوبہ، جس میں تصدیق اور لائسنسنگ ورک فلو شامل ہیں۔",
-    "product.syj-video-forge.description": "open-source text-to-video اور image-to-video ایپلی کیشن، جس میں static frontend، local backend اور قابلِ تبدیلی inference providers شامل ہیں۔",
+    "product.syj-video-forge.description": "اوپن سورس ٹیکسٹ ٹو ویڈیو اور امیج ٹو ویڈیو ایپلی کیشن، جس میں اسٹیٹک فرنٹ اینڈ، مقامی بیک اینڈ اور قابلِ توسیع انفرنس فراہم کنندگان ہیں۔",
     "product.syj-gridsync-os.description": "telemetry ingestion، grid-constraint validation اور distributed energy resources orchestration کے لیے صنعتی edge middleware۔",
     "product.syj-talentflow-cli.description": "resume parsing، candidate matching، interview preparation اور recruiter communications کے لیے recruitment automation CLI۔",
     "product.syj-leadforge.description": "freelancers، web developers اور agencies کے لیے open-source lead qualification اور website audit toolkit۔",
@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "ریپوزٹری Next.js فرنٹ اینڈ، Fastify سروس لیئر، Prisma ڈیٹا رسائی اور PostgreSQL پر مبنی آرکیٹیکچر بیان کرتی ہے۔",
     "product.devxchange.tests": "GitHub Actions کی ایک رن ملی؛ معائنے کے وقت کوئی ریلیز شائع نہیں ہوئی تھی۔",
     "product.devxchange.limitations": "ریپوزٹری مارکیٹ پلیس کا ابتدائی منصوبہ ہے۔ فعال تجارتی مارکیٹ پلیس یا مکمل ادائیگی اور ڈاؤن لوڈ آپریشنز کا دعویٰ نہیں کیا جاتا۔",
-    "product.devxchange.metaDescription": "DevXchange ڈویلپرز کے لیے پروٹوٹائپ مارکیٹ پلیس ہے جو TypeScript، Next.js اور Fastify کے ساتھ لسٹنگ، تصدیق اور لائسنسنگ کے تصورات پیش کرتا ہے۔"
+    "product.devxchange.metaDescription": "DevXchange ڈویلپرز کے لیے پروٹوٹائپ مارکیٹ پلیس ہے جو TypeScript، Next.js اور Fastify کے ساتھ لسٹنگ، تصدیق اور لائسنسنگ کے تصورات پیش کرتا ہے۔",
+    "product.syj-video-forge.features.0": "ٹیکسٹ ٹو ویڈیو ورک فلو",
+    "product.syj-video-forge.features.1": "امیج ٹو ویڈیو ورک فلو",
+    "product.syj-video-forge.features.2": "GitHub Pages کے لیے اسٹیٹک فرنٹ اینڈ",
+    "product.syj-video-forge.features.3": "مقامی بیک اینڈ",
+    "product.syj-video-forge.features.4": "قابلِ توسیع انفرنس فراہم کنندگان کا ڈیزائن",
+    "product.syj-video-forge.architecture": "ریپوزٹری اسٹیٹک ویب انٹرفیس کو مقامی بیک اینڈ اور ورکر/انفرنس ماحول سے الگ رکھتی ہے۔",
+    "product.syj-video-forge.tests": "GitHub Actions کی ایک رن ملی۔ ریپوزٹری کی QA رہنمائی میں فزیکل ہارڈویئر پر حقیقی GPU انفرنس کی تصدیق نہیں کی گئی۔",
+    "product.syj-video-forge.limitations": "README کے مطابق حقیقی ہارڈویئر پر انفرنس اس وقت تک غیر مصدقہ ہے جب تک رپورٹ کا جائزہ نہ لیا جائے۔ GitHub Pages صرف اسٹیٹک انٹرفیس ہوسٹ کرتا ہے۔",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge ایک تجرباتی ٹیکسٹ ٹو ویڈیو اور امیج ٹو ویڈیو ایپ ہے جس میں اسٹیٹک فرنٹ اینڈ، مقامی بیک اینڈ اور قابلِ توسیع انفرنس فراہم کنندگان ہیں۔"
   }
 }

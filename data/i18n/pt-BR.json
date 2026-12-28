@@ -130,7 +130,7 @@
     "product.syj-launchpad.description": "Uma base Web3 de launchpad autogerenciada e de código aberto para vendas multichain, autenticação de carteiras, vesting e resgates.",
     "product.syj-hcm.description": "Uma plataforma multi-inquilino de gestão de capital humano e rastreamento de candidatos para fluxos de trabalho de funcionários e recrutamento.",
     "product.devxchange.description": "Um projeto de marketplace voltado a desenvolvedores para software, SaaS, aplicativos e projetos de IA, com fluxos de verificação e licenciamento.",
-    "product.syj-video-forge.description": "Uma aplicação open source de texto para vídeo e imagem para vídeo, com frontend estático, backend local e provedores de inferência intercambiáveis.",
+    "product.syj-video-forge.description": "Um aplicativo de código aberto de texto para vídeo e imagem para vídeo, com frontend estático, backend local e provedores de inferência conectáveis.",
     "product.syj-gridsync-os.description": "Middleware industrial de edge para ingestão de telemetria, validação de restrições da rede e orquestração de recursos energéticos distribuídos.",
     "product.syj-talentflow-cli.description": "Uma CLI de automação de recrutamento para análise de currículos, correspondência de candidatos, preparação de entrevistas e comunicação com recrutadores.",
     "product.syj-leadforge.description": "Um conjunto de ferramentas open source para qualificação de leads e auditoria de websites, destinado a freelancers, desenvolvedores web e agências.",
@@ -383,6 +383,15 @@
     "product.devxchange.architecture": "O repositório descreve um frontend Next.js, camada de serviços Fastify, acesso a dados Prisma e arquitetura orientada a PostgreSQL.",
     "product.devxchange.tests": "Foi encontrada uma execução do GitHub Actions; nenhum lançamento havia sido publicado no momento da inspeção.",
     "product.devxchange.limitations": "O repositório é um projeto inicial de marketplace. Não se afirma que exista um marketplace comercial ativo nem operações completas de pagamento e download.",
-    "product.devxchange.metaDescription": "DevXchange é um marketplace de desenvolvedores em estágio de protótipo, criado com TypeScript, Next.js e Fastify, com conceitos de anúncios, verificação e licenciamento."
+    "product.devxchange.metaDescription": "DevXchange é um marketplace de desenvolvedores em estágio de protótipo, criado com TypeScript, Next.js e Fastify, com conceitos de anúncios, verificação e licenciamento.",
+    "product.syj-video-forge.features.0": "Fluxo de texto para vídeo",
+    "product.syj-video-forge.features.1": "Fluxo de imagem para vídeo",
+    "product.syj-video-forge.features.2": "Frontend estático para GitHub Pages",
+    "product.syj-video-forge.features.3": "Backend local",
+    "product.syj-video-forge.features.4": "Arquitetura com provedores de inferência conectáveis",
+    "product.syj-video-forge.architecture": "O repositório separa a interface web estática de um backend local e do ambiente de worker/inferência.",
+    "product.syj-video-forge.tests": "Foi encontrada uma execução do GitHub Actions. A inferência real por GPU em hardware físico não é verificada nas orientações de QA do repositório.",
+    "product.syj-video-forge.limitations": "O README informa que a inferência em hardware real permanece sem verificação até que um relatório seja revisado. O GitHub Pages hospeda apenas a interface estática.",
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge é um aplicativo experimental de texto para vídeo e imagem para vídeo, com frontend estático, backend local e provedores de inferência conectáveis."
   }
 }
