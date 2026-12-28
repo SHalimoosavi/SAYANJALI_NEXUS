@@ -145,6 +145,10 @@
     "product.syj-os.description": "system interface మరియు product concepts‌ను పరిశీలించడానికి browser-based virtual-device simulator prototype.",
     "product.syj-canvasforge.description": "ఫైళ్లను client side‌లో process చేసే browser-based PDF, image మరియు document editor.",
     "product.syj-property-sync.description": "validation, normalization మరియు duplicate detection‌ను చూపించే property-listing synchronization proof of concept.",
-    "product.syj-logistics-fabric.description": "స్వతంత్రంగా నిర్వహించబడే logistics systems మధ్య signed shipment events పంచుకునే self-hostable reference node."
+    "product.syj-logistics-fabric.description": "స్వతంత్రంగా నిర్వహించబడే logistics systems మధ్య signed shipment events పంచుకునే self-hostable reference node.",
+    "team.syed-ali-hasan-moosavi.text": "AI ఉత్పత్తుల అభివృద్ధి, బ్లాక్‌చెయిన్ మౌలిక సదుపాయాలు, ఎంటర్‌ప్రైజ్ సాఫ్ట్‌వేర్, సైబర్ భద్రత మరియు ఆటోమేషన్ రంగాల్లో పనిచేస్తారు.",
+    "team.hyder-ali-khan.text": "ఆపరేషన్స్, మానవ వనరులు, నిధుల సమీకరణ, మార్కెటింగ్ వ్యూహం మరియు వ్యాపార వృద్ధికి నాయకత్వం వహిస్తూ, విభాగాల అంతటా విస్తరణ మరియు గ్లోబల్ భాగస్వామ్యాలను ముందుకు తీసుకెళ్తారు.",
+    "team.ausaja-abbas.text": "వ్యూహాత్మక దిశ మరియు సంస్థాగత నాయకత్వం. సంస్థ దీర్ఘకాలిక దృష్టి మరియు కార్యాచరణ నాణ్యతకు తోడ్పడతారు.",
+    "team.shabber-ali-khan.text": "డైరెక్టర్ మరియు ట్రెజరర్‌గా సంస్థ ఖజానా మరియు ఆర్థిక నిర్వహణను పర్యవేక్షిస్తారు."
   }
 }
