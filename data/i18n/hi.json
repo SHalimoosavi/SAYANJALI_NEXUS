@@ -158,6 +158,20 @@
     "meta.products.description": "AI सॉफ्टवेयर, एंटरप्राइज़ SaaS, सुरक्षा, अनुपालन, डेवलपर टूल और ब्लॉकचेन परियोजनाएँ स्पष्ट परिपक्वता लेबल के साथ देखें।",
     "meta.team.title": "संस्थापक और टीम | SAYANJALI NEXUS",
     "meta.team.description": "SAYANJALI NEXUS PRIVATE LIMITED के संस्थापक और निदेशकों, उनकी नेतृत्व भूमिकाओं और हैदराबाद की प्रौद्योगिकी कंपनी में उनके योगदान से परिचित हों।",
-    "page.home.buildPublic": "खुले तौर पर बनाया। ईमानदारी से जारी किया।"
+    "page.home.buildPublic": "खुले तौर पर बनाया। ईमानदारी से जारी किया।",
+    "page.home.fact.verticals": "क्षेत्र",
+    "page.home.fact.repositories": "सार्वजनिक non-fork रिपॉज़िटरी",
+    "page.home.fact.products": "उत्पाद पृष्ठ",
+    "page.home.fact.verification": "सत्यापन",
+    "page.home.fact.asOf": "17 नवंबर 2026 तक",
+    "page.home.link.about": "परिचय",
+    "page.home.link.careers": "करियर",
+    "page.home.link.openSource": "ओपन सोर्स",
+    "page.home.link.docs": "दस्तावेज़",
+    "page.home.link.engineering": "इंजीनियरिंग",
+    "page.home.link.roadmap": "रोडमैप",
+    "page.home.link.faq": "अक्सर पूछे जाने वाले प्रश्न",
+    "page.home.link.press": "प्रेस",
+    "page.home.link.security": "सुरक्षा"
   }
 }
