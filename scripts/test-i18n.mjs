@@ -13,6 +13,10 @@ const founder=JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"ut
 const faqs=JSON.parse(fs.readFileSync(path.join(root,"data/faq.json"),"utf8"));
 const statusLabels=["Beta","Testnet-stage","Experimental","Prototype","Planned","Active","Early work"];
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
+const translatorDeclaration=builder.indexOf("const tr=");
+const leadershipFaqDeclaration=builder.indexOf("const leadershipFaq=");
+assert.ok(translatorDeclaration>=0&&leadershipFaqDeclaration>translatorDeclaration,"Translated FAQ data must initialize after the translator");
+assert.ok(!builder.includes('faqs.slice(0,4).map(x=>({"@type":"Question"'),"Homepage FAQ JSON-LD must use translated homeFaq data");
 assert.equal(english.direction,"ltr");
 assert.equal(translate(english,"nav.products"),"Products");
 const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]);
