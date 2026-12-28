@@ -250,6 +250,24 @@
     "productDetail.faqSetupQuestion": "Where are setup instructions?",
     "productDetail.faqSetupAnswer": "Use the README and documentation files in the linked repository for the current setup commands.",
     "productDetail.viewRepository": "View repository",
-    "productDetail.careersLink": "Careers"
+    "productDetail.careersLink": "Careers",
+    "product.sayanjali-blockchain.architecture": "The Go node is the production-track implementation. The Python code is retained as a reference/oracle implementation. Cosmos SDK and CometBFT are proposed future architecture, not shipped components.",
+    "product.sayanjali-blockchain.tests": "TESTING.md states that 231 tests currently cover wallets, transactions, blocks, mining and consensus, chain validation, P2P networking and the REST API. The repository test suite was not re-run for this website audit. The latest main-branch Build 1 C-1 Verification workflow succeeded on 12 November 2026. A separate Production Validation workflow on fix/api-strict-json failed that day; it was not a main-branch run.",
+    "product.sayanjali-blockchain.limitations": "The repository states NOT PRODUCTION-READY and NOT MAINNET-READY. Production-toolchain validation and security scanner execution remain outstanding in the current documentation.",
+    "product.sayanjali-blockchain.metaDescription": "SAYANJALI BLOCKCHAIN is a testnet-stage Layer-1 project with a Go node and Python reference implementation. Its repository records remaining validation gates.",
+    "product.sayanjali-blockchain.features.0": "Go protocol foundation and node under cmd/syjd and internal",
+    "product.sayanjali-blockchain.features.1": "Python reference/oracle implementation for compatibility and regression work",
+    "product.sayanjali-blockchain.features.2": "Peer-to-peer networking and authenticated communication",
+    "product.sayanjali-blockchain.features.3": "Transaction, wallet and persistent storage components",
+    "product.sayanjali-blockchain.features.4": "Phase 10.1 400-block consensus-path validation report",
+    "product.syj-opentrade-logic.architecture": "The repository separates a dependency-light core classification engine from API schemas, FastAPI routes and data import tools.",
+    "product.syj-opentrade-logic.tests": "README badge reports 103 passing tests; this is a README claim, not independently re-run in this website build.",
+    "product.syj-opentrade-logic.limitations": "Classification output is an aid to review; the repository describes unresolved cases rather than guessing. Confirm current tariff data before operational use.",
+    "product.syj-opentrade-logic.metaDescription": "SYJ OpenTrade Logic is a beta HTS classification engine built with Python and FastAPI, applying explainable General Rules of Interpretation. See repository.",
+    "product.syj-opentrade-logic.features.0": "Deterministic HTS classification engine",
+    "product.syj-opentrade-logic.features.1": "Explainable classification decision paths",
+    "product.syj-opentrade-logic.features.2": "FastAPI service and Pydantic schemas",
+    "product.syj-opentrade-logic.features.3": "CLI classification interface",
+    "product.syj-opentrade-logic.features.4": "HTS data import workflow"
   }
 }
