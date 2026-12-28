@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "Le frontend Next.js communique avec un backend FastAPI. SQLAlchemy fournit la couche d’accès aux données ; le README décrit PostgreSQL et une structure de services multi-tenant.",
     "product.nexusintel-ai.tests": "La section du README examinée ne fournit aucun nombre final de tests vérifié. Les dernières preuves CI du dépôt doivent être vérifiées séparément avant d’affirmer que les tests ont réussi.",
     "product.nexusintel-ai.limitations": "Le README indique que la stabilisation pour la production et le renforcement de la sécurité sont en cours. Les agents IA autonomes sont explicitement prévus dans une feuille de route future.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI est une plateforme SaaS bêta construite avec Python et FastAPI pour le CRM multi-tenant, les abonnements, le contrôle d’accès et l’intelligence de direction."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI est une plateforme SaaS bêta construite avec Python et FastAPI pour le CRM multi-tenant, les abonnements, le contrôle d’accès et l’intelligence de direction.",
+    "productDetail.statusExplanation": "Cette classification de maturité reflète les éléments disponibles dans le dépôt. Elle ne signifie ni déploiement chez des clients ni préparation à la production.",
+    "productDetail.faqSourceQuestion": "Où se trouve le code source ?",
+    "productDetail.faqSourceAnswer": "Le dépôt public est accessible depuis la section Informations clés.",
+    "productDetail.faqStatusQuestion": "Quel est le statut actuel ?",
+    "productDetail.faqStatusAnswer": "La classification de maturité reflète les éléments du dépôt, et non un déploiement client confirmé ou une préparation à la production.",
+    "productDetail.faqSetupQuestion": "Où trouver les instructions d’installation ?",
+    "productDetail.faqSetupAnswer": "Consultez le README et les fichiers de documentation du dépôt lié pour connaître les commandes de configuration actuelles.",
+    "productDetail.viewRepository": "Voir le dépôt",
+    "productDetail.careersLink": "Carrières"
   }
 }
