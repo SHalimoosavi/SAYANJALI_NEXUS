@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "Next.js frontend communicates with a FastAPI backend. SQLAlchemy provides the data-access layer; the README documents PostgreSQL and a multi-tenant service structure.",
     "product.nexusintel-ai.tests": "README documents no final verified test count in the inspected section. Latest repository CI evidence must be checked separately before describing a passing state.",
     "product.nexusintel-ai.limitations": "The README identifies production stabilisation and security hardening as current work. Autonomous AI agents are explicitly future roadmap items.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI is a beta SaaS built with Python and FastAPI for tenant-aware CRM, subscription control, access roles and executive intelligence. See repository."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI is a beta SaaS built with Python and FastAPI for tenant-aware CRM, subscription control, access roles and executive intelligence. See repository.",
+    "productDetail.statusExplanation": "This maturity label reflects the available repository evidence. It does not imply customer deployment or production readiness.",
+    "productDetail.faqSourceQuestion": "Where is the source code?",
+    "productDetail.faqSourceAnswer": "The public repository is linked in Facts at a glance.",
+    "productDetail.faqStatusQuestion": "What is the current status?",
+    "productDetail.faqStatusAnswer": "The maturity label reflects repository evidence, not confirmed customer deployment or production readiness.",
+    "productDetail.faqSetupQuestion": "Where are setup instructions?",
+    "productDetail.faqSetupAnswer": "Use the README and documentation files in the linked repository for the current setup commands.",
+    "productDetail.viewRepository": "View repository",
+    "productDetail.careersLink": "Careers"
   }
 }
