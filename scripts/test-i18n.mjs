@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import {LOCALE_REGISTRY,assertLocaleParity,loadLocale,localeForPath,localizedPath,translate} from "./i18n.mjs";
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const english=loadLocale(root,"en-IN");
+assert.equal(english.direction,"ltr");
+assert.equal(translate(english,"nav.products"),"Products");
+assert.equal(translate(english,"common.lastUpdated",{date:"27 December 2026"}),"Last updated: 27 December 2026");
+assert.equal(localeForPath("/"),"en-IN");
+assert.equal(localeForPath("/pt-br/products/"),"pt-BR");
+assert.equal(localeForPath("/ur/about/"),"ur");
+assert.equal(localizedPath("en-IN","/about/"),"/about/");
+assert.throws(()=>localizedPath("ur","/about/"),/not complete/);
+assert.throws(()=>translate(english,"missing.key"),/Missing translation key/);
+assert.throws(()=>translate(english,"common.lastUpdated"),/Missing interpolation value/);
+assert.throws(()=>assertLocaleParity(english,{locale:"es",strings:{}}),/incomplete/);
+for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
+  assert.ok(config.prefix!==undefined);
+  assert.ok(["ltr","rtl"].includes(config.direction));
+}
+console.log(JSON.stringify({localeRegistry:Object.keys(LOCALE_REGISTRY),englishKeys:Object.keys(english.strings).length,tests:"passed"}));
