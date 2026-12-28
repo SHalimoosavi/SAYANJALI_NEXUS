@@ -293,3 +293,11 @@ The current implementation is still a partial extraction milestone, not a produc
 - [x] Added English key-presence tests; locale parity validation covers all eight bundles.
 - [ ] Product-specific descriptions, feature lists, architecture, evidence/test notes, limitations and metadata still require translation for the remaining 25 products. NexusIntel AI has its earlier product-content translations; no claim is made that the catalogue is complete.
 - [ ] Careers, Global Operations and legal page extraction/translation remain outstanding. All seven non-English locales remain unpublished.
+
+
+### Additional product content translation — 29 December 2026
+
+- [x] Added full product-content locale keys for SAYANJALI BLOCKCHAIN, SYJ OpenTrade Logic, SYJ Aegis, SYJ EdgeMind and SYJ LLM across all eight bundles: descriptions, feature lists, architecture, evidence/test qualifications, limitations and SEO descriptions.
+- [x] English values are asserted against the authoritative `data/products.json` records; non-English values are checked for translation coverage across all seven unpublished locales.
+- [ ] The remaining 20 product detail records still require architecture, feature, evidence, limitation and metadata translations. The existing NexusIntel AI translation remains in place.
+- [ ] The product-detail renderer uses English source records for the English locale and strict translation keys for non-English locale rendering; localized routes remain unpublished until all product keys and every other route family are complete.
