@@ -232,6 +232,15 @@
     "productDetail.relatedProducts": "సంబంధిత ఉత్పత్తులు",
     "productDetail.noRelated": "ఈ ప్రాజెక్ట్‌కు అదనపు ఉత్పత్తి సంబంధం ఏదీ డాక్యుమెంట్ చేయబడలేదు.",
     "productDetail.browseProducts": "అన్ని ఉత్పత్తులను చూడండి",
-    "productDetail.viewVerticals": "ఎకోసిస్టమ్ విభాగాలను చూడండి"
+    "productDetail.viewVerticals": "ఎకోసిస్టమ్ విభాగాలను చూడండి",
+    "product.nexusintel-ai.features.0": "సంస్థల నిర్వహణ మరియు టెనెంట్‌ల మధ్య డేటా వేర్పాటు",
+    "product.nexusintel-ai.features.1": "సబ్‌స్క్రిప్షన్ నిర్వహణ మరియు ఫీచర్ ఫ్లాగ్‌లు",
+    "product.nexusintel-ai.features.2": "పాత్ర ఆధారిత యాక్సెస్ నియంత్రణ మరియు JWT కుకీ సెషన్‌లు",
+    "product.nexusintel-ai.features.3": "CRM ప్రాస్పెక్ట్‌లు మరియు డీల్‌ల నిర్వహణ",
+    "product.nexusintel-ai.features.4": "పైప్‌లైన్ విజువలైజేషన్ మరియు ఎగ్జిక్యూటివ్ ఇంటెలిజెన్స్ బ్రీఫింగ్‌లు",
+    "product.nexusintel-ai.architecture": "Next.js ఫ్రంట్‌ఎండ్, FastAPI బ్యాక్‌ఎండ్‌తో కమ్యూనికేట్ చేస్తుంది. SQLAlchemy డేటా-యాక్సెస్ లేయర్‌ను అందిస్తుంది; READMEలో PostgreSQL మరియు మల్టీ-టెనెంట్ సర్వీస్ నిర్మాణం వివరించబడింది.",
+    "product.nexusintel-ai.tests": "పరిశీలించిన README విభాగంలో తుది ధృవీకరించిన పరీక్షల సంఖ్య లేదు. పరీక్షలు విజయవంతమయ్యాయని చెప్పే ముందు రిపోజిటరీ తాజా CI ఆధారాలను విడిగా తనిఖీ చేయాలి.",
+    "product.nexusintel-ai.limitations": "README ప్రకారం ప్రొడక్షన్ స్థిరీకరణ మరియు భద్రత బలోపేతం పనులు కొనసాగుతున్నాయి. స్వయంప్రతిపత్త AI ఏజెంట్లు భవిష్యత్ రోడ్‌మ్యాప్ అంశాలుగా స్పష్టంగా పేర్కొనబడ్డాయి.",
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI అనేది Python మరియు FastAPIతో రూపొందించిన బీటా SaaS ప్లాట్‌ఫారమ్; మల్టీ-టెనెంట్ CRM, సబ్‌స్క్రిప్షన్‌లు, యాక్సెస్ నియంత్రణ మరియు ఎగ్జిక్యూటివ్ ఇంటెలిజెన్స్ కోసం."
   }
 }
