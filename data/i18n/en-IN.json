@@ -232,6 +232,15 @@
     "productDetail.relatedProducts": "Related products",
     "productDetail.noRelated": "No additional product relationship is documented for this project.",
     "productDetail.browseProducts": "Browse all products",
-    "productDetail.viewVerticals": "View ecosystem verticals"
+    "productDetail.viewVerticals": "View ecosystem verticals",
+    "product.nexusintel-ai.features.0": "Organization management and tenant isolation",
+    "product.nexusintel-ai.features.1": "Subscription management and feature flags",
+    "product.nexusintel-ai.features.2": "Role-based access control and JWT cookie sessions",
+    "product.nexusintel-ai.features.3": "CRM prospect and deal management",
+    "product.nexusintel-ai.features.4": "Pipeline visualisation and executive intelligence briefings",
+    "product.nexusintel-ai.architecture": "Next.js frontend communicates with a FastAPI backend. SQLAlchemy provides the data-access layer; the README documents PostgreSQL and a multi-tenant service structure.",
+    "product.nexusintel-ai.tests": "README documents no final verified test count in the inspected section. Latest repository CI evidence must be checked separately before describing a passing state.",
+    "product.nexusintel-ai.limitations": "The README identifies production stabilisation and security hardening as current work. Autonomous AI agents are explicitly future roadmap items.",
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI is a beta SaaS built with Python and FastAPI for tenant-aware CRM, subscription control, access roles and executive intelligence. See repository."
   }
 }
