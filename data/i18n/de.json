@@ -195,6 +195,15 @@
     "status.Active": "Aktiv",
     "status.Early work": "Frühe Arbeiten",
     "page.team.questions": "Fragen zur Unternehmensführung",
-    "team.ausaja-abbas.title": "Direktor und Leiter Immobilien"
+    "team.ausaja-abbas.title": "Direktor und Leiter Immobilien",
+    "faq.home.0.question": "Was macht SAYANJALI NEXUS PRIVATE LIMITED?",
+    "faq.home.0.answer": "SAYANJALI NEXUS PRIVATE LIMITED ist ein technologieorientiertes Unternehmen, das KI-Produkte, Blockchain-Infrastruktur, Unternehmenssoftware und Entwickler-Infrastruktur entwickelt.",
+    "faq.home.1.question": "Wo befindet sich SAYANJALI NEXUS PRIVATE LIMITED?",
+    "faq.home.1.answer": "Das Unternehmen hat seinen Sitz in Hyderabad, Telangana, Indien.",
+    "faq.home.2.question": "Wer leitet SAYANJALI NEXUS PRIVATE LIMITED?",
+    "faq.home.2.answer": "Die auf dieser Website veröffentlichten Führungsprofile gehören zu Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas und Shabber Ali Khan; ihre jeweiligen Titel sind auf der Seite Über uns aufgeführt.",
+    "faq.home.3.question": "Welche Produkte entwickelt SAYANJALI NEXUS?",
+    "faq.home.3.answer": "Das öffentliche Softwareportfolio umfasst Projekte aus den Bereichen KI, Blockchain, Unternehmens-SaaS, Sicherheit, Handel und Compliance, Entwicklertools, Bildung und Workflow-Automatisierung.",
+    "page.common.faqHeading": "Häufig gestellte Fragen"
   }
 }
