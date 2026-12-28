@@ -126,7 +126,7 @@
     "product.syj-aegis.description": "AI ఏజెంట్‌ల భద్రత మరియు గవర్నెన్స్ ప్రమాదాలను సమీక్షించడానికి స్థానిక స్టాటిక్-అనాలిసిస్ సాధనం.",
     "product.syj-edgemind.description": "తక్కువ మెమరీ పరికరాల కోసం ప్రైవేట్ ఆఫ్‌లైన్ AI రన్‌టైమ్ దిశ; quantized GGUF మోడళ్లు మరియు CPU inference ఉపయోగిస్తుంది.",
     "product.syj-llm.description": "ఆఫ్‌లైన్‌కు ప్రాధాన్యతనిచ్చే C++ LLM రన్‌టైమ్; llama.cpp మరియు GGUF ఆధారంగా స్థానిక మోడల్ రిజిస్ట్రీ, మెమరీ-అవగాహన అమలును అందిస్తుంది.",
-    "product.syj-deploy.description": "అప్లికేషన్ ప్రాజెక్టులను clone, build, run మరియు monitor చేయడానికి self-hosted Git ఆధారిత deployment dashboard.",
+    "product.syj-deploy.description": "అప్లికేషన్ ప్రాజెక్ట్‌లను క్లోన్ చేయడం, బిల్డ్ చేయడం, నడపడం, పర్యవేక్షించడం కోసం Git ఆధారిత స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ డాష్‌బోర్డ్.",
     "product.syj-launchpad.description": "multi-chain sales, wallet authentication, vesting మరియు claims కోసం open-source self-hosted Web3 launchpad పునాది.",
     "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక workflows కోసం multi-tenant human capital management మరియు applicant tracking platform.",
     "product.devxchange.description": "software, SaaS, applications మరియు AI projects కోసం developer-focused marketplace; verification మరియు licensing workflowsతో.",
@@ -346,6 +346,15 @@
     "careers.careers": "కెరీర్",
     "careers.skip": "కంటెంట్‌కు వెళ్లండి",
     "careers.toggleNav": "నావిగేషన్ మార్చండి",
-    "careers.primaryNav": "ప్రధాన నావిగేషన్"
+    "careers.primaryNav": "ప్రధాన నావిగేషన్",
+    "product.syj-deploy.features.0": "Git రిపోజిటరీల క్లోనింగ్",
+    "product.syj-deploy.features.1": "మద్దతు ఉన్న ప్రాజెక్ట్ రకాల కోసం బిల్డ్ మరియు రన్ వర్క్‌ఫ్లోలు",
+    "product.syj-deploy.features.2": "లైవ్ లాగ్‌లు మరియు డిప్లాయ్‌మెంట్ చరిత్ర",
+    "product.syj-deploy.features.3": "ఎన్విరాన్‌మెంట్ వేరియబుల్స్ నిర్వహణ",
+    "product.syj-deploy.features.4": "స్వీయ-హోస్టెడ్ ఆపరేషన్ కోసం వెబ్ డాష్‌బోర్డ్",
+    "product.syj-deploy.architecture": "రిపోజిటరీ మెటాడేటా Express, సెషన్ నిర్వహణ, Socket.IO మరియు Git ఆపరేషన్‌లతో కూడిన Node.js అప్లికేషన్‌ను వివరిస్తుంది.",
+    "product.syj-deploy.tests": "రిపోజిటరీ మెటాడేటాలో GitHub Actions రన్ కనిపించింది; ఇక్కడ పరీక్షల సంఖ్య పేర్కొనబడలేదు.",
+    "product.syj-deploy.limitations": "స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ సేవలో ఆపరేటర్ హోస్ట్, సీక్రెట్‌లు, నెట్‌వర్క్ యాక్సెస్ మరియు బిల్డ్ వాతావరణాన్ని భద్రపరచాలి.",
+    "product.syj-deploy.metaDescription": "SYJ Deploy అనేది Git క్లోనింగ్, బిల్డ్‌లు, లాగ్‌లు మరియు డిప్లాయ్‌మెంట్ చరిత్ర కోసం Node.js, Express‌తో రూపొందించిన బీటా స్వీయ-హోస్టెడ్ డాష్‌బోర్డ్."
   }
 }
