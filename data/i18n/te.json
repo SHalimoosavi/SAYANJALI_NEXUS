@@ -204,6 +204,8 @@
     "faq.home.2.answer": "ఈ వెబ్‌సైట్‌లో ప్రచురించిన నాయకత్వ ప్రొఫైల్‌లు Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas మరియు Shabber Ali Khan వారికి సంబంధించినవి; వారి హోదాలు About పేజీలో చూపబడ్డాయి.",
     "faq.home.3.question": "SAYANJALI NEXUS ఏ ఉత్పత్తులను నిర్మిస్తుంది?",
     "faq.home.3.answer": "దాని పబ్లిక్ సాఫ్ట్‌వేర్ పోర్ట్‌ఫోలియోలో AI, బ్లాక్‌చెయిన్, ఎంటర్‌ప్రైజ్ SaaS, భద్రత, వాణిజ్యం మరియు కంప్లయన్స్, డెవలపర్ టూలింగ్, విద్య మరియు వర్క్‌ఫ్లో ప్రాజెక్టులు ఉన్నాయి.",
-    "page.common.faqHeading": "తరచుగా అడిగే ప్రశ్నలు"
+    "page.common.faqHeading": "తరచుగా అడిగే ప్రశ్నలు",
+    "page.home.founderProfileLink": "వ్యవస్థాపకుడి ప్రొఫైల్ చదవండి",
+    "page.about.brandAlt": "SAYANJALI NEXUS PRIVATE LIMITED పూర్తి లోగో"
   }
 }
