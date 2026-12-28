@@ -127,7 +127,7 @@
     "product.syj-edgemind.description": "کم میموری والے آلات کے لیے نجی آف لائن AI runtime کا منصوبہ، جو quantized GGUF ماڈلز اور CPU inference استعمال کرتا ہے۔",
     "product.syj-llm.description": "آف لائن ترجیح رکھنے والا C++ LLM runtime جو llama.cpp اور GGUF پر مبنی ہے، اس میں مقامی ماڈل رجسٹری اور میموری کے مطابق اجرا شامل ہے۔",
     "product.syj-deploy.description": "Git پر مبنی خود میزبانی والا ڈپلائمنٹ ڈیش بورڈ، جو ایپلی کیشن منصوبوں کو کلون، بلڈ، چلانے اور مانیٹر کرنے کے لیے ہے۔",
-    "product.syj-launchpad.description": "multi-chain sales، wallet authentication، vesting اور claims کے لیے open-source self-hosted Web3 launchpad بنیاد۔",
+    "product.syj-launchpad.description": "ملٹی چین فروخت، والیٹ تصدیق، ویسٹنگ اور کلیمز کے لیے اوپن سورس خود میزبانی والا Web3 لانچ پیڈ بنیادی ڈھانچہ۔",
     "product.syj-hcm.description": "ملازمین اور بھرتی کے workflows کے لیے multi-tenant human capital management اور applicant tracking پلیٹ فارم۔",
     "product.devxchange.description": "software، SaaS، applications اور AI projects کے لیے developer-focused marketplace منصوبہ، جس میں verification اور licensing workflows شامل ہیں۔",
     "product.syj-video-forge.description": "open-source text-to-video اور image-to-video ایپلی کیشن، جس میں static frontend، local backend اور قابلِ تبدیلی inference providers شامل ہیں۔",
@@ -355,6 +355,15 @@
     "product.syj-deploy.architecture": "ریپوزٹری میٹا ڈیٹا ایک Node.js ایپلی کیشن بیان کرتا ہے جس میں Express، سیشن مینجمنٹ، Socket.IO اور Git آپریشنز شامل ہیں۔",
     "product.syj-deploy.tests": "ریپوزٹری میٹا ڈیٹا میں GitHub Actions کی ایک رن ملی؛ یہاں ٹیسٹس کی تعداد بیان نہیں کی گئی۔",
     "product.syj-deploy.limitations": "خود میزبانی والی ڈپلائمنٹ سروس میں آپریٹر کو ہوسٹ، رازدارانہ معلومات، نیٹ ورک رسائی اور بلڈ ماحول محفوظ بنانا ہوتا ہے۔",
-    "product.syj-deploy.metaDescription": "SYJ Deploy ایک بیٹا خود میزبانی والا ڈپلائمنٹ ڈیش بورڈ ہے جو Git کلوننگ، بلڈز، لاگز اور ڈپلائمنٹ ہسٹری کے لیے Node.js اور Express استعمال کرتا ہے۔"
+    "product.syj-deploy.metaDescription": "SYJ Deploy ایک بیٹا خود میزبانی والا ڈپلائمنٹ ڈیش بورڈ ہے جو Git کلوننگ، بلڈز، لاگز اور ڈپلائمنٹ ہسٹری کے لیے Node.js اور Express استعمال کرتا ہے۔",
+    "product.syj-launchpad.features.0": "ملٹی چین لانچ پیڈ بنیاد",
+    "product.syj-launchpad.features.1": "والیٹ کی تصدیق",
+    "product.syj-launchpad.features.2": "ویسٹنگ اور کلیم ورک فلو",
+    "product.syj-launchpad.features.3": "FastAPI بیک اینڈ",
+    "product.syj-launchpad.features.4": "Next.js فرنٹ اینڈ",
+    "product.syj-launchpad.architecture": "ریپوزٹری FastAPI بیک اینڈ، Next.js فرنٹ اینڈ، PostgreSQL پر مبنی ڈیٹا اسٹوریج اور Solidity کنٹریکٹس بیان کرتی ہے۔",
+    "product.syj-launchpad.tests": "GitHub Actions کی ایک رن ملی؛ یہاں کسی ٹیسٹ نتیجے کو آزادانہ طور پر دوبارہ چلانے کا دعویٰ نہیں کیا گیا۔",
+    "product.syj-launchpad.limitations": "ریپوزٹری میٹا ڈیٹا فعال ترقی ظاہر کرتا ہے؛ تعینات شدہ سیل کنٹریکٹس یا پروڈکشن آپریشنز کا دعویٰ نہیں کیا جاتا۔",
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ایک پروٹوٹائپ Web3 بنیاد ہے جو والیٹ اور ویسٹنگ ورک فلو کے لیے FastAPI، Next.js، PostgreSQL اور Solidity استعمال کرتی ہے۔"
   }
 }
