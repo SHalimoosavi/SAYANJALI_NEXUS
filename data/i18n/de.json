@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "Das Next.js-Frontend kommuniziert mit einem FastAPI-Backend. SQLAlchemy stellt die Datenzugriffsschicht bereit; das README beschreibt PostgreSQL und eine mandantenfähige Servicestruktur.",
     "product.nexusintel-ai.tests": "Der geprüfte README-Abschnitt enthält keine abschließend verifizierte Testanzahl. Die neuesten CI-Nachweise des Repositorys müssen separat geprüft werden, bevor ein erfolgreicher Teststatus behauptet wird.",
     "product.nexusintel-ai.limitations": "Das README nennt Produktionsstabilisierung und Sicherheitsverstärkung als laufende Arbeiten. Autonome KI-Agenten sind ausdrücklich zukünftige Roadmap-Punkte.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI ist eine Beta-SaaS-Plattform mit Python und FastAPI für mandantenfähiges CRM, Abonnements, Zugriffskontrolle und Management-Intelligenz."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI ist eine Beta-SaaS-Plattform mit Python und FastAPI für mandantenfähiges CRM, Abonnements, Zugriffskontrolle und Management-Intelligenz.",
+    "productDetail.statusExplanation": "Diese Reifegrad-Einstufung basiert auf den verfügbaren Repository-Nachweisen. Sie bedeutet weder einen bestätigten Kundeneinsatz noch Produktionsreife.",
+    "productDetail.faqSourceQuestion": "Wo befindet sich der Quellcode?",
+    "productDetail.faqSourceAnswer": "Das öffentliche Repository ist im Abschnitt „Auf einen Blick“ verlinkt.",
+    "productDetail.faqStatusQuestion": "Wie ist der aktuelle Status?",
+    "productDetail.faqStatusAnswer": "Die Reifegrad-Einstufung basiert auf Repository-Nachweisen und bestätigt weder einen Kundeneinsatz noch Produktionsreife.",
+    "productDetail.faqSetupQuestion": "Wo finde ich die Einrichtungsanleitung?",
+    "productDetail.faqSetupAnswer": "Die aktuellen Einrichtungsbefehle finden Sie in der README und den Dokumentationsdateien des verlinkten Repositorys.",
+    "productDetail.viewRepository": "Repository ansehen",
+    "productDetail.careersLink": "Karriere"
   }
 }
