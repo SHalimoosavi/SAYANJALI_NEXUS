@@ -86,7 +86,7 @@
     "page.home.statusLabelsText": "Beta, Prototipo, Experimental y Etapa de testnet distinguen la madurez sin insinuar despliegues para clientes.",
     "page.home.facts": "Datos principales",
     "page.home.careers": "Carreras en SAYANJALI NEXUS",
-    "page.home.careersText": "Las vacantes actuales y las solicitudes en línea figuran en la página de Carreras. Para consultas de selección, escribe a careers.sayanjali@gmail.com.",
+    "page.home.careersText": "Las vacantes actuales y las solicitudes en línea figuran en la página de Carreras. Para selección, escribe a careers.sayanjali@gmail.com.",
     "page.home.globalOperations": "Operaciones globales y externalización",
     "page.home.globalOperationsText": "Operaciones internacionales de back-office, administración, procesamiento de datos, atención al cliente y tecnología, definidas según cada acuerdo con el cliente.",
     "page.home.exploreGlobalOperations": "Explorar Global Operations",
@@ -158,6 +158,20 @@
     "meta.products.description": "Explora software de IA, SaaS empresarial, seguridad, cumplimiento, herramientas para desarrolladores y proyectos blockchain con etiquetas claras de madurez.",
     "meta.team.title": "Fundador y equipo | SAYANJALI NEXUS",
     "meta.team.description": "Conoce al fundador y a los directores de SAYANJALI NEXUS PRIVATE LIMITED, sus funciones de liderazgo y sus contribuciones a la empresa tecnológica de Hyderabad.",
-    "page.home.buildPublic": "Construido en público. Entregado con honestidad."
+    "page.home.buildPublic": "Construido en público. Entregado con honestidad.",
+    "page.home.fact.verticals": "Verticales",
+    "page.home.fact.repositories": "Repositorios públicos no bifurcados",
+    "page.home.fact.products": "Páginas de productos",
+    "page.home.fact.verification": "Verificación",
+    "page.home.fact.asOf": "a 17 de noviembre de 2026",
+    "page.home.link.about": "Acerca de",
+    "page.home.link.careers": "Carreras",
+    "page.home.link.openSource": "Código abierto",
+    "page.home.link.docs": "Documentación",
+    "page.home.link.engineering": "Ingeniería",
+    "page.home.link.roadmap": "Hoja de ruta",
+    "page.home.link.faq": "Preguntas frecuentes",
+    "page.home.link.press": "Prensa",
+    "page.home.link.security": "Seguridad"
   }
 }
