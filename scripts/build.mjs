@@ -93,7 +93,8 @@ function productPage(p){
  const path="/products/"+p.slug+"/";
  const category=({"Enterprise SaaS":"SaaS","Blockchain & Web3":"blockchain","Trade & Compliance":"compliance","Cybersecurity & OSINT":"security","AI & LLM Infrastructure":"AI runtime","Artificial Intelligence":"AI software","Developer Tools & Open Source":"developer tool","Industrial & Logistics Technology":"industrial software","Real Estate & Smart Infrastructure":"property software","Logistics & Transportation":"logistics software","E-Commerce":"marketplace software"})[p.vertical]||"software";
  const productKey="product."+p.slug+".";
- const desc=tr(productKey+"metaDescription");
+ const productText=(field,index)=>locale.locale==="en-IN" ? (index===undefined?p[field]:p[field]?.[index]) : tr(productKey+field+(index===undefined?"":"."+index));
+ const desc=productText("metaDescription");
  const title=(p.name+" | "+category+" | SAYANJALI NEXUS").length<=60?(p.name+" | "+category+" | SAYANJALI NEXUS"):(p.name+" | "+category).slice(0,60);
  const items=[
   [tr("productDetail.vertical"),esc(p.vertical)],
@@ -113,12 +114,12 @@ function productPage(p){
   {question:"What is the current status?",answer:p.statusReason||"The maturity label reflects repository evidence, not confirmed customer deployment."},
   {question:"Where are setup instructions?",answer:"Use the README and documentation files in the linked repository for the current setup commands."}
  ];
- let body=hero(tr("productDetail.status")+" / "+tr("status."+p.status),esc(p.name),tr(productKey+"description"),'<div class="actions">'+a("View repository","https://github.com/SHalimoosavi/"+p.repo,"button")+' '+a("Careers","/careers/","button secondary")+a(tr("page.home.cta.contact"),"/contact/","button secondary")+'</div>');
+ let body=hero(tr("productDetail.status")+" / "+tr("status."+p.status),esc(p.name),productText("description"),'<div class="actions">'+a("View repository","https://github.com/SHalimoosavi/"+p.repo,"button")+' '+a("Careers","/careers/","button secondary")+a(tr("page.home.cta.contact"),"/contact/","button secondary")+'</div>');
  body+=factsSection(items);
- body+=section(tr("productDetail.whatItDoes"),'<ul class="list">'+p.features.map((x,index)=>'<li>'+esc(tr(productKey+"features."+index))+'</li>').join("")+'</ul>');
- body+=section(tr("productDetail.architecture"),'<p>'+esc(tr(productKey+"architecture"))+'</p>',true);
- body+=section(tr("productDetail.engineeringEvidence"),'<p>'+esc(tr(productKey+"tests"))+'</p>'+(p.ci?'<p>'+tr("productDetail.latestWorkflow")+": "+esc(p.ci.conclusion)+' on '+esc(p.ci.date)+' — '+esc(p.ci.workflow)+'.</p>':'<p>'+tr("productDetail.noWorkflow")+'</p>')+'<p class="muted">'+tr("productDetail.evidenceSnapshot")+'</p>');
- body+=section(tr("productDetail.limitations"),'<p>'+esc(tr(productKey+"limitations"))+'</p>',true);
+ body+=section(tr("productDetail.whatItDoes"),'<ul class="list">'+p.features.map((x,index)=>'<li>'+esc(productText("features",index))+'</li>').join("")+'</ul>');
+ body+=section(tr("productDetail.architecture"),'<p>'+esc(productText("architecture"))+'</p>',true);
+ body+=section(tr("productDetail.engineeringEvidence"),'<p>'+esc(productText("tests"))+'</p>'+(p.ci?'<p>'+tr("productDetail.latestWorkflow")+": "+esc(p.ci.conclusion)+' on '+esc(p.ci.date)+' — '+esc(p.ci.workflow)+'.</p>':'<p>'+tr("productDetail.noWorkflow")+'</p>')+'<p class="muted">'+tr("productDetail.evidenceSnapshot")+'</p>');
+ body+=section(tr("productDetail.limitations"),'<p>'+esc(productText("limitations"))+'</p>',true);
  body+=section(tr("productDetail.gettingStarted"),'<p>'+tr("productDetail.readmeInstructions")+'</p><pre>'+esc((p.commands||["git clone https://github.com/SHalimoosavi/"+p.repo+".git","cd "+p.repo]).join("\n"))+'</pre><p>'+a(tr("productDetail.readReadme"),"https://github.com/SHalimoosavi/"+p.repo+"#readme")+'</p>');
  body+=section(tr("productDetail.faq"),faq.map(x=>'<details><summary>'+esc(x.question)+'</summary><p>'+esc(x.answer)+'</p></details>').join(""),true);
  const related=products.filter(x=>x.slug!==p.slug&&(p.related||[]).includes(x.slug));
