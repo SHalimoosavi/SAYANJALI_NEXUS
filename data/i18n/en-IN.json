@@ -195,6 +195,15 @@
     "status.Planned": "Planned",
     "status.Active": "Active",
     "status.Early work": "Early work",
-    "page.team.questions": "Leadership questions"
+    "page.team.questions": "Leadership questions",
+    "page.common.faqHeading": "Frequently asked questions",
+    "faq.home.0.question": "What does SAYANJALI NEXUS PRIVATE LIMITED do?",
+    "faq.home.0.answer": "SAYANJALI NEXUS PRIVATE LIMITED is a technology-driven enterprise building AI products, blockchain infrastructure, enterprise software and developer infrastructure.",
+    "faq.home.1.question": "Where is SAYANJALI NEXUS PRIVATE LIMITED located?",
+    "faq.home.1.answer": "The company is based in Hyderabad, Telangana, India.",
+    "faq.home.2.question": "Who leads SAYANJALI NEXUS PRIVATE LIMITED?",
+    "faq.home.2.answer": "The leadership profiles published on this site are Syed Ali Hasan Moosavi, Hyder Ali Khan, Ausaja Abbas and Shabber Ali Khan, with their stated titles shown on the About page.",
+    "faq.home.3.question": "What products does SAYANJALI NEXUS build?",
+    "faq.home.3.answer": "Its public software portfolio includes AI, blockchain, enterprise SaaS, security, trade and compliance, developer tooling, education and workflow projects."
   }
 }
