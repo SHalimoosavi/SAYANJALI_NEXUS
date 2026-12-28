@@ -192,3 +192,43 @@ This is the latest progress checkpoint and supersedes older status statements ab
 
 
 - Documentation-only follow-up: corrected the bundle key count to 53 and recorded the latest i18n workflow queue state. This documentation commit itself triggers another i18n workflow; check the branch's latest Actions run before relying on CI evidence.
+
+
+## Page-level localization milestone — primary company pages — 28 December 2026
+
+This is the latest authoritative checkpoint for the current implementation. Earlier status notes in this historical log describe prior milestones and are superseded by this section where they conflict.
+
+### Implemented
+
+- Expanded all eight locale bundles to **202 non-empty keys each**, with exact key parity confirmed by directly fetching and parsing every bundle from the feature branch.
+- Extracted page-level source strings for the homepage, About page, Founder & Team page and Products catalogue into `data/i18n/<locale>.json`.
+- Added machine-drafted translations for the seven non-English locales:
+  - Homepage supporting sections, evidence cards, company facts, exploration links, Careers and Global Operations copy.
+  - About-page headings and company facts.
+  - Founder & Team headings, leadership descriptions, localized role titles, and portrait alt text.
+  - Products catalogue headings, summary, facts labels, maturity labels and all 26 product-card descriptions.
+  - Homepage FAQs and the leadership FAQs used by About and Founder & Team.
+  - Page title and meta description for `/`, `/about/`, `/founder-team/` and `/products/`.
+- Wired these translations into the source renderer. Product cards now read descriptions and maturity labels from locale data; founder/team role labels and portrait alt text use locale data; homepage and leadership FAQ HTML/JSON-LD use translated FAQ source.
+- Added source-parity tests for the English site data, founder/team profiles, 26 product descriptions, homepage/leadership FAQs and primary-page metadata. The test script also extracts static `tr("...")` references from the main builder and checks that every referenced key exists.
+- Kept names, company identifiers, email addresses, product names, URLs, repository names, release identifiers and factual status distinctions intact. No generated localized HTML was committed.
+
+### Current verification
+
+- Repository-level bundle inspection: 8/8 locales have 202 keys, no missing keys, no extra keys and no empty values. Urdu metadata is RTL; the other seven bundles are LTR.
+- Latest i18n build/check run on the latest implementation commit: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52360314630 — queued at last poll; no passing result claimed.
+- Latest code/test commit at this checkpoint: `4182a9be02e8a99110ff75fec0daf0908a73826c`.
+- The English builder still loads `en-IN` only. This milestone does not generate or publish any non-English route tree. All seven non-English locales remain deliberately unpublished.
+- Translation copy is machine-drafted and has not received documented native-language review.
+
+### Still outstanding for production release
+
+- Finish every remaining homepage, About and Founder & Team visible string, including remaining static labels, full page metadata/social fields and all schema nodes where localized text is used.
+- Localize every individual product detail page, including feature lists, architecture, tests, limitations, command descriptions, metadata, JSON-LD and image/diagram alt text. This milestone covers the catalogue cards, not the 26 detail pages.
+- Localize the remaining FAQ content and other route families; Careers and Global Operations generators, browser scripts, forms and validation messages; privacy, terms, security and all legal content; standalone 404 and docs pages.
+- Build localized route generation from the shared renderer, add language selection, localized same-page links, correct `lang`, self-canonical, reciprocal hreflang, x-default and localized sitemap only after completeness gates pass.
+- Complete Urdu RTL/logical CSS, verify embedded URLs/emails/code remain LTR, and add self-hosted licensed Urdu/Hindi/Telugu fonts.
+- Add strict leftover-English, internal-link, canonical/hreflang, JSON-LD and sitemap validators; mocked Careers endpoint/payload tests; and responsive browser tests/screenshots for every route family and locale at 320, 375, 768, 1024 and 1440 px.
+- Re-run all required workflows on the final implementation head, inspect any PR workflow auto-commit, and complete language review before making the PR ready.
+
+PR #19 remains the single draft delivery PR, unmerged and not merge-ready. No deployment or publication is authorized by this milestone.
