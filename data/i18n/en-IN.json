@@ -145,6 +145,10 @@
     "product.syj-canvasforge.description": "A browser-based PDF, image and document editor that processes files on the client side.",
     "product.syj-property-sync.description": "A property-listing synchronization proof of concept demonstrating validation, normalization and duplicate detection.",
     "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems.",
-    "page.home.hyderProfile": "Read Hyder’s profile"
+    "page.home.hyderProfile": "Read Hyder’s profile",
+    "team.syed-ali-hasan-moosavi.text": "Works across AI product development, blockchain infrastructure, enterprise software, cybersecurity and automation.",
+    "team.hyder-ali-khan.text": "Leads operations, human resources, funding, marketing strategy and business growth, and drives expansion and global partnerships across verticals.",
+    "team.ausaja-abbas.text": "Strategic direction and organizational leadership. Contributing to the long-term vision and operational excellence of the enterprise.",
+    "team.shabber-ali-khan.text": "Oversees the company's treasury and financial stewardship as Director and Treasurer."
   }
 }
