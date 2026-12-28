@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "Next.js فرنٹ اینڈ، FastAPI بیک اینڈ سے رابطہ کرتا ہے۔ SQLAlchemy ڈیٹا تک رسائی کی تہہ فراہم کرتا ہے؛ README میں PostgreSQL اور ملٹی ٹیننٹ سروس ڈھانچے کی وضاحت ہے۔",
     "product.nexusintel-ai.tests": "جائزہ لیے گئے README حصے میں حتمی طور پر تصدیق شدہ ٹیسٹوں کی تعداد درج نہیں۔ کامیابی کا دعویٰ کرنے سے پہلے ریپوزٹری کے تازہ ترین CI شواہد الگ سے جانچنے ہوں گے۔",
     "product.nexusintel-ai.limitations": "README کے مطابق پروڈکشن استحکام اور سیکیورٹی کو مضبوط بنانا جاری کام ہیں۔ خودمختار AI ایجنٹس واضح طور پر مستقبل کے روڈمیپ میں شامل ہیں۔",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI ایک بیٹا SaaS پلیٹ فارم ہے جو Python اور FastAPI کے ساتھ ملٹی ٹیننٹ CRM، سبسکرپشن، رسائی کنٹرول اور انتظامی انٹیلیجنس فراہم کرنے کے لیے بنایا گیا ہے۔"
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI ایک بیٹا SaaS پلیٹ فارم ہے جو Python اور FastAPI کے ساتھ ملٹی ٹیننٹ CRM، سبسکرپشن، رسائی کنٹرول اور انتظامی انٹیلیجنس فراہم کرنے کے لیے بنایا گیا ہے۔",
+    "productDetail.statusExplanation": "یہ پختگی کی درجہ بندی ریپوزٹری میں دستیاب شواہد پر مبنی ہے۔ اس کا مطلب صارفین کے لیے تعیناتی یا پروڈکشن کی تیاری نہیں ہے۔",
+    "productDetail.faqSourceQuestion": "سورس کوڈ کہاں دستیاب ہے؟",
+    "productDetail.faqSourceAnswer": "عوامی ریپوزٹری بنیادی معلومات کے حصے میں منسلک ہے۔",
+    "productDetail.faqStatusQuestion": "موجودہ حیثیت کیا ہے؟",
+    "productDetail.faqStatusAnswer": "پختگی کی درجہ بندی ریپوزٹری کے شواہد پر مبنی ہے؛ یہ صارفین کے لیے تصدیق شدہ تعیناتی یا پروڈکشن کی تیاری کی ضمانت نہیں دیتی۔",
+    "productDetail.faqSetupQuestion": "سیٹ اپ کی ہدایات کہاں ہیں؟",
+    "productDetail.faqSetupAnswer": "موجودہ سیٹ اپ کمانڈز کے لیے منسلک ریپوزٹری میں README اور دستاویزی فائلیں دیکھیں۔",
+    "productDetail.viewRepository": "ریپوزٹری دیکھیں",
+    "productDetail.careersLink": "ملازمتیں"
   }
 }
