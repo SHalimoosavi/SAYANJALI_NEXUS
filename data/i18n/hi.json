@@ -126,7 +126,7 @@
     "product.syj-aegis.description": "AI एजेंटों के सुरक्षा और गवर्नेंस जोखिमों की समीक्षा के लिए स्थानीय स्टैटिक-एनालिसिस टूल।",
     "product.syj-edgemind.description": "कम मेमोरी वाले उपकरणों के लिए निजी ऑफ़लाइन AI रनटाइम की दिशा, जिसमें quantized GGUF मॉडल और CPU inference उपयोग होते हैं।",
     "product.syj-llm.description": "ऑफ़लाइन-प्रथम C++ LLM रनटाइम, जो llama.cpp और GGUF पर आधारित है तथा स्थानीय मॉडल रजिस्ट्री और मेमोरी-अनुकूल निष्पादन प्रदान करता है।",
-    "product.syj-deploy.description": "एप्लिकेशन प्रोजेक्ट को clone, build, run और monitor करने के लिए self-hosted Git-आधारित deployment dashboard।",
+    "product.syj-deploy.description": "एप्लिकेशन परियोजनाओं को क्लोन, बिल्ड, चलाने और मॉनिटर करने के लिए Git-आधारित स्व-होस्टेड डिप्लॉयमेंट डैशबोर्ड।",
     "product.syj-launchpad.description": "multi-chain बिक्री, wallet authentication, vesting और claims के लिए open-source self-hosted Web3 launchpad आधार।",
     "product.syj-hcm.description": "कर्मचारी और भर्ती workflows के लिए multi-tenant human capital management और applicant tracking प्लेटफ़ॉर्म।",
     "product.devxchange.description": "software, SaaS, applications और AI projects के लिए developer-केंद्रित marketplace प्रोजेक्ट, जिसमें verification और licensing workflows हैं।",
@@ -346,6 +346,15 @@
     "careers.careers": "करियर",
     "careers.skip": "मुख्य सामग्री पर जाएँ",
     "careers.toggleNav": "नेविगेशन टॉगल करें",
-    "careers.primaryNav": "मुख्य नेविगेशन"
+    "careers.primaryNav": "मुख्य नेविगेशन",
+    "product.syj-deploy.features.0": "Git रिपॉज़िटरी क्लोन करना",
+    "product.syj-deploy.features.1": "समर्थित परियोजना प्रकारों के लिए बिल्ड और रन वर्कफ़्लो",
+    "product.syj-deploy.features.2": "लाइव लॉग और डिप्लॉयमेंट इतिहास",
+    "product.syj-deploy.features.3": "एनवायरनमेंट वैरिएबल प्रबंधन",
+    "product.syj-deploy.features.4": "स्व-होस्टेड संचालन के लिए वेब डैशबोर्ड",
+    "product.syj-deploy.architecture": "रिपॉज़िटरी मेटाडेटा Node.js एप्लिकेशन का वर्णन करता है, जिसमें Express, सेशन प्रबंधन, Socket.IO और Git संचालन शामिल हैं।",
+    "product.syj-deploy.tests": "रिपॉज़िटरी मेटाडेटा में GitHub Actions का एक रन मिला; यहाँ परीक्षणों की संख्या नहीं बताई गई है।",
+    "product.syj-deploy.limitations": "स्व-होस्टेड डिप्लॉयमेंट सेवा में ऑपरेटर को होस्ट, सीक्रेट, नेटवर्क एक्सेस और बिल्ड वातावरण सुरक्षित रखना होता है।",
+    "product.syj-deploy.metaDescription": "SYJ Deploy Node.js और Express पर बना बीटा स्व-होस्टेड डिप्लॉयमेंट डैशबोर्ड है, जिसमें Git क्लोनिंग, बिल्ड, लॉग और डिप्लॉयमेंट इतिहास शामिल हैं।"
   }
 }
