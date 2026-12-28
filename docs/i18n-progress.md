@@ -264,3 +264,14 @@ This section supersedes earlier statements in this log about the current impleme
 - Careers contract-preservation and mocked submission tests, complete SEO/JSON-LD validators, internal-link validation, and native-language review remain outstanding.
 
 The current implementation is still a partial extraction milestone, not a production-ready multilingual site. Keep PR #19 draft. Do not merge, mark ready, or deploy.
+
+
+## Product detail interface extraction — 29 December 2026
+
+- Added 26 shared product-detail interface keys to all eight locale bundles (English, Brazilian Portuguese, Spanish, French, German, Urdu, Hindi and Telugu). These cover product facts labels, evidence headings, setup guidance, FAQ/related-product headings and supporting explanatory labels.
+- Wired the product-detail renderer in `scripts/build.mjs` to use strict locale lookups for those interface labels. This applies to all 26 product detail routes because they share the same renderer.
+- Added regression assertions in `scripts/test-i18n.mjs` for English key coverage and non-English translation coverage. The existing strict key-parity check also covers all new keys.
+- The change does **not** yet translate the product-specific descriptions, feature lists, architecture, test evidence, limitations, commands, FAQs, social metadata or JSON-LD descriptions. It is an interface extraction milestone only.
+- No route generation, locale publication, SEO alternate links, RTL styling/fonts, Careers changes or browser screenshot coverage is claimed by this milestone.
+- All seven non-English locales remain unpublished. PR #19 remains the single draft delivery PR, unmerged and not ready.
+- Latest commit in this milestone: `733da0a3a8556ef32f4778b910d679ab5e1cb604`. GitHub Actions must validate this and subsequent documentation commits; no passing result is claimed yet.
