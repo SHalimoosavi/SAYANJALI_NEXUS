@@ -1,7 +1,7 @@
 # Multilingual website implementation progress
 
 Last verified source branch: `feat/multilingual-website`
-Last verified source commit: `eb71db5f94e5fa875224f200e8afdc7a02ccfe9c`
+Last verified source commit at this checkpoint: `8a65df8f63cf6a37d1f27096fb6f312bba23d24f` (the next documentation commit will advance the branch head).
 Latest i18n workflow: [run #1](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52355337027) — **success** (28 December 2026).
 Working branch: `feat/multilingual-website`
 
@@ -131,3 +131,17 @@ Hardcoded English outside `data/` is extensive, not limited to shared navigation
 - Static Pages workflow inspection: `.github/workflows/static.yml` runs `npm ci`, `npm run images:process`, `node scripts/build.mjs`, then the founder/director/brand/sitemap/site validators, stages the built repository into `_site`, validates team assets and uploads `_site` to Pages. It triggers on pushes to `main` or manual dispatch only. Therefore the Pages workflow will publish generated locale routes after merge only once the shared builder actually generates those routes; it does not publish this feature branch.
 - No changes have been made to `validate.yml` or `static.yml`.
 - Automatic validate workflow artwork commits must be checked against the PR head after each PR run.
+
+
+## Authoritative continuation checkpoint — 28 December 2026
+
+This section supersedes earlier staged-release and progress wording above where it conflicts.
+
+- PR #19 is open, draft, unmerged and not merge-ready: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/pull/19
+- Verified PR head before this progress-file correction: `8a65df8f63cf6a37d1f27096fb6f312bba23d24f`.
+- Implemented so far: strict translation lookup and interpolation; locale registry and path parsing; an English shared-shell bundle; navigation/footer/shell labels wired to translation keys; basic unit tests and an npm test command; an i18n workflow test step; README and glossary/progress documentation.
+- Not implemented: any complete non-English locale bundle, localized generated page, translated page prose, Careers or Global Operations copy, metadata/JSON-LD, 404 page, language selector, hreflang/canonical/sitemap localization, Urdu RTL styling/fonts, mocked Careers test, exhaustive validators, or cross-locale responsive browser screenshots.
+- Current published locale state: English only. Seven non-English locales are registered but deliberately unpublished. No localized route is currently generated.
+- The i18n build run `52356444493` and company-site validation run `52356451092` were still queued at the last poll. Team page acceptance run `52356451095` was in progress; npm install had passed and Chromium installation was running. These are not final results.
+- The baseline run `52355337027` succeeded on the earlier baseline commit and is not evidence that the full multilingual scope is complete.
+- Keep PR #19 draft. Do not merge, deploy, or claim readiness until all listed requirements are implemented and the final branch head has passing checks.
