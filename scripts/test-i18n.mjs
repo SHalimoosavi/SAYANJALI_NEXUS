@@ -16,8 +16,16 @@ assert.throws(()=>localizedPath("ur","/about/"),/not complete/);
 assert.throws(()=>translate(english,"missing.key"),/Missing translation key/);
 assert.throws(()=>translate(english,"common.lastUpdated"),/Missing interpolation value/);
 assert.throws(()=>assertLocaleParity(english,{locale:"es",strings:{}}),/incomplete/);
+assert.throws(()=>assertLocaleParity({locale:"en-IN",strings:{label:"Updated {date}"}},{locale:"es",strings:{label:"Actualizado"}}),/placeholder mismatch/);
+const localeChecks=[];
 for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   assert.ok(config.prefix!==undefined);
   assert.ok(["ltr","rtl"].includes(config.direction));
+  if(locale!=="en-IN"){
+    const bundle=loadLocale(root,locale);
+    assertLocaleParity(english,bundle);
+    assert.equal(config.published,false,"Incomplete locale must remain unpublished: "+locale);
+    localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});
+  }
 }
-console.log(JSON.stringify({localeRegistry:Object.keys(LOCALE_REGISTRY),englishKeys:Object.keys(english.strings).length,tests:"passed"}));
+console.log(JSON.stringify({localeRegistry:Object.keys(LOCALE_REGISTRY),englishKeys:Object.keys(english.strings).length,nonEnglishBundles:localeChecks,tests:"passed"}));
