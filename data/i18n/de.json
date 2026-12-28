@@ -158,6 +158,20 @@
     "meta.products.description": "Entdecken Sie KI-Software, Unternehmens-SaaS, Sicherheit, Compliance, Entwicklertools und Blockchain-Projekte mit klaren Reifegradkennzeichnungen.",
     "meta.team.title": "Gründer und Team | SAYANJALI NEXUS",
     "meta.team.description": "Lernen Sie den Gründer und die Direktoren von SAYANJALI NEXUS PRIVATE LIMITED, ihre Führungsaufgaben und Beiträge zum Technologieunternehmen in Hyderabad kennen.",
-    "page.home.buildPublic": "Öffentlich entwickelt. Transparent bereitgestellt."
+    "page.home.buildPublic": "Öffentlich entwickelt. Transparent bereitgestellt.",
+    "page.home.fact.verticals": "Bereiche",
+    "page.home.fact.repositories": "Öffentliche Nicht-Fork-Repositories",
+    "page.home.fact.products": "Produktseiten",
+    "page.home.fact.verification": "Verifizierung",
+    "page.home.fact.asOf": "Stand: 17. November 2026",
+    "page.home.link.about": "Über uns",
+    "page.home.link.careers": "Karriere",
+    "page.home.link.openSource": "Open Source",
+    "page.home.link.docs": "Dokumentation",
+    "page.home.link.engineering": "Engineering",
+    "page.home.link.roadmap": "Roadmap",
+    "page.home.link.faq": "FAQ",
+    "page.home.link.press": "Presse",
+    "page.home.link.security": "Sicherheit"
   }
 }
