@@ -24,6 +24,16 @@ for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"B
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
 const productDetailLabels=["vertical","status","primaryStack","platforms","license","latestRelease","lastPush","evidenceSource","repository","liveDemo","verified","whatItDoes","architecture","engineeringEvidence","latestWorkflow","noWorkflow","evidenceSnapshot","limitations","gettingStarted","readmeInstructions","readReadme","faq","relatedProducts","noRelated","browseProducts","viewVerticals"];
 for(const key of productDetailLabels) assert.ok(translate(english,"productDetail."+key),"Missing English product detail label: "+key);
+const nexusintelFields=["description","features.0","features.1","features.2","features.3","features.4","architecture","tests","limitations","metaDescription"];
+const nexusintelSource=products.find(product=>product.slug==="nexusintel-ai");
+assert.ok(nexusintelSource,"NexusIntel AI product source missing");
+assert.equal(translate(english,"product.nexusintel-ai.description"),nexusintelSource.description);
+for(let index=0;index<nexusintelSource.features.length;index++) assert.equal(translate(english,"product.nexusintel-ai.features."+index),nexusintelSource.features[index],"NexusIntel feature source mismatch: "+index);
+for(const field of ["architecture","tests","limitations","metaDescription"]) assert.equal(translate(english,"product.nexusintel-ai."+field),nexusintelSource[field],"NexusIntel source mismatch: "+field);
+for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
+ const bundle=loadLocale(root,locale);
+ for(const field of nexusintelFields) assert.notEqual(translate(bundle,"product.nexusintel-ai."+field),translate(english,"product.nexusintel-ai."+field),"Untranslated NexusIntel detail: "+locale+"/"+field);
+}
 for(const person of team.people) {
   if(person.text) assert.equal(translate(english,"team."+person.id+".text"),person.text,"Team profile source mismatch: "+person.id);
   assert.equal(translate(english,"team."+person.id+".title"),person.title,"Team title source mismatch: "+person.id);
