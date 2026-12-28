@@ -19,7 +19,7 @@ assert.ok(translatorDeclaration>=0&&leadershipFaqDeclaration>translatorDeclarati
 assert.ok(!builder.includes('faqs.slice(0,4).map(x=>({"@type":"Question"'),"Homepage FAQ JSON-LD must use translated homeFaq data");
 assert.equal(english.direction,"ltr");
 assert.equal(translate(english,"nav.products"),"Products");
-const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]);
+const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]).filter(key=>!key.endsWith("."));
 for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"Builder references missing English key: "+key);
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
 const productDetailLabels=["vertical","status","primaryStack","platforms","license","latestRelease","lastPush","evidenceSource","repository","liveDemo","verified","whatItDoes","architecture","engineeringEvidence","latestWorkflow","noWorkflow","evidenceSnapshot","limitations","gettingStarted","readmeInstructions","readReadme","faq","relatedProducts","noRelated","browseProducts","viewVerticals"];
