@@ -232,3 +232,35 @@ This is the latest authoritative checkpoint for the current implementation. Earl
 - Re-run all required workflows on the final implementation head, inspect any PR workflow auto-commit, and complete language review before making the PR ready.
 
 PR #19 remains the single draft delivery PR, unmerged and not merge-ready. No deployment or publication is authorized by this milestone.
+
+
+## Resumed engineering checkpoint — 29 December 2026
+
+This section supersedes earlier statements in this log about the current implementation head and validation status.
+
+### Defects found and corrected
+- Corrected a temporal-dead-zone defect in `scripts/build.mjs`: the leadership and homepage FAQ arrays previously called `tr()` before the translator was initialized. Both arrays are now created after `tr`.
+- Corrected the homepage FAQ JSON-LD source to use the same translated `homeFaq` data rendered in the page rather than reading the raw English `data/faq.json` array.
+- Added regression assertions in `scripts/test-i18n.mjs` to enforce translator-before-FAQ initialization and ensure homepage FAQ structured data does not bypass translated content.
+- Replaced the permissive English-output comparison in `.github/workflows/i18n-build.yml` with a strict comparison: generated file inventories must match, every generated HTML/sitemap/robots/LLM file must be byte-for-byte identical to main, and branch-only generated files fail the workflow. The comparison excludes `node_modules`, `.git` and the staged `_site` artifact.
+- No edits were made to `.github/workflows/static.yml` or `.github/workflows/validate.yml`.
+
+### Latest branch state
+- Branch: `feat/multilingual-website`.
+- Latest implementation commit at this checkpoint: `ff9ef678759a6c9231cd3e2c42cfed39d4208e24`.
+- PR #19 remains the only delivery PR, open, draft and unmerged: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/pull/19
+- Latest i18n build/check run: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52361473781 — queued at last poll.
+- Latest Team page acceptance run: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52361484303 — queued at last poll.
+- Latest company-site validation run: https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52361484340 — queued at last poll.
+- No latest-head CI pass is claimed. The queue is heavily backlogged; inspect the actual job conclusions and logs before relying on these changes.
+
+### Remaining production blockers — unchanged
+- The builder still hardcodes `en-IN`; no non-English route tree is generated. All seven non-English locales remain deliberately unpublished.
+- The 202-key locale bundles cover only the previously recorded homepage/About/Founder & Team/product catalogue subset. Product detail pages still contain English copy and metadata.
+- Careers generator, Careers browser messages, Global Operations generator and source data, remaining FAQ routes, Contact and other generic routes, legal copy, standalone `404.html`, `docs/index.html`, `llms.txt` and `llms-full.txt` remain to be extracted and translated.
+- Shared template still hardcodes `lang="en-IN"`; language selector, locale-aware links, locale route writing, reciprocal hreflang, x-default, self-canonicals and localized sitemap generation are not implemented.
+- Urdu RTL is not implemented in CSS; the current stylesheet has no RTL-specific rules or self-hosted Urdu/Hindi/Telugu fonts.
+- The current checks do not yet prove all visible text is translated, do not cover the full 56-route set in seven locales, and do not provide responsive browser screenshots across all requested viewport sizes.
+- Careers contract-preservation and mocked submission tests, complete SEO/JSON-LD validators, internal-link validation, and native-language review remain outstanding.
+
+The current implementation is still a partial extraction milestone, not a production-ready multilingual site. Keep PR #19 draft. Do not merge, mark ready, or deploy.
