@@ -218,3 +218,7 @@ Recheck Search Console's sitemap and URL Inspection reports periodically. The lo
 - The supplied Open Graph PNG is **248,425 bytes** and is copied byte-for-byte as requested. It is intentionally exempt from the 150 KB optimization budget because recompressing it would violate the requirement to publish the supplied file unchanged.
 - SVGO reduced the supplied mark SVG to **165,262 bytes**, still above the 40 KB publishing threshold. The optimized mark SVG is therefore not shipped. The traced full-logo SVG is also not used on the website.
 - The original supplied files remain under `source-assets/` for provenance; the Pages artifact excludes that directory.
+
+## Localization
+
+The locale registry and translation runtime live in `scripts/i18n.mjs`; locale source bundles live in `data/i18n/`. English (`en-IN`) remains the default and keeps the existing public URLs. The registry reserves `pt-BR`, `es`, `fr`, `de`, `ur`, `hi` and `te`, but a non-English locale must remain unpublished until its complete translation bundle and route set pass the completeness checks. Missing translation keys are errors; the runtime does not fall back to English. Run `npm run test:i18n` to test locale lookup, route parsing and strict key handling. Localized generated HTML is intended to be produced by the Pages build and must not be committed as source.
