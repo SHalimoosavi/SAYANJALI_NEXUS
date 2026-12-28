@@ -108,7 +108,10 @@ Hardcoded English outside `data/` is extensive, not limited to shared navigation
 ### Remaining
 - [x] Run fresh-main and feature-branch builds in GitHub Actions; both succeeded, branch built 56 HTML pages, and existing validators passed.
 - [x] Compare generated English output with main: `english-diff.txt` contained 0 lines (no generated HTML, sitemap or LLM text differences in the baseline comparison).
-- [ ] Implement locale registry, shared translation lookup and strict missing-key validation.
+- [x] Add `scripts/i18n.mjs` with an explicit eight-locale registry, strict translation lookup, route-locale parsing, unpublished-locale guard and translation-key parity check.
+- [x] Add `data/i18n/en-IN.json` as the initial English locale source for shared navigation, footer labels and shell UI strings; wire those shared builder labels to strict key lookup.
+- [x] Add `scripts/test-i18n.mjs`, `npm run test:i18n` and run the locale test command in `i18n-build.yml`.
+- [ ] Expand locale data to every visible string and integrate locale selection into every generator.
 - [ ] Commit milestone 1 only after baseline comparison and checks can be executed.
 
 ## Test evidence
@@ -117,3 +120,14 @@ Hardcoded English outside `data/` is extensive, not limited to shared navigation
 - English baseline comparison: 0 diff lines. This means generated HTML, sitemap and LLM text matched main for files enumerated from the baseline tree; the workflow currently does not detect branch-only extra files and uses `|| true`, so the comparison is informative rather than a failing gate.
 - Browser tests for localized routes, all-locale screenshots, hreflang, RTL, mocked Careers submission and localized form behavior have not been implemented or run.
 - The connector can write repository files but this session has no shell/Node runtime. GitHub Actions is the available execution environment; code changes must be designed and verified through Actions.
+
+
+## Current implementation checkpoint — 28 December 2026
+
+- Draft PR: [#19](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/pull/19), base `main`, head `feat/multilingual-website`. It remains draft and is not merge-ready.
+- Runtime, English bundle, test script, package command, workflow test step and README update have been pushed. The current implementation only localizes shared navigation/footer/shell labels; it does not yet extract all page prose, Careers, Global Operations, metadata, JSON-LD or 404 copy.
+- All seven non-English locale registry entries remain unpublished. No non-English locale bundles or generated route trees exist yet.
+- The latest i18n workflow and both PR workflows are running on the current branch head; inspect the run links on the PR before treating these commits as validated.
+- Static Pages workflow inspection: `.github/workflows/static.yml` runs `npm ci`, `npm run images:process`, `node scripts/build.mjs`, then the founder/director/brand/sitemap/site validators, stages the built repository into `_site`, validates team assets and uploads `_site` to Pages. It triggers on pushes to `main` or manual dispatch only. Therefore the Pages workflow will publish generated locale routes after merge only once the shared builder actually generates those routes; it does not publish this feature branch.
+- No changes have been made to `validate.yml` or `static.yml`.
+- Automatic validate workflow artwork commits must be checked against the PR head after each PR run.
