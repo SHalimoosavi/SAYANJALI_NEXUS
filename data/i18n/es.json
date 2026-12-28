@@ -126,7 +126,7 @@
     "product.syj-aegis.description": "Una herramienta local de análisis estático para revisar riesgos de seguridad y gobernanza de agentes de IA.",
     "product.syj-edgemind.description": "Una línea de desarrollo de runtime de IA privado y sin conexión para dispositivos con poca memoria, mediante modelos GGUF cuantizados e inferencia por CPU.",
     "product.syj-llm.description": "Un runtime LLM C++ con prioridad sin conexión, basado en llama.cpp y GGUF, con registro local de modelos y ejecución consciente de la memoria.",
-    "product.syj-deploy.description": "Un panel de despliegue autohospedado basado en Git para clonar, compilar, ejecutar y supervisar proyectos de aplicaciones.",
+    "product.syj-deploy.description": "Un panel de despliegue autogestionado basado en Git para clonar, compilar, ejecutar y supervisar proyectos de aplicaciones.",
     "product.syj-launchpad.description": "Una base open source y autohospedada de launchpad Web3 para ventas multichain, autenticación de wallets, vesting y reclamaciones.",
     "product.syj-hcm.description": "Una plataforma multiinquilino de gestión de capital humano y seguimiento de candidatos para procesos de empleados y contratación.",
     "product.devxchange.description": "Un proyecto de marketplace para desarrolladores de software, SaaS, aplicaciones y proyectos de IA, con flujos de verificación y licencias.",
@@ -346,6 +346,15 @@
     "careers.careers": "Empleo",
     "careers.skip": "Saltar al contenido",
     "careers.toggleNav": "Alternar navegación",
-    "careers.primaryNav": "Navegación principal"
+    "careers.primaryNav": "Navegación principal",
+    "product.syj-deploy.features.0": "Clonación de repositorios Git",
+    "product.syj-deploy.features.1": "Flujos de compilación y ejecución para tipos de proyectos compatibles",
+    "product.syj-deploy.features.2": "Registros en directo e historial de despliegues",
+    "product.syj-deploy.features.3": "Gestión de variables de entorno",
+    "product.syj-deploy.features.4": "Panel web para operar el servicio de forma autogestionada",
+    "product.syj-deploy.architecture": "Los metadatos del repositorio describen una aplicación Node.js con Express, gestión de sesiones, Socket.IO y operaciones Git.",
+    "product.syj-deploy.tests": "Los metadatos del repositorio muestran una ejecución de GitHub Actions; aquí no se indica el número de pruebas.",
+    "product.syj-deploy.limitations": "Un servicio de despliegue autogestionado requiere que el operador proteja el host, los secretos, el acceso a la red y el entorno de compilación.",
+    "product.syj-deploy.metaDescription": "SYJ Deploy es un panel beta de despliegue autogestionado creado con Node.js y Express para clonar repositorios Git, ejecutar compilaciones, consultar registros y revisar el historial."
   }
 }
