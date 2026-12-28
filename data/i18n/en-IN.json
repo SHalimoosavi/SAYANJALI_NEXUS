@@ -355,6 +355,15 @@
     "product.syj-deploy.architecture": "The repository metadata describes a Node.js application with Express, session handling, Socket.IO and Git operations.",
     "product.syj-deploy.tests": "A GitHub Actions run was found in the repository metadata; test count not stated here.",
     "product.syj-deploy.limitations": "A self-hosted deployment service requires the operator to secure the host, secrets, network access and build environment.",
-    "product.syj-deploy.metaDescription": "SYJ Deploy is a beta self-hosted deployment dashboard built with Node.js and Express for Git cloning, build runs, logs and deployment history."
+    "product.syj-deploy.metaDescription": "SYJ Deploy is a beta self-hosted deployment dashboard built with Node.js and Express for Git cloning, build runs, logs and deployment history.",
+    "product.syj-launchpad.features.0": "Multi-chain launchpad foundation",
+    "product.syj-launchpad.features.1": "Wallet authentication",
+    "product.syj-launchpad.features.2": "Vesting and claim workflows",
+    "product.syj-launchpad.features.3": "FastAPI backend",
+    "product.syj-launchpad.features.4": "Next.js frontend",
+    "product.syj-launchpad.architecture": "The repository describes a FastAPI backend, Next.js frontend, PostgreSQL persistence and Solidity contracts.",
+    "product.syj-launchpad.tests": "A GitHub Actions workflow run was found; no independently rerun test result is claimed here.",
+    "product.syj-launchpad.limitations": "Repository metadata shows active development; deployed sale contracts and production operations are not asserted.",
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad is a prototype Web3 launchpad foundation built with FastAPI, Next.js, PostgreSQL and Solidity for wallet and vesting workflows."
   }
 }
