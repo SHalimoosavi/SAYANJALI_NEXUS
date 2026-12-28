@@ -92,7 +92,8 @@ function productCard(p){return card(p.name,tr("product."+p.slug+".description"),
 function productPage(p){
  const path="/products/"+p.slug+"/";
  const category=({"Enterprise SaaS":"SaaS","Blockchain & Web3":"blockchain","Trade & Compliance":"compliance","Cybersecurity & OSINT":"security","AI & LLM Infrastructure":"AI runtime","Artificial Intelligence":"AI software","Developer Tools & Open Source":"developer tool","Industrial & Logistics Technology":"industrial software","Real Estate & Smart Infrastructure":"property software","Logistics & Transportation":"logistics software","E-Commerce":"marketplace software"})[p.vertical]||"software";
- const productKey="product."+p.slug+".";\n const desc=tr(productKey+"metaDescription");
+ const productKey="product."+p.slug+".";
+ const desc=tr(productKey+"metaDescription");
  const title=(p.name+" | "+category+" | SAYANJALI NEXUS").length<=60?(p.name+" | "+category+" | SAYANJALI NEXUS"):(p.name+" | "+category).slice(0,60);
  const items=[
   [tr("productDetail.vertical"),esc(p.vertical)],
