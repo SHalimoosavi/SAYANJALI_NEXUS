@@ -178,6 +178,21 @@
     "team.hyder-ali-khan.title": "సహ-వ్యవస్థాపకుడు, ఎగ్జిక్యూటివ్ డైరెక్టర్ మరియు CEO",
     "team.hyder-ali-khan.alt": "Hyder Ali Khan చిత్రం, సహ-వ్యవస్థాపకుడు, ఎగ్జిక్యూటివ్ డైరెక్టర్ మరియు CEO",
     "team.shabber-ali-khan.title": "డైరెక్టర్ మరియు ట్రెజరర్",
-    "team.shabber-ali-khan.alt": "Shabber Ali Khan చిత్రం, డైరెక్టర్ మరియు ట్రెజరర్"
+    "team.shabber-ali-khan.alt": "Shabber Ali Khan చిత్రం, డైరెక్టర్ మరియు ట్రెజరర్",
+    "faq.leadership.location.question": "SAYANJALI NEXUS PRIVATE LIMITED ఎక్కడ ఉంది?",
+    "faq.leadership.location.answer": "ఈ సంస్థ ప్రధాన కార్యాలయం భారతదేశంలోని తెలంగాణ రాష్ట్రం, హైదరాబాద్‌లో ఉంది.",
+    "faq.leadership.hyder.question": "Hyder Ali Khan ఎవరు?",
+    "faq.leadership.hyder.answer": "Hyder Ali Khan SAYANJALI NEXUS PRIVATE LIMITED సహ-వ్యవస్థాపకుడు, ఎగ్జిక్యూటివ్ డైరెక్టర్ మరియు CEO. ఆయన ఆపరేషన్స్, మానవ వనరులు, నిధుల సమీకరణ, మార్కెటింగ్ వ్యూహం మరియు వ్యాపార వృద్ధికి నాయకత్వం వహిస్తూ, విభాగాల అంతటా విస్తరణ మరియు గ్లోబల్ భాగస్వామ్యాలను ముందుకు తీసుకెళ్తారు.",
+    "faq.leadership.ceo.question": "SAYANJALI NEXUS CEO ఎవరు?",
+    "faq.leadership.ceo.answer": "Hyder Ali Khan SAYANJALI NEXUS PRIVATE LIMITED సహ-వ్యవస్థాపకుడు, ఎగ్జిక్యూటివ్ డైరెక్టర్ మరియు CEO.",
+    "faq.leadership.founder.question": "SAYANJALI NEXUS‌ను ఎవరు స్థాపించారు?",
+    "faq.leadership.founder.answer": "SAYANJALI NEXUS‌ను Syed Ali Hasan Moosavi, వ్యవస్థాపకుడు మరియు మేనేజింగ్ డైరెక్టర్, మరియు Hyder Ali Khan, సహ-వ్యవస్థాపకుడు, ఎగ్జిక్యూటివ్ డైరెక్టర్ మరియు CEO స్థాపించారు.",
+    "status.Beta": "బీటా",
+    "status.Testnet-stage": "టెస్ట్‌నెట్ దశ",
+    "status.Experimental": "ప్రయోగాత్మక",
+    "status.Prototype": "ప్రోటోటైప్",
+    "status.Planned": "ప్రణాళికలో ఉంది",
+    "status.Active": "సక్రియం",
+    "status.Early work": "ప్రారంభ దశ పని"
   }
 }
