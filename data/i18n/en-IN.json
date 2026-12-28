@@ -158,6 +158,20 @@
     "meta.products.description": "Explore AI software, enterprise SaaS, security, compliance, developer tools and blockchain projects with clear maturity labels for each stage.",
     "meta.team.title": "Founder & Team | SAYANJALI NEXUS",
     "meta.team.description": "Meet the founder and directors of SAYANJALI NEXUS PRIVATE LIMITED, with their leadership roles and contributions to the Hyderabad technology company.",
-    "page.home.buildPublic": "Built in public. Shipped honestly."
+    "page.home.buildPublic": "Built in public. Shipped honestly.",
+    "page.home.fact.verticals": "Verticals",
+    "page.home.fact.repositories": "Public non-fork repositories",
+    "page.home.fact.products": "Product pages",
+    "page.home.fact.verification": "Verification",
+    "page.home.fact.asOf": "as of 17 November 2026",
+    "page.home.link.about": "About",
+    "page.home.link.careers": "Careers",
+    "page.home.link.openSource": "Open Source",
+    "page.home.link.docs": "Documentation",
+    "page.home.link.engineering": "Engineering",
+    "page.home.link.roadmap": "Roadmap",
+    "page.home.link.faq": "FAQ",
+    "page.home.link.press": "Press",
+    "page.home.link.security": "Security"
   }
 }
