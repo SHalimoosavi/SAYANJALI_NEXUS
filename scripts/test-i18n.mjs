@@ -11,6 +11,7 @@ const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"
 const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
 const founder=JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"utf8"));
 const faqs=JSON.parse(fs.readFileSync(path.join(root,"data/faq.json"),"utf8"));
+const statusLabels=["Beta","Testnet-stage","Experimental","Prototype","Planned","Active","Early work"];
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
 assert.equal(english.direction,"ltr");
 assert.equal(translate(english,"nav.products"),"Products");
@@ -24,6 +25,12 @@ for(const person of team.people) {
 }
 assert.equal(translate(english,"team.syed-ali-hasan-moosavi.text"),founder.bio,"Founder profile source mismatch");
 const leadershipFaqs={location:"Where is SAYANJALI NEXUS PRIVATE LIMITED located?",hyder:"Who is Hyder Ali Khan?",ceo:"Who is the CEO of SAYANJALI NEXUS?",founder:"Who founded SAYANJALI NEXUS?"};
+for(let index=0;index<4;index++){
+  const source=faqs[index];
+  assert.equal(translate(english,"faq.home."+index+".question"),source.question,"Homepage FAQ question source mismatch: "+index);
+  assert.equal(translate(english,"faq.home."+index+".answer"),source.answer,"Homepage FAQ answer source mismatch: "+index);
+}
+for(const status of statusLabels) assert.equal(translate(english,"status."+status),status,"English maturity label mismatch: "+status);
 for(const [id,question] of Object.entries(leadershipFaqs)){
   const source=faqs.find(item=>item.question===question);
   assert.ok(source,"Leadership FAQ source missing: "+id);
@@ -56,6 +63,11 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
     for(const product of products) assert.notEqual(translate(bundle,"product."+product.slug+".description"),translate(english,"product."+product.slug+".description"),"Untranslated product description: "+locale+"/"+product.slug);
+    for(let index=0;index<4;index++) {
+      assert.notEqual(translate(bundle,"faq.home."+index+".question"),translate(english,"faq.home."+index+".question"),"Untranslated homepage FAQ: "+locale+"/"+index);
+      assert.notEqual(translate(bundle,"faq.home."+index+".answer"),translate(english,"faq.home."+index+".answer"),"Untranslated homepage FAQ answer: "+locale+"/"+index);
+    }
+    for(const status of statusLabels) assert.notEqual(translate(bundle,"status."+status),translate(english,"status."+status),"Untranslated status label: "+locale+"/"+status);
     for(const person of team.people) {
       if(person.text) assert.notEqual(translate(bundle,"team."+person.id+".text"),translate(english,"team."+person.id+".text"),"Untranslated team text: "+locale+"/"+person.id);
       assert.notEqual(translate(bundle,"team."+person.id+".title"),translate(english,"team."+person.id+".title"),"Untranslated team title: "+locale+"/"+person.id);
