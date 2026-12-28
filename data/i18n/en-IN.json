@@ -346,6 +346,15 @@
     "careers.careers": "Careers",
     "careers.skip": "Skip to content",
     "careers.toggleNav": "Toggle navigation",
-    "careers.primaryNav": "Primary navigation"
+    "careers.primaryNav": "Primary navigation",
+    "product.syj-deploy.features.0": "Git repository cloning",
+    "product.syj-deploy.features.1": "Build and run workflows for supported project types",
+    "product.syj-deploy.features.2": "Live logs and deployment history",
+    "product.syj-deploy.features.3": "Environment-variable management",
+    "product.syj-deploy.features.4": "Web dashboard for self-hosted operation",
+    "product.syj-deploy.architecture": "The repository metadata describes a Node.js application with Express, session handling, Socket.IO and Git operations.",
+    "product.syj-deploy.tests": "A GitHub Actions run was found in the repository metadata; test count not stated here.",
+    "product.syj-deploy.limitations": "A self-hosted deployment service requires the operator to secure the host, secrets, network access and build environment.",
+    "product.syj-deploy.metaDescription": "SYJ Deploy is a beta self-hosted deployment dashboard built with Node.js and Express for Git cloning, build runs, logs and deployment history."
   }
 }
