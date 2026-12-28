@@ -306,11 +306,11 @@ The current implementation is still a partial extraction milestone, not a produc
 ## Product detail translation milestone — 29 December 2026
 
 - Corrected the i18n source-reference test so dynamic FAQ key prefixes are not treated as literal keys.
-- Product-specific content is now translated and source-parity tested for eight of the 26 product records: NexusIntel AI, SAYANJALI BLOCKCHAIN, SYJ OpenTrade Logic, SYJ Aegis, SYJ EdgeMind, SYJ LLM, SYJ Deploy and SYJ LaunchPad.
+- Product-specific content is now translated and source-parity tested for eleven of the 26 product records: NexusIntel AI, SAYANJALI BLOCKCHAIN, SYJ OpenTrade Logic, SYJ Aegis, SYJ EdgeMind, SYJ LLM, SYJ Deploy, SYJ LaunchPad, SYJ HCM, DevXchange and SYJ Video Forge.
 - For these eight products, the localized fields cover descriptions, feature lists, architecture, evidence/test notes, limitations and metadata. Product names, repository identifiers, stack names and commands remain unchanged.
-- SYJ Deploy and SYJ LaunchPad were added to the product-content coverage test across all seven target locales.
+- SYJ Deploy, SYJ LaunchPad, SYJ HCM, DevXchange and SYJ Video Forge were added to the product-content coverage test across all seven target locales.
 - Product-detail FAQs now use each product's translated description and limitations, show the translated maturity status with the shared status qualification, and retain translated setup guidance. FAQ question text is localized in all eight bundles.
-- The common product-detail maturity/status explanation and FAQ interface are translated across all seven target locales. Remaining 18 product records still require their product-specific content keys and translations.
+- The common product-detail maturity/status explanation and FAQ interface are translated across all seven target locales. Remaining 15 product records still require their product-specific content keys and translations.
 - All translations remain machine-drafted and require native-language review. No localized routes have been generated or published.
 - CI evidence at this checkpoint: latest i18n build/check run [52391166023](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52391166023) was queued when checked. Earlier queued runs exist from the rapid per-locale content commits; no green result is claimed for this checkpoint.
-- Current branch head at this checkpoint: `0a207777ae57ba3cc37985c442c4084c47f07fa9`. PR #19 remains draft, open and unmerged.
+- Current branch head at this checkpoint: `58d93e83851ef45d5ff9f3f3307df977e8c71f23`. PR #19 remains draft, open and unmerged.
