@@ -1,15 +1,16 @@
 # Multilingual website implementation progress
 
-Last verified source branch: `main`
-Last verified source commit: `c132a35dfca52e695a270b402e91cf1f3374ad92`
+Last verified source branch: `feat/multilingual-website`
+Last verified source commit: `eb71db5f94e5fa875224f200e8afdc7a02ccfe9c`
+Latest i18n workflow: [run #1](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52355337027) — **success** (28 December 2026).
 Working branch: `feat/multilingual-website`
 
 ## Scope and release order
 
 - Stage 1: Brazilian Portuguese (`pt-BR`), Spanish (`es`), French (`fr`), German (`de`).
-- Stage 2 (approved, but sequenced after Stage 1): Urdu (`ur`), Hindi (`hi`), Telugu (`te`) on separate branch `feat/multilingual-stage-2`.
+- Consolidated release scope (supersedes the earlier staged sequence): Portuguese (`pt-BR`), Spanish (`es`), French (`fr`), German (`de`), Urdu (`ur`), Hindi (`hi`) and Telugu (`te`) on this same branch and one PR.
 - English (`en-IN`) remains the default and all existing English URLs must remain unchanged.
-- Stage 1 branch must be completed and reviewed before Stage 2 begins. Do not merge or deploy from this work.
+- All seven locales must be complete before the single PR is marked ready. Do not merge or deploy from this work.
 
 ## Verified baseline
 
@@ -105,11 +106,14 @@ Hardcoded English outside `data/` is extensive, not limited to shared navigation
 - [x] Audited workflow branch triggers, PR triggers, permissions and generated-asset auto-commit behavior.
 
 ### Remaining
-- [ ] Create and run a fresh-main build baseline in a local execution environment.
-- [ ] Implement milestone 1 localization layer and English output comparison.
+- [x] Run fresh-main and feature-branch builds in GitHub Actions; both succeeded, branch built 56 HTML pages, and existing validators passed.
+- [x] Compare generated English output with main: `english-diff.txt` contained 0 lines (no generated HTML, sitemap or LLM text differences in the baseline comparison).
+- [ ] Implement locale registry, shared translation lookup and strict missing-key validation.
 - [ ] Commit milestone 1 only after baseline comparison and checks can be executed.
 
 ## Test evidence
 
-- Not run in this session: `npm ci`, `npm run images:process`, `node scripts/build.mjs`, baseline output comparison, existing validation scripts, browser checks.
-- Reason: the available container cannot resolve github.com, and the GitHub connector provides repository read/write operations but no shell/Node execution environment. Do not interpret CI or historical green runs as tests of this branch.
+- GitHub Actions run #1 on `eb71db5f94e5fa875224f200e8afdc7a02ccfe9c`: `npm ci`, image processing, `node scripts/build.mjs` on main and branch, founder/director/brand/sitemap/site/team validators all passed. Branch output: 56 HTML pages.
+- English baseline comparison: 0 diff lines. This means generated HTML, sitemap and LLM text matched main for files enumerated from the baseline tree; the workflow currently does not detect branch-only extra files and uses `|| true`, so the comparison is informative rather than a failing gate.
+- Browser tests for localized routes, all-locale screenshots, hreflang, RTL, mocked Careers submission and localized form behavior have not been implemented or run.
+- The connector can write repository files but this session has no shell/Node runtime. GitHub Actions is the available execution environment; code changes must be designed and verified through Actions.
