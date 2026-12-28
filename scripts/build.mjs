@@ -98,7 +98,7 @@ function productPage(p){
  const title=(p.name+" | "+category+" | SAYANJALI NEXUS").length<=60?(p.name+" | "+category+" | SAYANJALI NEXUS"):(p.name+" | "+category).slice(0,60);
  const items=[
   [tr("productDetail.vertical"),esc(p.vertical)],
-  [tr("productDetail.status"),'<span class="badge">'+esc(p.status)+'</span> — '+esc(p.statusReason||"Status reflects repository maturity; customer production use is not asserted.")],
+  [tr("productDetail.status"),'<span class="badge">'+tr("status."+p.status)+'</span> — '+esc(tr("productDetail.statusExplanation"))],
   [tr("productDetail.primaryStack"),esc(p.stack.join(", "))],
   ...(p.platforms?[[tr("productDetail.platforms"),esc(p.platforms.join(", "))]]:[]),
   ...(p.license?[[tr("productDetail.license"),esc(p.license)]]:[]),
@@ -110,11 +110,11 @@ function productPage(p){
   [tr("productDetail.verified"),tr("productDetail.verified")]
  ];
  const faq=p.faq||[
-  {question:"Where is the source code?",answer:"The public repository is linked in Facts at a glance."},
-  {question:"What is the current status?",answer:p.statusReason||"The maturity label reflects repository evidence, not confirmed customer deployment."},
-  {question:"Where are setup instructions?",answer:"Use the README and documentation files in the linked repository for the current setup commands."}
+  {question:tr("productDetail.faqSourceQuestion"),answer:tr("productDetail.faqSourceAnswer")},
+  {question:tr("productDetail.faqStatusQuestion"),answer:tr("productDetail.faqStatusAnswer")},
+  {question:tr("productDetail.faqSetupQuestion"),answer:tr("productDetail.faqSetupAnswer")}
  ];
- let body=hero(tr("productDetail.status")+" / "+tr("status."+p.status),esc(p.name),productText("description"),'<div class="actions">'+a("View repository","https://github.com/SHalimoosavi/"+p.repo,"button")+' '+a("Careers","/careers/","button secondary")+a(tr("page.home.cta.contact"),"/contact/","button secondary")+'</div>');
+ let body=hero(tr("productDetail.status")+" / "+tr("status."+p.status),esc(p.name),productText("description"),'<div class="actions">'+a(tr("productDetail.viewRepository"),"https://github.com/SHalimoosavi/"+p.repo,"button")+' '+a(tr("productDetail.careersLink"),"/careers/","button secondary")+a(tr("page.home.cta.contact"),"/contact/","button secondary")+'</div>');
  body+=factsSection(items);
  body+=section(tr("productDetail.whatItDoes"),'<ul class="list">'+p.features.map((x,index)=>'<li>'+esc(productText("features",index))+'</li>').join("")+'</ul>');
  body+=section(tr("productDetail.architecture"),'<p>'+esc(productText("architecture"))+'</p>',true);
