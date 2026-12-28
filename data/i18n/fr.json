@@ -145,6 +145,10 @@
     "product.syj-os.description": "Un prototype de simulateur d’appareil virtuel dans le navigateur pour explorer des concepts d’interface système et de produit.",
     "product.syj-canvasforge.description": "Un éditeur PDF, image et document dans le navigateur qui traite les fichiers côté client.",
     "product.syj-property-sync.description": "Une preuve de concept de synchronisation d’annonces immobilières illustrant la validation, la normalisation et la détection des doublons.",
-    "product.syj-logistics-fabric.description": "Un nœud de référence auto-hébergeable pour partager des événements d’expédition signés entre systèmes logistiques exploités indépendamment."
+    "product.syj-logistics-fabric.description": "Un nœud de référence auto-hébergeable pour partager des événements d’expédition signés entre systèmes logistiques exploités indépendamment.",
+    "team.syed-ali-hasan-moosavi.text": "Intervient dans le développement de produits d’IA, l’infrastructure blockchain, les logiciels d’entreprise, la cybersécurité et l’automatisation.",
+    "team.hyder-ali-khan.text": "Dirige les opérations, les ressources humaines, le financement, la stratégie marketing et la croissance de l’entreprise, et pilote l’expansion ainsi que les partenariats internationaux entre les différents pôles.",
+    "team.ausaja-abbas.text": "Orientation stratégique et leadership organisationnel. Contribue à la vision à long terme et à l’excellence opérationnelle de l’entreprise.",
+    "team.shabber-ali-khan.text": "Supervise la trésorerie et la gestion financière de l’entreprise en qualité de directeur et trésorier."
   }
 }
