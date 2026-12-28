@@ -42,6 +42,19 @@
     "common.language": "Idioma",
     "common.pageNotFound": "Não foi possível encontrar esta página.",
     "common.goHome": "Ir para a página inicial",
-    "common.browseProducts": "Explorar produtos"
+    "common.browseProducts": "Explorar produtos",
+    "content.site.heroLine": "Uma empresa orientada por tecnologia que desenvolve produtos de IA, uma blockchain independente de Camada 1 e software empresarial — projetados internamente e lançados publicamente.",
+    "content.site.about": "A SAYANJALI NEXUS PRIVATE LIMITED é uma empresa orientada por tecnologia que atua em Inteligência Artificial, Blockchain, Software Empresarial e Infraestrutura para Desenvolvedores — com agricultura, logística e iniciativas comunitárias em seu planejamento de longo prazo.",
+    "content.site.philosophy": "Fundamentada na filosofia de “The Giver” — uma empresa que não se limita a construir negócios, mas busca construir um mundo melhor.",
+    "content.site.founderQuote": "A tecnologia não deve apenas gerar riqueza. Deve gerar impacto, oportunidades e um futuro melhor para a humanidade.",
+    "content.site.footerQuote": "O futuro pertence a quem constrói ecossistemas, não apenas empresas.",
+    "content.site.vision": "Tornar-se um ecossistema de inovação respeitado globalmente, que transforme setores por meio da tecnologia, sustentabilidade, saúde, agricultura e impacto público.",
+    "content.site.mission.0": "Criar ecossistemas tecnológicos escaláveis que atendam milhões de pessoas",
+    "content.site.mission.1": "Fortalecer comunidades por meio de iniciativas de bem-estar direcionadas",
+    "content.site.mission.2": "Transformar digitalmente setores tradicionais em grande escala",
+    "content.site.mission.3": "Criar infraestrutura sustentável e ética",
+    "content.site.mission.4": "Impulsionar a inovação com valor social de longo prazo.",
+    "content.site.ventures": "Apoiar empreendimentos conectados — ACE Livestock Farms, Al Falah Tahari Hotel & Tandoori Chai e ZAINAB NEXUS — com documentação e ferramentas digitais.",
+    "content.site.footer": "Construir ecossistemas que fortaleçam a humanidade por meio da tecnologia, sustentabilidade, saúde, agricultura e inovação."
   }
 }
