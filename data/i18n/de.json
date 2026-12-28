@@ -126,7 +126,7 @@
     "product.syj-aegis.description": "Ein lokales Static-Analysis-Tool zur Prüfung von Sicherheits- und Governance-Risiken von KI-Agenten.",
     "product.syj-edgemind.description": "Eine private Offline-KI-Runtime-Ausrichtung für Geräte mit wenig Arbeitsspeicher, mit quantisierten GGUF-Modellen und CPU-Inferenz.",
     "product.syj-llm.description": "Eine Offline-first-C++-LLM-Runtime auf Basis von llama.cpp und GGUF mit lokalem Modellregister und speicherbewusster Ausführung.",
-    "product.syj-deploy.description": "Ein selbst gehostetes, Git-basiertes Deployment-Dashboard zum Klonen, Bauen, Ausführen und Überwachen von Anwendungsprojekten.",
+    "product.syj-deploy.description": "Ein selbst gehostetes, Git-basiertes Bereitstellungs-Dashboard zum Klonen, Erstellen, Ausführen und Überwachen von Anwendungsprojekten.",
     "product.syj-launchpad.description": "Eine Open-Source- und selbst gehostete Web3-Launchpad-Grundlage für Multi-Chain-Verkäufe, Wallet-Authentifizierung, Vesting und Claims.",
     "product.syj-hcm.description": "Eine mandantenfähige Human-Capital-Management- und Bewerbermanagement-Plattform für Personal- und Recruiting-Prozesse.",
     "product.devxchange.description": "Ein entwicklerorientiertes Marketplace-Projekt für Software, SaaS, Anwendungen und KI-Projekte mit Verifizierungs- und Lizenzierungsabläufen.",
@@ -346,6 +346,15 @@
     "careers.careers": "Karriere",
     "careers.skip": "Zum Inhalt springen",
     "careers.toggleNav": "Navigation umschalten",
-    "careers.primaryNav": "Hauptnavigation"
+    "careers.primaryNav": "Hauptnavigation",
+    "product.syj-deploy.features.0": "Klonen von Git-Repositories",
+    "product.syj-deploy.features.1": "Build- und Ausführungsabläufe für unterstützte Projekttypen",
+    "product.syj-deploy.features.2": "Live-Protokolle und Bereitstellungsverlauf",
+    "product.syj-deploy.features.3": "Verwaltung von Umgebungsvariablen",
+    "product.syj-deploy.features.4": "Web-Dashboard für den selbst gehosteten Betrieb",
+    "product.syj-deploy.architecture": "Die Repository-Metadaten beschreiben eine Node.js-Anwendung mit Express, Sitzungsverwaltung, Socket.IO und Git-Operationen.",
+    "product.syj-deploy.tests": "In den Repository-Metadaten wurde ein GitHub-Actions-Lauf gefunden; eine Testanzahl wird hier nicht angegeben.",
+    "product.syj-deploy.limitations": "Bei einem selbst gehosteten Bereitstellungsdienst muss der Betreiber Host, Geheimnisse, Netzwerkzugriff und Build-Umgebung absichern.",
+    "product.syj-deploy.metaDescription": "SYJ Deploy ist ein Beta-Dashboard für selbst gehostete Bereitstellungen mit Node.js und Express für Git-Klonvorgänge, Builds, Protokolle und Verlauf."
   }
 }
