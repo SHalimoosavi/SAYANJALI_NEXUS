@@ -145,6 +145,10 @@
     "product.syj-os.description": "system interface और product concepts तलाशने के लिए browser-based virtual-device simulator prototype।",
     "product.syj-canvasforge.description": "browser-based PDF, image और document editor जो फ़ाइलों को client side पर process करता है।",
     "product.syj-property-sync.description": "property listing synchronization का proof of concept, जो validation, normalization और duplicate detection दिखाता है।",
-    "product.syj-logistics-fabric.description": "self-hostable reference node जो स्वतंत्र रूप से संचालित logistics systems के बीच signed shipment events साझा करता है।"
+    "product.syj-logistics-fabric.description": "self-hostable reference node जो स्वतंत्र रूप से संचालित logistics systems के बीच signed shipment events साझा करता है।",
+    "team.syed-ali-hasan-moosavi.text": "AI उत्पाद विकास, ब्लॉकचेन इन्फ्रास्ट्रक्चर, एंटरप्राइज़ सॉफ्टवेयर, साइबर सुरक्षा और ऑटोमेशन के क्षेत्रों में कार्य करते हैं।",
+    "team.hyder-ali-khan.text": "संचालन, मानव संसाधन, फंडिंग, मार्केटिंग रणनीति और व्यवसाय वृद्धि का नेतृत्व करते हैं; साथ ही विभिन्न क्षेत्रों में विस्तार और वैश्विक साझेदारियों को आगे बढ़ाते हैं।",
+    "team.ausaja-abbas.text": "रणनीतिक दिशा और संगठनात्मक नेतृत्व। कंपनी के दीर्घकालिक दृष्टिकोण और परिचालन उत्कृष्टता में योगदान देते हैं।",
+    "team.shabber-ali-khan.text": "डायरेक्टर और ट्रेज़रर के रूप में कंपनी के कोष और वित्तीय प्रबंधन की देखरेख करते हैं।"
   }
 }
