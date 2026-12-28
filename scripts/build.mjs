@@ -22,6 +22,17 @@ site.founderQuoteBy=founder.name+", "+founder.title;
 const SITE_URL=site.siteUrl, date=site.verifiedDate;
 const locale=loadLocale(root,"en-IN");
 const tr=(key,values)=>translate(locale,key,values);
+// Localized source content is applied before page rendering. English values are
+// intentionally identical to data/site.json so the existing en-IN output stays stable.
+site.heroLine=tr("content.site.heroLine");
+site.about=tr("content.site.about");
+site.philosophy=tr("content.site.philosophy");
+site.founderQuote=tr("content.site.founderQuote");
+site.footerQuote=tr("content.site.footerQuote");
+site.vision=tr("content.site.vision");
+site.mission=site.mission.map((_,index)=>tr("content.site.mission."+index));
+site.ventures=tr("content.site.ventures");
+site.footer=tr("content.site.footer");
 const pageTemplate=fs.readFileSync(path.join(root,"templates/page.html"),"utf8");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const abs=p=>SITE_URL+p.replace(/^\//,"");
