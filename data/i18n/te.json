@@ -129,7 +129,7 @@
     "product.syj-deploy.description": "అప్లికేషన్ ప్రాజెక్ట్‌లను క్లోన్ చేయడం, బిల్డ్ చేయడం, నడపడం, పర్యవేక్షించడం కోసం Git ఆధారిత స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ డాష్‌బోర్డ్.",
     "product.syj-launchpad.description": "మల్టీ-చైన్ విక్రయాలు, వాలెట్ ధృవీకరణ, వెస్టింగ్ మరియు క్లెయిమ్‌ల కోసం ఓపెన్-సోర్స్ స్వీయ-హోస్టెడ్ Web3 లాంచ్‌ప్యాడ్ పునాది.",
     "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం మల్టీ-టెనెంట్ హ్యూమన్ క్యాపిటల్ మేనేజ్‌మెంట్ మరియు అభ్యర్థుల ట్రాకింగ్ ప్లాట్‌ఫారమ్.",
-    "product.devxchange.description": "software, SaaS, applications మరియు AI projects కోసం developer-focused marketplace; verification మరియు licensing workflowsతో.",
+    "product.devxchange.description": "సాఫ్ట్‌వేర్, SaaS, అప్లికేషన్‌లు మరియు AI ప్రాజెక్ట్‌ల కోసం డెవలపర్-కేంద్రీకృత మార్కెట్‌ప్లేస్ ప్రాజెక్ట్; ధృవీకరణ మరియు లైసెన్సింగ్ వర్క్‌ఫ్లోలు కలిగి ఉంటుంది.",
     "product.syj-video-forge.description": "static frontend, local backend మరియు pluggable inference providers కలిగిన open-source text-to-video మరియు image-to-video application.",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation మరియు distributed energy resource orchestration కోసం industrial edge middleware.",
     "product.syj-talentflow-cli.description": "resume parsing, candidate matching, interview preparation మరియు recruiter communications కోసం recruitment automation CLI.",
@@ -374,6 +374,15 @@
     "product.syj-hcm.architecture": "రిపోజిటరీ Next.js మరియు Drizzle ORM ఉపయోగించే TypeScript అప్లికేషన్; ప్రాజెక్ట్ వివరణలో SQLite పేర్కొనబడింది.",
     "product.syj-hcm.tests": "తాజాగా పొందిన GitHub Actions రన్ విఫలమైంది; పరీక్షల సంఖ్య స్వతంత్రంగా ధృవీకరించబడలేదు.",
     "product.syj-hcm.limitations": "రిపోజిటరీ క్రియాశీల ఇంజినీరింగ్ ప్రాజెక్ట్. మెటాడేటా వాణిజ్య డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ వినియోగాన్ని నిర్ధారించదు.",
-    "product.syj-hcm.metaDescription": "SYJ HCM అనేది ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం TypeScript, Next.js‌తో రూపొందించిన ప్రోటోటైప్ మల్టీ-టెనెంట్ HCM మరియు ATS ప్లాట్‌ఫారమ్."
+    "product.syj-hcm.metaDescription": "SYJ HCM అనేది ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం TypeScript, Next.js‌తో రూపొందించిన ప్రోటోటైప్ మల్టీ-టెనెంట్ HCM మరియు ATS ప్లాట్‌ఫారమ్.",
+    "product.devxchange.features.0": "మార్కెట్‌ప్లేస్ లిస్టింగ్ మోడల్",
+    "product.devxchange.features.1": "సాఫ్ట్‌వేర్ మరియు సోర్స్-కోడ్ ఉత్పత్తుల వర్గాలు",
+    "product.devxchange.features.2": "నమోదైన ధృవీకరణ తనిఖీలు",
+    "product.devxchange.features.3": "లైసెన్స్ మరియు వెర్షన్ భావనలు",
+    "product.devxchange.features.4": "గడువు ముగిసే డౌన్‌లోడ్ భావన",
+    "product.devxchange.architecture": "రిపోజిటరీ Next.js ఫ్రంట్‌ఎండ్, Fastify సర్వీస్ లేయర్, Prisma డేటా యాక్సెస్ మరియు PostgreSQL-ఆధారిత ఆర్కిటెక్చర్‌ను వివరిస్తుంది.",
+    "product.devxchange.tests": "GitHub Actions రన్ కనుగొనబడింది; పరిశీలన సమయంలో ఎటువంటి రిలీజ్ ప్రచురించబడలేదు.",
+    "product.devxchange.limitations": "రిపోజిటరీ ప్రారంభ దశ మార్కెట్‌ప్లేస్ ప్రాజెక్ట్. క్రియాశీల వాణిజ్య మార్కెట్‌ప్లేస్ లేదా పూర్తిస్థాయి చెల్లింపు, డౌన్‌లోడ్ ఆపరేషన్‌లను ప్రకటించడం లేదు.",
+    "product.devxchange.metaDescription": "DevXchange అనేది TypeScript, Next.js, Fastifyతో రూపొందించిన డెవలపర్ మార్కెట్‌ప్లేస్ ప్రోటోటైప్; లిస్టింగ్, ధృవీకరణ, లైసెన్సింగ్ భావనలు ఇందులో ఉన్నాయి."
   }
 }

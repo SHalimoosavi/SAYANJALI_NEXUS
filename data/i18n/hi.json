@@ -129,7 +129,7 @@
     "product.syj-deploy.description": "एप्लिकेशन परियोजनाओं को क्लोन, बिल्ड, चलाने और मॉनिटर करने के लिए Git-आधारित स्व-होस्टेड डिप्लॉयमेंट डैशबोर्ड।",
     "product.syj-launchpad.description": "मल्टी-चेन बिक्री, वॉलेट प्रमाणीकरण, वेस्टिंग और क्लेम के लिए ओपन-सोर्स स्व-होस्टेड Web3 लॉन्चपैड आधार।",
     "product.syj-hcm.description": "कर्मचारी और भर्ती प्रक्रियाओं के लिए मल्टी-टेनेंट मानव पूंजी प्रबंधन और आवेदक ट्रैकिंग प्लेटफ़ॉर्म।",
-    "product.devxchange.description": "software, SaaS, applications और AI projects के लिए developer-केंद्रित marketplace प्रोजेक्ट, जिसमें verification और licensing workflows हैं।",
+    "product.devxchange.description": "सॉफ़्टवेयर, SaaS, एप्लिकेशन और AI परियोजनाओं के लिए डेवलपर-केंद्रित मार्केटप्लेस प्रोजेक्ट, जिसमें सत्यापन और लाइसेंसिंग वर्कफ़्लो हैं।",
     "product.syj-video-forge.description": "static frontend, local backend और pluggable inference providers वाला open-source text-to-video और image-to-video application।",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation और distributed energy resource orchestration के लिए industrial edge middleware।",
     "product.syj-talentflow-cli.description": "resume parsing, candidate matching, interview preparation और recruiter communication के लिए recruitment automation CLI।",
@@ -374,6 +374,15 @@
     "product.syj-hcm.architecture": "रिपॉज़िटरी TypeScript एप्लिकेशन है जो Next.js और Drizzle ORM का उपयोग करती है; प्रोजेक्ट विवरण में SQLite सूचीबद्ध है।",
     "product.syj-hcm.tests": "प्राप्त नवीनतम GitHub Actions रन विफल हुआ; परीक्षणों की संख्या स्वतंत्र रूप से सत्यापित नहीं की गई।",
     "product.syj-hcm.limitations": "रिपॉज़िटरी सक्रिय इंजीनियरिंग परियोजना है। मेटाडेटा व्यावसायिक परिनियोजन या प्रोडक्शन उपयोग स्थापित नहीं करता।",
-    "product.syj-hcm.metaDescription": "SYJ HCM कर्मचारी और भर्ती प्रक्रियाओं के लिए TypeScript और Next.js से बना प्रोटोटाइप मल्टी-टेनेंट HCM और ATS प्लेटफ़ॉर्म है।"
+    "product.syj-hcm.metaDescription": "SYJ HCM कर्मचारी और भर्ती प्रक्रियाओं के लिए TypeScript और Next.js से बना प्रोटोटाइप मल्टी-टेनेंट HCM और ATS प्लेटफ़ॉर्म है।",
+    "product.devxchange.features.0": "मार्केटप्लेस लिस्टिंग मॉडल",
+    "product.devxchange.features.1": "सॉफ़्टवेयर और सोर्स-कोड उत्पाद श्रेणियाँ",
+    "product.devxchange.features.2": "रिकॉर्ड किए गए सत्यापन जाँच",
+    "product.devxchange.features.3": "लाइसेंस और संस्करण संबंधी अवधारणाएँ",
+    "product.devxchange.features.4": "समय-सीमा वाले डाउनलोड की अवधारणा",
+    "product.devxchange.architecture": "रिपॉज़िटरी Next.js फ्रंटएंड, Fastify सर्विस लेयर, Prisma डेटा एक्सेस और PostgreSQL-केंद्रित आर्किटेक्चर का वर्णन करती है।",
+    "product.devxchange.tests": "GitHub Actions का एक रन मिला; निरीक्षण के समय कोई रिलीज़ प्रकाशित नहीं थी।",
+    "product.devxchange.limitations": "रिपॉज़िटरी शुरुआती चरण का मार्केटप्लेस प्रोजेक्ट है। सक्रिय व्यावसायिक मार्केटप्लेस या पूर्ण भुगतान और डाउनलोड संचालन का दावा नहीं है।",
+    "product.devxchange.metaDescription": "DevXchange TypeScript, Next.js और Fastify से बना डेवलपर मार्केटप्लेस प्रोटोटाइप है, जिसमें लिस्टिंग, सत्यापन और लाइसेंसिंग की अवधारणाएँ हैं।"
   }
 }

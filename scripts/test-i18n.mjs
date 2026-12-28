@@ -38,7 +38,7 @@ for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN"
  const bundle=loadLocale(root,locale);
  for(const field of nexusintelFields) assert.notEqual(translate(bundle,"product.nexusintel-ai."+field),translate(english,"product.nexusintel-ai."+field),"Untranslated NexusIntel detail: "+locale+"/"+field);
 }
-const localizedProductSlugs=["sayanjali-blockchain","syj-opentrade-logic","syj-aegis","syj-edgemind","syj-llm","syj-deploy","syj-launchpad","syj-hcm"];
+const localizedProductSlugs=["sayanjali-blockchain","syj-opentrade-logic","syj-aegis","syj-edgemind","syj-llm","syj-deploy","syj-launchpad","syj-hcm","devxchange"];
 for(const slug of localizedProductSlugs){
  const source=products.find(product=>product.slug===slug);
  assert.ok(source,"Localized product source missing: "+slug);

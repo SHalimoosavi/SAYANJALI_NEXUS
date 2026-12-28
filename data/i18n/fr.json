@@ -129,7 +129,7 @@
     "product.syj-deploy.description": "Un tableau de bord de déploiement autohébergé, fondé sur Git, pour cloner, compiler, exécuter et surveiller des projets applicatifs.",
     "product.syj-launchpad.description": "Une base de launchpad Web3 autohébergée et open source pour les ventes multichaînes, l’authentification des portefeuilles, le vesting et les réclamations.",
     "product.syj-hcm.description": "Une plateforme de gestion du capital humain et de suivi des candidatures multi-tenant pour les processus liés aux employés et au recrutement.",
-    "product.devxchange.description": "Un projet de marketplace destiné aux développeurs pour les logiciels, SaaS, applications et projets IA, avec des processus de vérification et de licence.",
+    "product.devxchange.description": "Un projet de marketplace destiné aux développeurs pour les logiciels, SaaS, applications et projets d’IA, avec des flux de vérification et de licences.",
     "product.syj-video-forge.description": "Une application open source de texte-vers-vidéo et d’image-vers-vidéo, avec frontend statique, backend local et fournisseurs d’inférence modulaires.",
     "product.syj-gridsync-os.description": "Middleware industriel edge pour l’ingestion de télémétrie, la validation des contraintes du réseau et l’orchestration des ressources énergétiques distribuées.",
     "product.syj-talentflow-cli.description": "Une CLI d’automatisation du recrutement pour analyser les CV, faire correspondre les candidats, préparer les entretiens et communiquer avec les recruteurs.",
@@ -374,6 +374,15 @@
     "product.syj-hcm.architecture": "Le dépôt est une application TypeScript utilisant Next.js et Drizzle ORM ; SQLite figure dans la description du projet.",
     "product.syj-hcm.tests": "La dernière exécution GitHub Actions récupérée a échoué ; le nombre de tests n’a pas été vérifié indépendamment.",
     "product.syj-hcm.limitations": "Le dépôt correspond à un projet d’ingénierie en cours. Les métadonnées n’établissent ni déploiement commercial ni utilisation en production.",
-    "product.syj-hcm.metaDescription": "SYJ HCM est une plateforme HCM et ATS multi-tenant au stade du prototype, conçue avec TypeScript et Next.js pour les processus RH et de recrutement."
+    "product.syj-hcm.metaDescription": "SYJ HCM est une plateforme HCM et ATS multi-tenant au stade du prototype, conçue avec TypeScript et Next.js pour les processus RH et de recrutement.",
+    "product.devxchange.features.0": "Modèle d’annonces du marketplace",
+    "product.devxchange.features.1": "Catégories de produits logiciels et de code source",
+    "product.devxchange.features.2": "Contrôles de vérification consignés",
+    "product.devxchange.features.3": "Concepts de licence et de gestion des versions",
+    "product.devxchange.features.4": "Concept de téléchargement à expiration",
+    "product.devxchange.architecture": "Le dépôt décrit un frontend Next.js, une couche de services Fastify, un accès aux données via Prisma et une architecture orientée PostgreSQL.",
+    "product.devxchange.tests": "Une exécution GitHub Actions a été trouvée ; aucune version n’était publiée au moment de l’inspection.",
+    "product.devxchange.limitations": "Le dépôt est un projet de marketplace à ses débuts. Aucun marketplace commercial actif ni processus complet de paiement et de téléchargement n’est revendiqué.",
+    "product.devxchange.metaDescription": "DevXchange est un marketplace pour développeurs au stade du prototype, conçu avec TypeScript, Next.js et Fastify, autour des annonces, de la vérification et des licences."
   }
 }

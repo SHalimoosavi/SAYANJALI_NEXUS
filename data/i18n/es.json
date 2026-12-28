@@ -374,6 +374,15 @@
     "product.syj-hcm.architecture": "El repositorio es una aplicación TypeScript con Next.js y Drizzle ORM; SQLite figura en la descripción del proyecto.",
     "product.syj-hcm.tests": "La última ejecución de GitHub Actions recuperada falló; el número de pruebas no se verificó de forma independiente.",
     "product.syj-hcm.limitations": "El repositorio es un proyecto de ingeniería en desarrollo. Los metadatos no acreditan un despliegue comercial ni uso en producción.",
-    "product.syj-hcm.metaDescription": "SYJ HCM es una plataforma HCM y ATS multiinquilino en fase de prototipo, creada con TypeScript y Next.js para procesos de empleados y contratación."
+    "product.syj-hcm.metaDescription": "SYJ HCM es una plataforma HCM y ATS multiinquilino en fase de prototipo, creada con TypeScript y Next.js para procesos de empleados y contratación.",
+    "product.devxchange.features.0": "Modelo de publicaciones del marketplace",
+    "product.devxchange.features.1": "Categorías de productos de software y código fuente",
+    "product.devxchange.features.2": "Comprobaciones de verificación registradas",
+    "product.devxchange.features.3": "Conceptos de licencias y versiones",
+    "product.devxchange.features.4": "Concepto de descarga con caducidad",
+    "product.devxchange.architecture": "El repositorio describe un frontend Next.js, una capa de servicios Fastify, acceso a datos con Prisma y una arquitectura orientada a PostgreSQL.",
+    "product.devxchange.tests": "Se encontró una ejecución de GitHub Actions; no se había publicado ninguna versión en el momento de la inspección.",
+    "product.devxchange.limitations": "El repositorio es un proyecto inicial de marketplace. No se afirma que exista un marketplace comercial activo ni operaciones completas de pago y descarga.",
+    "product.devxchange.metaDescription": "DevXchange es un marketplace para desarrolladores en fase de prototipo, creado con TypeScript, Next.js y Fastify, con conceptos de anuncios, verificación y licencias."
   }
 }
