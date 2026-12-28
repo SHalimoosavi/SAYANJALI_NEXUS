@@ -10,14 +10,26 @@ const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
 const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
 const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
 const founder=JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"utf8"));
+const faqs=JSON.parse(fs.readFileSync(path.join(root,"data/faq.json"),"utf8"));
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
 assert.equal(english.direction,"ltr");
 assert.equal(translate(english,"nav.products"),"Products");
-const referencedKeys=[...builder.matchAll(/tr\\("([^"]+)"/g)].map(match=>match[1]);
+const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]);
 for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"Builder references missing English key: "+key);
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
-for(const person of team.people) if(person.text) assert.equal(translate(english,"team."+person.id+".text"),person.text,"Team profile source mismatch: "+person.id);
+for(const person of team.people) {
+  if(person.text) assert.equal(translate(english,"team."+person.id+".text"),person.text,"Team profile source mismatch: "+person.id);
+  assert.equal(translate(english,"team."+person.id+".title"),person.title,"Team title source mismatch: "+person.id);
+  if(person.source) assert.equal(translate(english,"team."+person.id+".alt"),person.alt,"Team alt source mismatch: "+person.id);
+}
 assert.equal(translate(english,"team.syed-ali-hasan-moosavi.text"),founder.bio,"Founder profile source mismatch");
+const leadershipFaqs={location:"Where is SAYANJALI NEXUS PRIVATE LIMITED located?",hyder:"Who is Hyder Ali Khan?",ceo:"Who is the CEO of SAYANJALI NEXUS?",founder:"Who founded SAYANJALI NEXUS?"};
+for(const [id,question] of Object.entries(leadershipFaqs)){
+  const source=faqs.find(item=>item.question===question);
+  assert.ok(source,"Leadership FAQ source missing: "+id);
+  assert.equal(translate(english,"faq.leadership."+id+".question"),source.question,"FAQ question source mismatch: "+id);
+  assert.equal(translate(english,"faq.leadership."+id+".answer"),source.answer,"FAQ answer source mismatch: "+id);
+}
 for(const [route,key] of Object.entries({"/":"home","/about/":"about","/products/":"products","/founder-team/":"team"})){
   assert.equal(translate(english,"meta."+key+".title"),site.pageMeta[route]?.title||"Founder & Team | SAYANJALI NEXUS","English metadata title mismatch: "+route);
   assert.ok(translate(english,"meta."+key+".description").length>40,"Metadata description too short: "+route);
@@ -43,6 +55,15 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   if(locale!=="en-IN"){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
+    for(const product of products) assert.notEqual(translate(bundle,"product."+product.slug+".description"),translate(english,"product."+product.slug+".description"),"Untranslated product description: "+locale+"/"+product.slug);
+    for(const person of team.people) {
+      if(person.text) assert.notEqual(translate(bundle,"team."+person.id+".text"),translate(english,"team."+person.id+".text"),"Untranslated team text: "+locale+"/"+person.id);
+      assert.notEqual(translate(bundle,"team."+person.id+".title"),translate(english,"team."+person.id+".title"),"Untranslated team title: "+locale+"/"+person.id);
+    }
+    for(const id of Object.keys(leadershipFaqs)) {
+      assert.notEqual(translate(bundle,"faq.leadership."+id+".question"),translate(english,"faq.leadership."+id+".question"),"Untranslated FAQ: "+locale+"/"+id);
+      assert.notEqual(translate(bundle,"faq.leadership."+id+".answer"),translate(english,"faq.leadership."+id+".answer"),"Untranslated FAQ answer: "+locale+"/"+id);
+    }
     assert.equal(config.published,false,"Incomplete locale must remain unpublished: "+locale);
     localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});
   }
