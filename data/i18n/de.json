@@ -42,6 +42,19 @@
     "common.language": "Sprache",
     "common.pageNotFound": "Diese Seite wurde nicht gefunden.",
     "common.goHome": "Zur Startseite",
-    "common.browseProducts": "Produkte ansehen"
+    "common.browseProducts": "Produkte ansehen",
+    "content.site.heroLine": "Ein technologieorientiertes Unternehmen, das KI-Produkte, eine unabhängige Layer-1-Blockchain und Unternehmenssoftware entwickelt — intern konzipiert und öffentlich bereitgestellt.",
+    "content.site.about": "SAYANJALI NEXUS PRIVATE LIMITED ist ein technologieorientiertes Unternehmen mit Aktivitäten in künstlicher Intelligenz, Blockchain, Unternehmenssoftware und Entwickler-Infrastruktur. Landwirtschaft, Logistik und gemeinnützige Initiativen gehören zur langfristigen Planung.",
+    "content.site.philosophy": "Verwurzelt in der Philosophie von „The Giver“ — ein Unternehmen, das nicht nur Geschäfte aufbaut, sondern eine bessere Welt schaffen möchte.",
+    "content.site.founderQuote": "Technologie soll nicht nur Wohlstand schaffen. Sie soll Wirkung, Chancen und eine bessere Zukunft für die Menschheit ermöglichen.",
+    "content.site.footerQuote": "Die Zukunft gehört denen, die Ökosysteme aufbauen, nicht nur Unternehmen.",
+    "content.site.vision": "Ein weltweit angesehenes Innovationsökosystem werden, das Branchen durch Technologie, Nachhaltigkeit, Gesundheitswesen, Landwirtschaft und gesellschaftliche Wirkung verändert.",
+    "content.site.mission.0": "Skalierbare Technologie-Ökosysteme aufbauen, die Millionen Menschen dienen",
+    "content.site.mission.1": "Gemeinschaften durch gezielte Sozialinitiativen stärken",
+    "content.site.mission.2": "Traditionelle Branchen umfassend digital transformieren",
+    "content.site.mission.3": "Nachhaltige und ethische Infrastruktur schaffen",
+    "content.site.mission.4": "Innovation mit langfristigem gesellschaftlichem Nutzen vorantreiben.",
+    "content.site.ventures": "Verbundene Vorhaben — ACE Livestock Farms, Al Falah Tahari Hotel & Tandoori Chai und ZAINAB NEXUS — mit Dokumentation und digitalen Werkzeugen unterstützen.",
+    "content.site.footer": "Ökosysteme schaffen, die der Menschheit durch Technologie, Nachhaltigkeit, Gesundheitswesen, Landwirtschaft und Innovation dienen."
   }
 }
