@@ -24,6 +24,9 @@ for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"B
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
 const productDetailLabels=["vertical","status","primaryStack","platforms","license","latestRelease","lastPush","evidenceSource","repository","liveDemo","verified","whatItDoes","architecture","engineeringEvidence","latestWorkflow","noWorkflow","evidenceSnapshot","limitations","gettingStarted","readmeInstructions","readReadme","faq","relatedProducts","noRelated","browseProducts","viewVerticals"];
 for(const key of productDetailLabels) assert.ok(translate(english,"productDetail."+key),"Missing English product detail label: "+key);
+const productDetailSupport=["statusExplanation","faqSourceQuestion","faqSourceAnswer","faqStatusQuestion","faqStatusAnswer","faqSetupQuestion","faqSetupAnswer","viewRepository","careersLink"];
+for(const key of productDetailSupport) assert.ok(translate(english,"productDetail."+key),"Missing product detail support key: "+key);
+
 const nexusintelFields=["description","features.0","features.1","features.2","features.3","features.4","architecture","tests","limitations","metaDescription"];
 const nexusintelSource=products.find(product=>product.slug==="nexusintel-ai");
 assert.ok(nexusintelSource,"NexusIntel AI product source missing");
