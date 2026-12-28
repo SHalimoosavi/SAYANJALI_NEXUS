@@ -193,6 +193,7 @@
     "status.Prototype": "Prototyp",
     "status.Planned": "Geplant",
     "status.Active": "Aktiv",
-    "status.Early work": "Frühe Arbeiten"
+    "status.Early work": "Frühe Arbeiten",
+    "page.team.questions": "Fragen zur Unternehmensführung"
   }
 }
