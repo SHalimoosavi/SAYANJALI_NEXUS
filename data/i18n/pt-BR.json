@@ -86,9 +86,9 @@
     "page.home.statusLabelsText": "Beta, Protótipo, Experimental e Estágio de testnet distinguem níveis de maturidade sem sugerir implantação em clientes.",
     "page.home.facts": "Informações principais",
     "page.home.careers": "Carreiras na SAYANJALI NEXUS",
-    "page.home.careersText": "As vagas atuais e as candidaturas online estão na página Carreiras. Para recrutamento, envie um e-mail para careers.sayanjali@gmail.com.",
+    "page.home.careersText": "Aberturas atuais e candidaturas online estão listadas na página Carreiras. Para recrutamento, envie um e-mail para careers.sayanjali@gmail.com.",
     "page.home.globalOperations": "Operações globais e terceirização",
-    "page.home.globalOperationsText": "Operações internacionais de back-office, administração, processamento de dados, suporte ao cliente e tecnologia, definidas conforme cada contrato com o cliente.",
+    "page.home.globalOperationsText": "Operações internacionais de back-office, administrativas, processamento de dados, suporte ao cliente e tecnologia, definidas conforme cada contrato com o cliente.",
     "page.home.exploreGlobalOperations": "Conheça as Operações Globais",
     "page.home.discussOutsourcing": "Converse sobre uma necessidade de terceirização",
     "page.home.exploreCompany": "Conheça a empresa",
@@ -158,6 +158,20 @@
     "meta.products.description": "Explore software de IA, SaaS empresarial, segurança, conformidade, ferramentas para desenvolvedores e projetos blockchain com níveis de maturidade claramente identificados.",
     "meta.team.title": "Fundador e equipe | SAYANJALI NEXUS",
     "meta.team.description": "Conheça o fundador e os diretores da SAYANJALI NEXUS PRIVATE LIMITED, suas funções de liderança e contribuições para a empresa de tecnologia em Hyderabad.",
-    "page.home.buildPublic": "Desenvolvido publicamente. Entregue com transparência."
+    "page.home.buildPublic": "Desenvolvido publicamente. Entregue com transparência.",
+    "page.home.fact.verticals": "Verticais",
+    "page.home.fact.repositories": "Repositórios públicos não derivados",
+    "page.home.fact.products": "Páginas de produtos",
+    "page.home.fact.verification": "Verificação",
+    "page.home.fact.asOf": "em 17 de novembro de 2026",
+    "page.home.link.about": "Sobre",
+    "page.home.link.careers": "Carreiras",
+    "page.home.link.openSource": "Código aberto",
+    "page.home.link.docs": "Documentação",
+    "page.home.link.engineering": "Engenharia",
+    "page.home.link.roadmap": "Roteiro",
+    "page.home.link.faq": "Perguntas frequentes",
+    "page.home.link.press": "Imprensa",
+    "page.home.link.security": "Segurança"
   }
 }
