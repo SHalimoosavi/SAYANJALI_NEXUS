@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "Next.js ఫ్రంట్‌ఎండ్, FastAPI బ్యాక్‌ఎండ్‌తో కమ్యూనికేట్ చేస్తుంది. SQLAlchemy డేటా-యాక్సెస్ లేయర్‌ను అందిస్తుంది; READMEలో PostgreSQL మరియు మల్టీ-టెనెంట్ సర్వీస్ నిర్మాణం వివరించబడింది.",
     "product.nexusintel-ai.tests": "పరిశీలించిన README విభాగంలో తుది ధృవీకరించిన పరీక్షల సంఖ్య లేదు. పరీక్షలు విజయవంతమయ్యాయని చెప్పే ముందు రిపోజిటరీ తాజా CI ఆధారాలను విడిగా తనిఖీ చేయాలి.",
     "product.nexusintel-ai.limitations": "README ప్రకారం ప్రొడక్షన్ స్థిరీకరణ మరియు భద్రత బలోపేతం పనులు కొనసాగుతున్నాయి. స్వయంప్రతిపత్త AI ఏజెంట్లు భవిష్యత్ రోడ్‌మ్యాప్ అంశాలుగా స్పష్టంగా పేర్కొనబడ్డాయి.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI అనేది Python మరియు FastAPIతో రూపొందించిన బీటా SaaS ప్లాట్‌ఫారమ్; మల్టీ-టెనెంట్ CRM, సబ్‌స్క్రిప్షన్‌లు, యాక్సెస్ నియంత్రణ మరియు ఎగ్జిక్యూటివ్ ఇంటెలిజెన్స్ కోసం."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI అనేది Python మరియు FastAPIతో రూపొందించిన బీటా SaaS ప్లాట్‌ఫారమ్; మల్టీ-టెనెంట్ CRM, సబ్‌స్క్రిప్షన్‌లు, యాక్సెస్ నియంత్రణ మరియు ఎగ్జిక్యూటివ్ ఇంటెలిజెన్స్ కోసం.",
+    "productDetail.statusExplanation": "ఈ మెచ్యూరిటీ వర్గీకరణ రిపోజిటరీలో అందుబాటులో ఉన్న ఆధారాలపై ఆధారపడి ఉంటుంది. ఇది కస్టమర్ డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ సిద్ధతను సూచించదు.",
+    "productDetail.faqSourceQuestion": "సోర్స్ కోడ్ ఎక్కడ ఉంది?",
+    "productDetail.faqSourceAnswer": "పబ్లిక్ రిపోజిటరీ ముఖ్య వివరాల విభాగంలో లింక్ చేయబడింది.",
+    "productDetail.faqStatusQuestion": "ప్రస్తుత స్థితి ఏమిటి?",
+    "productDetail.faqStatusAnswer": "మెచ్యూరిటీ వర్గీకరణ రిపోజిటరీ ఆధారాలపై ఆధారపడి ఉంటుంది; ఇది కస్టమర్ డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ సిద్ధతను నిర్ధారించదు.",
+    "productDetail.faqSetupQuestion": "సెటప్ సూచనలు ఎక్కడ లభిస్తాయి?",
+    "productDetail.faqSetupAnswer": "ప్రస్తుత సెటప్ కమాండ్‌ల కోసం లింక్ చేసిన రిపోజిటరీలోని README మరియు డాక్యుమెంటేషన్ ఫైళ్లను చూడండి.",
+    "productDetail.viewRepository": "రిపోజిటరీని చూడండి",
+    "productDetail.careersLink": "ఉద్యోగాలు"
   }
 }
