@@ -232,6 +232,15 @@
     "productDetail.relatedProducts": "संबंधित उत्पाद",
     "productDetail.noRelated": "इस प्रोजेक्ट के लिए कोई अतिरिक्त उत्पाद संबंध दस्तावेज़ित नहीं है।",
     "productDetail.browseProducts": "सभी उत्पाद देखें",
-    "productDetail.viewVerticals": "इकोसिस्टम क्षेत्र देखें"
+    "productDetail.viewVerticals": "इकोसिस्टम क्षेत्र देखें",
+    "product.nexusintel-ai.features.0": "संगठन प्रबंधन और टेनेंट अलगाव",
+    "product.nexusintel-ai.features.1": "सब्सक्रिप्शन प्रबंधन और फीचर फ्लैग",
+    "product.nexusintel-ai.features.2": "भूमिका-आधारित एक्सेस नियंत्रण और JWT कुकी सत्र",
+    "product.nexusintel-ai.features.3": "CRM संभावित ग्राहकों और सौदों का प्रबंधन",
+    "product.nexusintel-ai.features.4": "पाइपलाइन विज़ुअलाइज़ेशन और कार्यकारी इंटेलिजेंस ब्रीफिंग",
+    "product.nexusintel-ai.architecture": "Next.js फ्रंटएंड, FastAPI बैकएंड से संचार करता है। SQLAlchemy डेटा-एक्सेस लेयर प्रदान करता है; README में PostgreSQL और मल्टी-टेनेंट सेवा संरचना का उल्लेख है।",
+    "product.nexusintel-ai.tests": "जाँचे गए README अनुभाग में अंतिम सत्यापित टेस्ट संख्या दर्ज नहीं है। सफल परीक्षण का दावा करने से पहले रिपॉज़िटरी के नवीनतम CI साक्ष्य अलग से जाँचे जाने चाहिए।",
+    "product.nexusintel-ai.limitations": "README के अनुसार प्रोडक्शन स्थिरीकरण और सुरक्षा सुदृढ़ीकरण पर काम जारी है। स्वायत्त AI एजेंट स्पष्ट रूप से भविष्य के रोडमैप का हिस्सा हैं।",
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI, Python और FastAPI से निर्मित बीटा SaaS प्लेटफ़ॉर्म है, जो मल्टी-टेनेंट CRM, सब्सक्रिप्शन, एक्सेस नियंत्रण और कार्यकारी इंटेलिजेंस के लिए है।"
   }
 }
