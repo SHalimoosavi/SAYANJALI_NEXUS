@@ -37,6 +37,20 @@ for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN"
  const bundle=loadLocale(root,locale);
  for(const field of nexusintelFields) assert.notEqual(translate(bundle,"product.nexusintel-ai."+field),translate(english,"product.nexusintel-ai."+field),"Untranslated NexusIntel detail: "+locale+"/"+field);
 }
+const localizedProductSlugs=["sayanjali-blockchain","syj-opentrade-logic","syj-aegis","syj-edgemind","syj-llm"];
+for(const slug of localizedProductSlugs){
+ const source=products.find(product=>product.slug===slug);
+ assert.ok(source,"Localized product source missing: "+slug);
+ const fields=["description","architecture","tests","limitations","metaDescription"];
+ for(const field of fields) assert.equal(translate(english,"product."+slug+"."+field),source[field],"English product source mismatch: "+slug+"/"+field);
+ for(let index=0;index<source.features.length;index++) assert.equal(translate(english,"product."+slug+".features."+index),source.features[index],"English product feature mismatch: "+slug+"/"+index);
+ for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
+  const bundle=loadLocale(root,locale);
+  for(const field of fields) assert.notEqual(translate(bundle,"product."+slug+"."+field),translate(english,"product."+slug+"."+field),"Untranslated product content: "+locale+"/"+slug+"/"+field);
+  for(let index=0;index<source.features.length;index++) assert.notEqual(translate(bundle,"product."+slug+".features."+index),translate(english,"product."+slug+".features."+index),"Untranslated product feature: "+locale+"/"+slug+"/"+index);
+ }
+}
+
 for(const person of team.people) {
   if(person.text) assert.equal(translate(english,"team."+person.id+".text"),person.text,"Team profile source mismatch: "+person.id);
   assert.equal(translate(english,"team."+person.id+".title"),person.title,"Team title source mismatch: "+person.id);
