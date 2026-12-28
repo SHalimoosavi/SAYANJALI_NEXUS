@@ -64,8 +64,9 @@ function faqSchema(list,path){return {"@type":"FAQPage","@id":abs(path)+"#faq","
 function productSchema(p){return [{"@type":"SoftwareApplication","@id":abs("/products/"+p.slug+"/")+"#software","name":p.name,"description":p.description,"applicationCategory":"DeveloperApplication","url":abs("/products/"+p.slug+"/"),"author":{"@id":SITE_URL+"#organization"},"publisher":{"@id":SITE_URL+"#organization"}},{"@type":"SoftwareSourceCode","@id":abs("/products/"+p.slug+"/")+"#source","name":p.name,"codeRepository":"https://github.com/SHalimoosavi/"+p.repo,"programmingLanguage":p.stack,...(p.license?{"license":"https://spdx.org/licenses/"+p.license+".html"}:{}),...(p.release?{"softwareVersion":p.release}:{})}];}
 function shell(path,title,desc,content,extra=[]){
  const meta=site.pageMeta[path]||{};
- const pageTitle=meta.title||title;
- const pageDesc=meta.description||desc;
+ const metaLocaleKey=({"/":"home","/about/":"about","/founder-team/":"team","/products/":"products"})[path];
+ const pageTitle=metaLocaleKey?tr("meta."+metaLocaleKey+".title"):(meta.title||title);
+ const pageDesc=metaLocaleKey?tr("meta."+metaLocaleKey+".description"):(meta.description||desc);
  const socialDescription=path==="/founder-team/"?"Leadership team: "+team.people.map(p=>p.displayName+" — "+p.title).join("; ")+".":pageDesc;
  const canonical=abs(path);
  const globalOpsOg=path.startsWith("/global-operations/")?(path==="/global-operations/"?"og-pillar.jpg":"og-"+path.split("/")[2]+".jpg"):null;
