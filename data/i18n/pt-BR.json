@@ -241,6 +241,15 @@
     "product.nexusintel-ai.architecture": "O frontend Next.js se comunica com um backend FastAPI. O SQLAlchemy fornece a camada de acesso a dados; o README documenta PostgreSQL e uma estrutura de serviços multi-tenant.",
     "product.nexusintel-ai.tests": "A seção do README inspecionada não documenta uma contagem final de testes verificada. As evidências mais recentes de CI do repositório devem ser verificadas separadamente antes de afirmar que os testes foram aprovados.",
     "product.nexusintel-ai.limitations": "O README identifica a estabilização para produção e o reforço da segurança como trabalhos em andamento. Agentes de IA autônomos são explicitamente itens futuros do roadmap.",
-    "product.nexusintel-ai.metaDescription": "NexusIntel AI é uma plataforma SaaS beta desenvolvida com Python e FastAPI para CRM multi-tenant, gestão de assinaturas, controle de acesso e inteligência executiva."
+    "product.nexusintel-ai.metaDescription": "NexusIntel AI é uma plataforma SaaS beta desenvolvida com Python e FastAPI para CRM multi-tenant, gestão de assinaturas, controle de acesso e inteligência executiva.",
+    "productDetail.statusExplanation": "Esta classificação de maturidade reflete as evidências disponíveis no repositório. Ela não implica implantação para clientes nem prontidão para produção.",
+    "productDetail.faqSourceQuestion": "Onde está o código-fonte?",
+    "productDetail.faqSourceAnswer": "O repositório público está vinculado na seção Informações principais.",
+    "productDetail.faqStatusQuestion": "Qual é o status atual?",
+    "productDetail.faqStatusAnswer": "A classificação de maturidade reflete as evidências do repositório, não uma implantação confirmada para clientes nem prontidão para produção.",
+    "productDetail.faqSetupQuestion": "Onde estão as instruções de configuração?",
+    "productDetail.faqSetupAnswer": "Consulte o README e os arquivos de documentação do repositório vinculado para obter os comandos de configuração atuais.",
+    "productDetail.viewRepository": "Ver repositório",
+    "productDetail.careersLink": "Carreiras"
   }
 }
