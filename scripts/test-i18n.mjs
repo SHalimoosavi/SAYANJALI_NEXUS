@@ -22,6 +22,8 @@ assert.equal(translate(english,"nav.products"),"Products");
 const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]);
 for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"Builder references missing English key: "+key);
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
+const productDetailLabels=["vertical","status","primaryStack","platforms","license","latestRelease","lastPush","evidenceSource","repository","liveDemo","verified","whatItDoes","architecture","engineeringEvidence","latestWorkflow","noWorkflow","evidenceSnapshot","limitations","gettingStarted","readmeInstructions","readReadme","faq","relatedProducts","noRelated","browseProducts","viewVerticals"];
+for(const key of productDetailLabels) assert.ok(translate(english,"productDetail."+key),"Missing English product detail label: "+key);
 for(const person of team.people) {
   if(person.text) assert.equal(translate(english,"team."+person.id+".text"),person.text,"Team profile source mismatch: "+person.id);
   assert.equal(translate(english,"team."+person.id+".title"),person.title,"Team title source mismatch: "+person.id);
@@ -67,6 +69,7 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
     for(const product of products) assert.notEqual(translate(bundle,"product."+product.slug+".description"),translate(english,"product."+product.slug+".description"),"Untranslated product description: "+locale+"/"+product.slug);
+    for(const key of productDetailLabels) assert.notEqual(translate(bundle,"productDetail."+key),translate(english,"productDetail."+key),"Untranslated product detail interface: "+locale+"/"+key);
     for(let index=0;index<4;index++) {
       assert.notEqual(translate(bundle,"faq.home."+index+".question"),translate(english,"faq.home."+index+".question"),"Untranslated homepage FAQ: "+locale+"/"+index);
       assert.notEqual(translate(bundle,"faq.home."+index+".answer"),translate(english,"faq.home."+index+".answer"),"Untranslated homepage FAQ answer: "+locale+"/"+index);
