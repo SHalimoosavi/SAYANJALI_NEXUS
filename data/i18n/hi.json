@@ -128,7 +128,7 @@
     "product.syj-llm.description": "ऑफ़लाइन-प्रथम C++ LLM रनटाइम, जो llama.cpp और GGUF पर आधारित है तथा स्थानीय मॉडल रजिस्ट्री और मेमोरी-अनुकूल निष्पादन प्रदान करता है।",
     "product.syj-deploy.description": "एप्लिकेशन परियोजनाओं को क्लोन, बिल्ड, चलाने और मॉनिटर करने के लिए Git-आधारित स्व-होस्टेड डिप्लॉयमेंट डैशबोर्ड।",
     "product.syj-launchpad.description": "मल्टी-चेन बिक्री, वॉलेट प्रमाणीकरण, वेस्टिंग और क्लेम के लिए ओपन-सोर्स स्व-होस्टेड Web3 लॉन्चपैड आधार।",
-    "product.syj-hcm.description": "कर्मचारी और भर्ती workflows के लिए multi-tenant human capital management और applicant tracking प्लेटफ़ॉर्म।",
+    "product.syj-hcm.description": "कर्मचारी और भर्ती प्रक्रियाओं के लिए मल्टी-टेनेंट मानव पूंजी प्रबंधन और आवेदक ट्रैकिंग प्लेटफ़ॉर्म।",
     "product.devxchange.description": "software, SaaS, applications और AI projects के लिए developer-केंद्रित marketplace प्रोजेक्ट, जिसमें verification और licensing workflows हैं।",
     "product.syj-video-forge.description": "static frontend, local backend और pluggable inference providers वाला open-source text-to-video और image-to-video application।",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation और distributed energy resource orchestration के लिए industrial edge middleware।",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "GitHub Actions का एक रन मिला; यहाँ किसी परीक्षण परिणाम को स्वतंत्र रूप से दोबारा चलाने का दावा नहीं है।",
     "product.syj-launchpad.limitations": "रिपॉज़िटरी मेटाडेटा सक्रिय विकास दिखाता है; तैनात बिक्री कॉन्ट्रैक्ट या प्रोडक्शन संचालन का दावा नहीं किया गया है।",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad वॉलेट और वेस्टिंग वर्कफ़्लो के लिए FastAPI, Next.js, PostgreSQL और Solidity से बना प्रोटोटाइप Web3 आधार है।",
-    "productDetail.faqLimitationsQuestion": "इसकी वर्तमान सीमाएँ क्या हैं?"
+    "productDetail.faqLimitationsQuestion": "इसकी वर्तमान सीमाएँ क्या हैं?",
+    "product.syj-hcm.features.0": "कर्मचारी प्रबंधन",
+    "product.syj-hcm.features.1": "भर्ती और आवेदक ट्रैकिंग",
+    "product.syj-hcm.features.2": "करियर और ऑफ़र वर्कफ़्लो",
+    "product.syj-hcm.features.3": "सुरक्षित दस्तावेज़ वर्कफ़्लो",
+    "product.syj-hcm.features.4": "साक्षात्कार प्रबंधन",
+    "product.syj-hcm.architecture": "रिपॉज़िटरी TypeScript एप्लिकेशन है जो Next.js और Drizzle ORM का उपयोग करती है; प्रोजेक्ट विवरण में SQLite सूचीबद्ध है।",
+    "product.syj-hcm.tests": "प्राप्त नवीनतम GitHub Actions रन विफल हुआ; परीक्षणों की संख्या स्वतंत्र रूप से सत्यापित नहीं की गई।",
+    "product.syj-hcm.limitations": "रिपॉज़िटरी सक्रिय इंजीनियरिंग परियोजना है। मेटाडेटा व्यावसायिक परिनियोजन या प्रोडक्शन उपयोग स्थापित नहीं करता।",
+    "product.syj-hcm.metaDescription": "SYJ HCM कर्मचारी और भर्ती प्रक्रियाओं के लिए TypeScript और Next.js से बना प्रोटोटाइप मल्टी-टेनेंट HCM और ATS प्लेटफ़ॉर्म है।"
   }
 }

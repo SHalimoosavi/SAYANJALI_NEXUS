@@ -128,7 +128,7 @@
     "product.syj-llm.description": "Un runtime LLM C++ privilégiant le fonctionnement hors ligne, basé sur llama.cpp et GGUF, avec registre local de modèles et exécution adaptée à la mémoire.",
     "product.syj-deploy.description": "Un tableau de bord de déploiement autohébergé, fondé sur Git, pour cloner, compiler, exécuter et surveiller des projets applicatifs.",
     "product.syj-launchpad.description": "Une base de launchpad Web3 autohébergée et open source pour les ventes multichaînes, l’authentification des portefeuilles, le vesting et les réclamations.",
-    "product.syj-hcm.description": "Une plateforme multi-tenant de gestion du capital humain et de suivi des candidatures pour les processus RH et de recrutement.",
+    "product.syj-hcm.description": "Une plateforme de gestion du capital humain et de suivi des candidatures multi-tenant pour les processus liés aux employés et au recrutement.",
     "product.devxchange.description": "Un projet de marketplace destiné aux développeurs pour les logiciels, SaaS, applications et projets IA, avec des processus de vérification et de licence.",
     "product.syj-video-forge.description": "Une application open source de texte-vers-vidéo et d’image-vers-vidéo, avec frontend statique, backend local et fournisseurs d’inférence modulaires.",
     "product.syj-gridsync-os.description": "Middleware industriel edge pour l’ingestion de télémétrie, la validation des contraintes du réseau et l’orchestration des ressources énergétiques distribuées.",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "Une exécution GitHub Actions a été trouvée ; aucun résultat de test n’est présenté comme ayant été revérifié indépendamment ici.",
     "product.syj-launchpad.limitations": "Les métadonnées du dépôt indiquent un développement actif ; aucun contrat de vente déployé ni aucune exploitation en production ne sont revendiqués.",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad est une base Web3 au stade du prototype, conçue avec FastAPI, Next.js, PostgreSQL et Solidity pour les flux de portefeuille et de vesting.",
-    "productDetail.faqLimitationsQuestion": "Quelles sont ses limites actuelles ?"
+    "productDetail.faqLimitationsQuestion": "Quelles sont ses limites actuelles ?",
+    "product.syj-hcm.features.0": "Gestion des employés",
+    "product.syj-hcm.features.1": "Recrutement et suivi des candidatures",
+    "product.syj-hcm.features.2": "Flux carrières et offres",
+    "product.syj-hcm.features.3": "Flux documentaires sécurisés",
+    "product.syj-hcm.features.4": "Gestion des entretiens",
+    "product.syj-hcm.architecture": "Le dépôt est une application TypeScript utilisant Next.js et Drizzle ORM ; SQLite figure dans la description du projet.",
+    "product.syj-hcm.tests": "La dernière exécution GitHub Actions récupérée a échoué ; le nombre de tests n’a pas été vérifié indépendamment.",
+    "product.syj-hcm.limitations": "Le dépôt correspond à un projet d’ingénierie en cours. Les métadonnées n’établissent ni déploiement commercial ni utilisation en production.",
+    "product.syj-hcm.metaDescription": "SYJ HCM est une plateforme HCM et ATS multi-tenant au stade du prototype, conçue avec TypeScript et Next.js pour les processus RH et de recrutement."
   }
 }

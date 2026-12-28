@@ -128,7 +128,7 @@
     "product.syj-llm.description": "ఆఫ్‌లైన్‌కు ప్రాధాన్యతనిచ్చే C++ LLM రన్‌టైమ్; llama.cpp మరియు GGUF ఆధారంగా స్థానిక మోడల్ రిజిస్ట్రీ, మెమరీ-అవగాహన అమలును అందిస్తుంది.",
     "product.syj-deploy.description": "అప్లికేషన్ ప్రాజెక్ట్‌లను క్లోన్ చేయడం, బిల్డ్ చేయడం, నడపడం, పర్యవేక్షించడం కోసం Git ఆధారిత స్వీయ-హోస్టెడ్ డిప్లాయ్‌మెంట్ డాష్‌బోర్డ్.",
     "product.syj-launchpad.description": "మల్టీ-చైన్ విక్రయాలు, వాలెట్ ధృవీకరణ, వెస్టింగ్ మరియు క్లెయిమ్‌ల కోసం ఓపెన్-సోర్స్ స్వీయ-హోస్టెడ్ Web3 లాంచ్‌ప్యాడ్ పునాది.",
-    "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక workflows కోసం multi-tenant human capital management మరియు applicant tracking platform.",
+    "product.syj-hcm.description": "ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం మల్టీ-టెనెంట్ హ్యూమన్ క్యాపిటల్ మేనేజ్‌మెంట్ మరియు అభ్యర్థుల ట్రాకింగ్ ప్లాట్‌ఫారమ్.",
     "product.devxchange.description": "software, SaaS, applications మరియు AI projects కోసం developer-focused marketplace; verification మరియు licensing workflowsతో.",
     "product.syj-video-forge.description": "static frontend, local backend మరియు pluggable inference providers కలిగిన open-source text-to-video మరియు image-to-video application.",
     "product.syj-gridsync-os.description": "telemetry ingestion, grid-constraint validation మరియు distributed energy resource orchestration కోసం industrial edge middleware.",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "GitHub Actions రన్ కనుగొనబడింది; పరీక్ష ఫలితాన్ని ఇక్కడ స్వతంత్రంగా మళ్లీ నడిపినట్లు చెప్పడం లేదు.",
     "product.syj-launchpad.limitations": "రిపోజిటరీ మెటాడేటా క్రియాశీల అభివృద్ధిని సూచిస్తుంది; డిప్లాయ్ చేసిన విక్రయ కాంట్రాక్ట్‌లు లేదా ప్రొడక్షన్ ఆపరేషన్‌లను ప్రకటించడం లేదు.",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad అనేది వాలెట్ మరియు వెస్టింగ్ వర్క్‌ఫ్లోల కోసం FastAPI, Next.js, PostgreSQL, Solidityతో రూపొందించిన ప్రోటోటైప్ Web3 పునాది.",
-    "productDetail.faqLimitationsQuestion": "దీని ప్రస్తుత పరిమితులు ఏమిటి?"
+    "productDetail.faqLimitationsQuestion": "దీని ప్రస్తుత పరిమితులు ఏమిటి?",
+    "product.syj-hcm.features.0": "ఉద్యోగుల నిర్వహణ",
+    "product.syj-hcm.features.1": "నియామకం మరియు అభ్యర్థుల ట్రాకింగ్",
+    "product.syj-hcm.features.2": "కెరీర్‌లు మరియు ఆఫర్ వర్క్‌ఫ్లోలు",
+    "product.syj-hcm.features.3": "సురక్షిత పత్రాల వర్క్‌ఫ్లోలు",
+    "product.syj-hcm.features.4": "ఇంటర్వ్యూ నిర్వహణ",
+    "product.syj-hcm.architecture": "రిపోజిటరీ Next.js మరియు Drizzle ORM ఉపయోగించే TypeScript అప్లికేషన్; ప్రాజెక్ట్ వివరణలో SQLite పేర్కొనబడింది.",
+    "product.syj-hcm.tests": "తాజాగా పొందిన GitHub Actions రన్ విఫలమైంది; పరీక్షల సంఖ్య స్వతంత్రంగా ధృవీకరించబడలేదు.",
+    "product.syj-hcm.limitations": "రిపోజిటరీ క్రియాశీల ఇంజినీరింగ్ ప్రాజెక్ట్. మెటాడేటా వాణిజ్య డిప్లాయ్‌మెంట్ లేదా ప్రొడక్షన్ వినియోగాన్ని నిర్ధారించదు.",
+    "product.syj-hcm.metaDescription": "SYJ HCM అనేది ఉద్యోగులు మరియు నియామక వర్క్‌ఫ్లోల కోసం TypeScript, Next.js‌తో రూపొందించిన ప్రోటోటైప్ మల్టీ-టెనెంట్ HCM మరియు ATS ప్లాట్‌ఫారమ్."
   }
 }

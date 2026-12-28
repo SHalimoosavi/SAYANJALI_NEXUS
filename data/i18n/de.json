@@ -128,7 +128,7 @@
     "product.syj-llm.description": "Eine Offline-first-C++-LLM-Runtime auf Basis von llama.cpp und GGUF mit lokalem Modellregister und speicherbewusster Ausführung.",
     "product.syj-deploy.description": "Ein selbst gehostetes, Git-basiertes Bereitstellungs-Dashboard zum Klonen, Erstellen, Ausführen und Überwachen von Anwendungsprojekten.",
     "product.syj-launchpad.description": "Eine selbst gehostete Open-Source-Web3-Launchpad-Grundlage für Multi-Chain-Verkäufe, Wallet-Authentifizierung, Vesting und Ansprüche.",
-    "product.syj-hcm.description": "Eine mandantenfähige Human-Capital-Management- und Bewerbermanagement-Plattform für Personal- und Recruiting-Prozesse.",
+    "product.syj-hcm.description": "Eine mandantenfähige Human-Capital-Management- und Bewerbermanagement-Plattform für Mitarbeiter- und Recruiting-Prozesse.",
     "product.devxchange.description": "Ein entwicklerorientiertes Marketplace-Projekt für Software, SaaS, Anwendungen und KI-Projekte mit Verifizierungs- und Lizenzierungsabläufen.",
     "product.syj-video-forge.description": "Eine Open-Source-Anwendung für Text-zu-Video und Bild-zu-Video mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern.",
     "product.syj-gridsync-os.description": "Industrielle Edge-Middleware für Telemetrieaufnahme, Prüfung von Netzbeschränkungen und Orchestrierung verteilter Energieressourcen.",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "Ein GitHub-Actions-Lauf wurde gefunden; ein unabhängig erneut ausgeführtes Testergebnis wird hier nicht behauptet.",
     "product.syj-launchpad.limitations": "Die Repository-Metadaten zeigen laufende Entwicklung; bereitgestellte Verkaufsverträge oder Produktionsbetrieb werden nicht behauptet.",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad ist eine Web3-Prototypgrundlage mit FastAPI, Next.js, PostgreSQL und Solidity für Wallet- und Vesting-Abläufe.",
-    "productDetail.faqLimitationsQuestion": "Welche Einschränkungen bestehen derzeit?"
+    "productDetail.faqLimitationsQuestion": "Welche Einschränkungen bestehen derzeit?",
+    "product.syj-hcm.features.0": "Mitarbeiterverwaltung",
+    "product.syj-hcm.features.1": "Recruiting und Bewerberverfolgung",
+    "product.syj-hcm.features.2": "Karriere- und Angebotsabläufe",
+    "product.syj-hcm.features.3": "Sichere Dokumentenabläufe",
+    "product.syj-hcm.features.4": "Interviewverwaltung",
+    "product.syj-hcm.architecture": "Das Repository ist eine TypeScript-Anwendung mit Next.js und Drizzle ORM; SQLite wird in der Projektbeschreibung aufgeführt.",
+    "product.syj-hcm.tests": "Der zuletzt abgerufene GitHub-Actions-Lauf ist fehlgeschlagen; die Testanzahl wurde nicht unabhängig überprüft.",
+    "product.syj-hcm.limitations": "Das Repository beschreibt ein aktives Entwicklungsprojekt. Die Metadaten belegen weder einen kommerziellen Einsatz noch Produktionsbetrieb.",
+    "product.syj-hcm.metaDescription": "SYJ HCM ist eine mandantenfähige HCM- und ATS-Prototypplattform mit TypeScript und Next.js für Mitarbeiter- und Recruiting-Prozesse."
   }
 }

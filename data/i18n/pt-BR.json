@@ -128,7 +128,7 @@
     "product.syj-llm.description": "Um runtime LLM em C++ com prioridade offline, baseado em llama.cpp e GGUF, com registro local de modelos e execução consciente da memória.",
     "product.syj-deploy.description": "Um painel de implantação autogerenciado e baseado em Git para clonar, compilar, executar e monitorar projetos de aplicativos.",
     "product.syj-launchpad.description": "Uma base Web3 de launchpad autogerenciada e de código aberto para vendas multichain, autenticação de carteiras, vesting e resgates.",
-    "product.syj-hcm.description": "Uma plataforma multi-inquilino de gestão de capital humano e acompanhamento de candidatos para fluxos de trabalho de funcionários e recrutamento.",
+    "product.syj-hcm.description": "Uma plataforma multi-inquilino de gestão de capital humano e rastreamento de candidatos para fluxos de trabalho de funcionários e recrutamento.",
     "product.devxchange.description": "Um projeto de marketplace voltado a desenvolvedores para software, SaaS, aplicações e projetos de IA, com fluxos de verificação e licenciamento.",
     "product.syj-video-forge.description": "Uma aplicação open source de texto para vídeo e imagem para vídeo, com frontend estático, backend local e provedores de inferência intercambiáveis.",
     "product.syj-gridsync-os.description": "Middleware industrial de edge para ingestão de telemetria, validação de restrições da rede e orquestração de recursos energéticos distribuídos.",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "Foi encontrada uma execução do GitHub Actions; nenhum resultado de teste foi executado novamente de forma independente aqui.",
     "product.syj-launchpad.limitations": "Os metadados do repositório indicam desenvolvimento ativo; não se afirma que existam contratos de venda implantados ou operações em produção.",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad é uma base Web3 em estágio de protótipo, criada com FastAPI, Next.js, PostgreSQL e Solidity para fluxos de carteira e vesting.",
-    "productDetail.faqLimitationsQuestion": "Quais são as limitações atuais?"
+    "productDetail.faqLimitationsQuestion": "Quais são as limitações atuais?",
+    "product.syj-hcm.features.0": "Gestão de funcionários",
+    "product.syj-hcm.features.1": "Recrutamento e rastreamento de candidatos",
+    "product.syj-hcm.features.2": "Fluxos de carreiras e ofertas",
+    "product.syj-hcm.features.3": "Fluxos seguros de documentos",
+    "product.syj-hcm.features.4": "Gestão de entrevistas",
+    "product.syj-hcm.architecture": "O repositório é um aplicativo TypeScript com Next.js e Drizzle ORM; SQLite é listado na descrição do projeto.",
+    "product.syj-hcm.tests": "A execução mais recente do GitHub Actions recuperada falhou; a quantidade de testes não foi verificada de forma independente.",
+    "product.syj-hcm.limitations": "O repositório é um projeto de engenharia em desenvolvimento. Os metadados não comprovam implantação comercial nem uso em produção.",
+    "product.syj-hcm.metaDescription": "SYJ HCM é uma plataforma HCM e ATS multi-inquilino em estágio de protótipo, criada com TypeScript e Next.js para fluxos de funcionários e recrutamento."
   }
 }

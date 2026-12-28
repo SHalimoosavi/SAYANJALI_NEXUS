@@ -128,7 +128,7 @@
     "product.syj-llm.description": "آف لائن ترجیح رکھنے والا C++ LLM runtime جو llama.cpp اور GGUF پر مبنی ہے، اس میں مقامی ماڈل رجسٹری اور میموری کے مطابق اجرا شامل ہے۔",
     "product.syj-deploy.description": "Git پر مبنی خود میزبانی والا ڈپلائمنٹ ڈیش بورڈ، جو ایپلی کیشن منصوبوں کو کلون، بلڈ، چلانے اور مانیٹر کرنے کے لیے ہے۔",
     "product.syj-launchpad.description": "ملٹی چین فروخت، والیٹ تصدیق، ویسٹنگ اور کلیمز کے لیے اوپن سورس خود میزبانی والا Web3 لانچ پیڈ بنیادی ڈھانچہ۔",
-    "product.syj-hcm.description": "ملازمین اور بھرتی کے workflows کے لیے multi-tenant human capital management اور applicant tracking پلیٹ فارم۔",
+    "product.syj-hcm.description": "ملازمین اور بھرتی کے ورک فلو کے لیے ملٹی ٹیننٹ ہیومن کیپیٹل مینجمنٹ اور امیدواروں کی ٹریکنگ پلیٹ فارم۔",
     "product.devxchange.description": "software، SaaS، applications اور AI projects کے لیے developer-focused marketplace منصوبہ، جس میں verification اور licensing workflows شامل ہیں۔",
     "product.syj-video-forge.description": "open-source text-to-video اور image-to-video ایپلی کیشن، جس میں static frontend، local backend اور قابلِ تبدیلی inference providers شامل ہیں۔",
     "product.syj-gridsync-os.description": "telemetry ingestion، grid-constraint validation اور distributed energy resources orchestration کے لیے صنعتی edge middleware۔",
@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "GitHub Actions کی ایک رن ملی؛ یہاں کسی ٹیسٹ نتیجے کو آزادانہ طور پر دوبارہ چلانے کا دعویٰ نہیں کیا گیا۔",
     "product.syj-launchpad.limitations": "ریپوزٹری میٹا ڈیٹا فعال ترقی ظاہر کرتا ہے؛ تعینات شدہ سیل کنٹریکٹس یا پروڈکشن آپریشنز کا دعویٰ نہیں کیا جاتا۔",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad ایک پروٹوٹائپ Web3 بنیاد ہے جو والیٹ اور ویسٹنگ ورک فلو کے لیے FastAPI، Next.js، PostgreSQL اور Solidity استعمال کرتی ہے۔",
-    "productDetail.faqLimitationsQuestion": "اس کی موجودہ حدود کیا ہیں؟"
+    "productDetail.faqLimitationsQuestion": "اس کی موجودہ حدود کیا ہیں؟",
+    "product.syj-hcm.features.0": "ملازمین کا انتظام",
+    "product.syj-hcm.features.1": "بھرتی اور امیدواروں کی ٹریکنگ",
+    "product.syj-hcm.features.2": "کیریئرز اور آفر ورک فلو",
+    "product.syj-hcm.features.3": "محفوظ دستاویزی ورک فلو",
+    "product.syj-hcm.features.4": "انٹرویو مینجمنٹ",
+    "product.syj-hcm.architecture": "ریپوزٹری ایک TypeScript ایپلی کیشن ہے جو Next.js اور Drizzle ORM استعمال کرتی ہے؛ پروجیکٹ کی تفصیل میں SQLite درج ہے۔",
+    "product.syj-hcm.tests": "حاصل کردہ تازہ ترین GitHub Actions رن ناکام ہوئی؛ ٹیسٹس کی تعداد آزادانہ طور پر تصدیق نہیں کی گئی۔",
+    "product.syj-hcm.limitations": "ریپوزٹری ایک فعال انجینئرنگ منصوبہ ہے۔ میٹا ڈیٹا تجارتی تعیناتی یا پروڈکشن استعمال ثابت نہیں کرتا۔",
+    "product.syj-hcm.metaDescription": "SYJ HCM ملازمین اور بھرتی کے ورک فلو کے لیے TypeScript اور Next.js پر مبنی پروٹوٹائپ ملٹی ٹیننٹ HCM اور ATS پلیٹ فارم ہے۔"
   }
 }

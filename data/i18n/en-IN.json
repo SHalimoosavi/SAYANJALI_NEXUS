@@ -365,6 +365,15 @@
     "product.syj-launchpad.tests": "A GitHub Actions workflow run was found; no independently rerun test result is claimed here.",
     "product.syj-launchpad.limitations": "Repository metadata shows active development; deployed sale contracts and production operations are not asserted.",
     "product.syj-launchpad.metaDescription": "SYJ LaunchPad is a prototype Web3 launchpad foundation built with FastAPI, Next.js, PostgreSQL and Solidity for wallet and vesting workflows.",
-    "productDetail.faqLimitationsQuestion": "What are its current limitations?"
+    "productDetail.faqLimitationsQuestion": "What are its current limitations?",
+    "product.syj-hcm.features.0": "Employee management",
+    "product.syj-hcm.features.1": "Recruitment and applicant tracking",
+    "product.syj-hcm.features.2": "Careers and offer workflows",
+    "product.syj-hcm.features.3": "Secure document workflows",
+    "product.syj-hcm.features.4": "Interview management",
+    "product.syj-hcm.architecture": "The repository is a TypeScript application with Next.js and Drizzle ORM; SQLite is listed in its repository description.",
+    "product.syj-hcm.tests": "Latest retrieved GitHub Actions run failed; test count not independently verified.",
+    "product.syj-hcm.limitations": "The repository is an active engineering project. Commercial deployment and production use are not established by repository metadata.",
+    "product.syj-hcm.metaDescription": "SYJ HCM is a prototype multi-tenant HCM and ATS platform built with TypeScript and Next.js for employee and recruitment workflows. See repository."
   }
 }
