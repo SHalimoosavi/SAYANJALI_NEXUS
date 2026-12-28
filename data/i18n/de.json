@@ -127,7 +127,7 @@
     "product.syj-edgemind.description": "Eine private Offline-KI-Runtime-Ausrichtung für Geräte mit wenig Arbeitsspeicher, mit quantisierten GGUF-Modellen und CPU-Inferenz.",
     "product.syj-llm.description": "Eine Offline-first-C++-LLM-Runtime auf Basis von llama.cpp und GGUF mit lokalem Modellregister und speicherbewusster Ausführung.",
     "product.syj-deploy.description": "Ein selbst gehostetes, Git-basiertes Bereitstellungs-Dashboard zum Klonen, Erstellen, Ausführen und Überwachen von Anwendungsprojekten.",
-    "product.syj-launchpad.description": "Eine Open-Source- und selbst gehostete Web3-Launchpad-Grundlage für Multi-Chain-Verkäufe, Wallet-Authentifizierung, Vesting und Claims.",
+    "product.syj-launchpad.description": "Eine selbst gehostete Open-Source-Web3-Launchpad-Grundlage für Multi-Chain-Verkäufe, Wallet-Authentifizierung, Vesting und Ansprüche.",
     "product.syj-hcm.description": "Eine mandantenfähige Human-Capital-Management- und Bewerbermanagement-Plattform für Personal- und Recruiting-Prozesse.",
     "product.devxchange.description": "Ein entwicklerorientiertes Marketplace-Projekt für Software, SaaS, Anwendungen und KI-Projekte mit Verifizierungs- und Lizenzierungsabläufen.",
     "product.syj-video-forge.description": "Eine Open-Source-Anwendung für Text-zu-Video und Bild-zu-Video mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern.",
@@ -355,6 +355,15 @@
     "product.syj-deploy.architecture": "Die Repository-Metadaten beschreiben eine Node.js-Anwendung mit Express, Sitzungsverwaltung, Socket.IO und Git-Operationen.",
     "product.syj-deploy.tests": "In den Repository-Metadaten wurde ein GitHub-Actions-Lauf gefunden; eine Testanzahl wird hier nicht angegeben.",
     "product.syj-deploy.limitations": "Bei einem selbst gehosteten Bereitstellungsdienst muss der Betreiber Host, Geheimnisse, Netzwerkzugriff und Build-Umgebung absichern.",
-    "product.syj-deploy.metaDescription": "SYJ Deploy ist ein Beta-Dashboard für selbst gehostete Bereitstellungen mit Node.js und Express für Git-Klonvorgänge, Builds, Protokolle und Verlauf."
+    "product.syj-deploy.metaDescription": "SYJ Deploy ist ein Beta-Dashboard für selbst gehostete Bereitstellungen mit Node.js und Express für Git-Klonvorgänge, Builds, Protokolle und Verlauf.",
+    "product.syj-launchpad.features.0": "Multi-Chain-Launchpad-Grundlage",
+    "product.syj-launchpad.features.1": "Wallet-Authentifizierung",
+    "product.syj-launchpad.features.2": "Vesting- und Claim-Abläufe",
+    "product.syj-launchpad.features.3": "FastAPI-Backend",
+    "product.syj-launchpad.features.4": "Next.js-Frontend",
+    "product.syj-launchpad.architecture": "Das Repository beschreibt ein FastAPI-Backend, ein Next.js-Frontend, PostgreSQL-Persistenz und Solidity-Verträge.",
+    "product.syj-launchpad.tests": "Ein GitHub-Actions-Lauf wurde gefunden; ein unabhängig erneut ausgeführtes Testergebnis wird hier nicht behauptet.",
+    "product.syj-launchpad.limitations": "Die Repository-Metadaten zeigen laufende Entwicklung; bereitgestellte Verkaufsverträge oder Produktionsbetrieb werden nicht behauptet.",
+    "product.syj-launchpad.metaDescription": "SYJ LaunchPad ist eine Web3-Prototypgrundlage mit FastAPI, Next.js, PostgreSQL und Solidity für Wallet- und Vesting-Abläufe."
   }
 }
