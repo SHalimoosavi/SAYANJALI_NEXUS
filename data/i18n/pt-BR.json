@@ -193,6 +193,7 @@
     "status.Prototype": "Protótipo",
     "status.Planned": "Planejado",
     "status.Active": "Ativo",
-    "status.Early work": "Trabalho inicial"
+    "status.Early work": "Trabalho inicial",
+    "page.team.questions": "Perguntas sobre a liderança"
   }
 }
