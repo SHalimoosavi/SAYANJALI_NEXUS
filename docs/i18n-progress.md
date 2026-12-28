@@ -284,3 +284,12 @@ The current implementation is still a partial extraction milestone, not a produc
 - [x] Added English source-parity and seven-locale non-English coverage assertions for the translated NexusIntel content.
 - [ ] Translate the remaining 25 product detail records and their FAQs, status explanations, and all locale metadata before claiming product catalogue completion.
 - Translation quality remains machine-drafted and requires native review. All non-English locales remain unpublished.
+
+
+### Product maturity and FAQ localization — 29 December 2026
+
+- [x] Added translated product maturity explanation, three generic product FAQs (source location, current status, setup instructions), repository CTA and Careers CTA to all eight locale bundles.
+- [x] Updated product detail rendering to use locale strings for the maturity badge/explanation, FAQ content and primary actions. Technical status identifiers remain mapped through the existing localized status labels.
+- [x] Added English key-presence tests; locale parity validation covers all eight bundles.
+- [ ] Product-specific descriptions, feature lists, architecture, evidence/test notes, limitations and metadata still require translation for the remaining 25 products. NexusIntel AI has its earlier product-content translations; no claim is made that the catalogue is complete.
+- [ ] Careers, Global Operations and legal page extraction/translation remain outstanding. All seven non-English locales remain unpublished.
