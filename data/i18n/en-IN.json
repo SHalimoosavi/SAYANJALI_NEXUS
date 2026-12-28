@@ -194,6 +194,7 @@
     "status.Prototype": "Prototype",
     "status.Planned": "Planned",
     "status.Active": "Active",
-    "status.Early work": "Early work"
+    "status.Early work": "Early work",
+    "page.team.questions": "Leadership questions"
   }
 }
