@@ -178,6 +178,21 @@
     "team.hyder-ali-khan.title": "सह-संस्थापक, कार्यकारी निदेशक और CEO",
     "team.hyder-ali-khan.alt": "Hyder Ali Khan का चित्र, सह-संस्थापक, कार्यकारी निदेशक और CEO",
     "team.shabber-ali-khan.title": "निदेशक और कोषाध्यक्ष",
-    "team.shabber-ali-khan.alt": "Shabber Ali Khan का चित्र, निदेशक और कोषाध्यक्ष"
+    "team.shabber-ali-khan.alt": "Shabber Ali Khan का चित्र, निदेशक और कोषाध्यक्ष",
+    "faq.leadership.location.question": "SAYANJALI NEXUS PRIVATE LIMITED कहाँ स्थित है?",
+    "faq.leadership.location.answer": "कंपनी का मुख्यालय हैदराबाद, तेलंगाना, भारत में है।",
+    "faq.leadership.hyder.question": "Hyder Ali Khan कौन हैं?",
+    "faq.leadership.hyder.answer": "Hyder Ali Khan SAYANJALI NEXUS PRIVATE LIMITED के सह-संस्थापक, कार्यकारी निदेशक और CEO हैं। वे संचालन, मानव संसाधन, फंडिंग, मार्केटिंग रणनीति और व्यवसाय वृद्धि का नेतृत्व करते हैं तथा विभिन्न क्षेत्रों में विस्तार और वैश्विक साझेदारियों को आगे बढ़ाते हैं।",
+    "faq.leadership.ceo.question": "SAYANJALI NEXUS के CEO कौन हैं?",
+    "faq.leadership.ceo.answer": "Hyder Ali Khan SAYANJALI NEXUS PRIVATE LIMITED के सह-संस्थापक, कार्यकारी निदेशक और CEO हैं।",
+    "faq.leadership.founder.question": "SAYANJALI NEXUS की स्थापना किसने की?",
+    "faq.leadership.founder.answer": "SAYANJALI NEXUS की स्थापना Syed Ali Hasan Moosavi, संस्थापक और प्रबंध निदेशक, तथा Hyder Ali Khan, सह-संस्थापक, कार्यकारी निदेशक और CEO ने की।",
+    "status.Beta": "बीटा",
+    "status.Testnet-stage": "टेस्टनेट चरण",
+    "status.Experimental": "प्रायोगिक",
+    "status.Prototype": "प्रोटोटाइप",
+    "status.Planned": "नियोजित",
+    "status.Active": "सक्रिय",
+    "status.Early work": "प्रारंभिक कार्य"
   }
 }
