@@ -392,6 +392,7 @@
     "product.syj-video-forge.architecture": "El repositorio separa la interfaz web estática de un backend local y del entorno de worker/inferencia.",
     "product.syj-video-forge.tests": "Se encontró una ejecución de GitHub Actions. La inferencia real mediante GPU en hardware físico no está verificada en las pautas de QA del repositorio.",
     "product.syj-video-forge.limitations": "El README indica que la inferencia en hardware real sigue sin verificarse hasta que se revise un informe. GitHub Pages aloja únicamente la interfaz estática.",
-    "product.syj-video-forge.metaDescription": "SYJ Video Forge es una aplicación experimental de texto a vídeo e imagen a vídeo, con frontend estático, backend local y proveedores de inferencia conectables."
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge es una aplicación experimental de texto a vídeo e imagen a vídeo, con frontend estático, backend local y proveedores de inferencia conectables.",
+    "team.ausaja-abbas.alt": ""
   }
 }
