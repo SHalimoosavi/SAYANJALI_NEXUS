@@ -22,7 +22,10 @@ export function localizeGlobalOperationsPillarHtml(html,translate){
  "Engagement models":"Modelos de contratação","Markets":"Mercados","Definition:":"Definição:","Who it is for:":"Para quem é:",
  "Bring us one clearly defined workflow.":"Traga um fluxo de trabalho claramente definido.",
  "Share your company, country, service requirement, approximate volume, systems, time zone and target start date. We will review the scope and confirm whether a practical proposal is appropriate.":"Informe sua empresa, país, serviço desejado, volume aproximado, sistemas, fuso horário e data pretendida para início. Analisaremos o escopo e confirmaremos se uma proposta viável é adequada.",
- "Email the Global Operations team":"Enviar e-mail à equipe de Operações Globais"
+ "Email the Global Operations team":"Enviar e-mail à equipe de Operações Globais",
+ "Commercial terms are scoped after reviewing workload, capacity and delivery requirements.":"Os termos comerciais são definidos após a análise da carga de trabalho, capacidade e requisitos de entrega.",
+ "Working hours, access arrangements, team allocation and system requirements are confirmed against each contracted scope before work begins.":"Horários de trabalho, condições de acesso, alocação da equipe e requisitos de sistema são confirmados para cada escopo contratado antes do início.",
+ "Illustrative city and workspace artwork only; it does not depict the actual office premises or staff.":"Ilustração conceitual da cidade e do ambiente de trabalho; não representa as instalações reais do escritório nem os profissionais."
  };
  for(const [source,target] of Object.entries(labels))html=html.replaceAll(source,target);
  html=html.replaceAll("Outsourcing Partnership Enquiry","Consulta sobre parceria de terceirização").replaceAll("Request for Outsourcing Proposal","Solicitar proposta de terceirização");
