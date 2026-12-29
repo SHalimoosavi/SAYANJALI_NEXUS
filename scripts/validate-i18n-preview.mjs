@@ -90,6 +90,8 @@ const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(ent
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
+const notFound=fs.readFileSync(path.join(root,"404.html"),"utf8");
+for(const phrase of ["location.pathname.includes(\"/pt-br/\")","document.documentElement.lang=\"pt-BR\"","Não foi possível encontrar esta página.","Ir para a página inicial",base+"pt-br/products/"])assert.ok(notFound.includes(phrase),"Localized 404 handling missing: "+phrase);
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
 console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,genericCompanyAndLegalPages:genericFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
