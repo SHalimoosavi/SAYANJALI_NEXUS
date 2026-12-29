@@ -74,7 +74,7 @@ function shell(path,title,desc,content,extra=[]){
  const meta=site.pageMeta[path]||{};
  const genericMetaSlug=({"/docs/":"docs","/engineering/":"engineering","/roadmap/":"roadmap","/changelog/":"changelog","/press/":"press","/privacy/":"privacy","/terms/":"terms","/security/":"security","/ecosystem/":"ecosystem","/founder-team/hyder-ali-khan/":"hyder"})[path];
  const genericMetaKey=genericMetaSlug&&Object.hasOwn(locale.strings,"meta.generic."+genericMetaSlug+".title")?"generic."+genericMetaSlug:null;
- const metaLocaleKey=({"/":"home","/about/":"about","/founder-team/":"team","/products/":"products"})[path]||genericMetaKey;
+ const metaLocaleKey=({"/":"home","/about/":"about","/founder-team/":"team","/products/":"products",...(previewMode?{"/faq/":"faq"}:{})})[path]||genericMetaKey;
  const pageTitle=metaLocaleKey?tr("meta."+metaLocaleKey+".title"):(meta.title||title);
  const pageDesc=metaLocaleKey?tr("meta."+metaLocaleKey+".description"):(meta.description||desc);
  const socialDescription=path==="/founder-team/"?"Leadership team: "+team.people.map(p=>p.displayName+" — "+tr("team."+p.id+".title")).join("; ")+".":pageDesc;
@@ -182,8 +182,11 @@ for(const [route,slug] of Object.entries(genericLocales)){
  const content=hero(kicker,titleText,leadText)+factsSection([[tr("page.common.company"),esc(site.company)],[tr("page.common.location"),esc(site.location)],[tr("page.common.verified"),esc(verificationLabel)]])+section(sectionText,body,true);
  out[route]=shell(route,"","",content);
 }
-if(primaryPagesOnly){delete out["/blockchain/"];delete out["/syj-token/"];delete out["/open-source/"];for(const product of products)out["/products/"+product.slug+"/"]=productPage(product);return out;}let faqPage=hero("Answers","Frequently asked questions","Direct answers about the company, its products, development status, contact routes and public documentation.");faqPage+=factsSection([["Company",esc(site.company)],["Location",esc(site.location)],["Questions",String(faqs.length)],["Verification",esc(verificationLabel)]]);faqPage+=section("Questions and answers",faqs.map(x=>"<details><summary>"+esc(x.question)+"</summary><p>"+esc(x.answer)+"</p></details>").join(""),true);out["/faq/"]=shell("/faq/","","",faqPage,[faqSchema(faqs,"/faq/")]);
-const companyContact=contactData.company;
+const pageFaqs=previewMode?faqs.map((_,i)=>({question:tr("faq.page."+i+".question"),answer:tr("faq.page."+i+".answer")})):faqs;
+let faqPage=hero(loc("faq.page.kicker","Answers"),loc("faq.page.title","Frequently asked questions"),loc("faq.page.lead","Direct answers about the company, its products, development status, contact routes and public documentation."));
+faqPage+=factsSection([[tr("page.common.company"),esc(site.company)],[tr("page.common.location"),esc(site.location)],[loc("faq.page.questions","Questions"),String(pageFaqs.length)],[tr("page.common.verified"),esc(verificationLabel)]]);
+faqPage+=section(loc("faq.page.section","Questions and answers"),pageFaqs.map(x=>"<details><summary>"+esc(x.question)+"</summary><p>"+esc(x.answer)+"</p></details>").join(""),true);out["/faq/"]=shell("/faq/","","",faqPage,[faqSchema(pageFaqs,"/faq/")]);
+if(primaryPagesOnly){delete out["/blockchain/"];delete out["/syj-token/"];delete out["/open-source/"];for(const product of products)out["/products/"+product.slug+"/"]=productPage(product);return out;}const companyContact=contactData.company;
 const personContactCard=(person,role)=>'<article class="card contact-card"><h3>'+esc(person.name)+'</h3><p class="badge">'+esc(role)+'</p><dl class="contact-details"><dt>Phone</dt><dd><a href="tel:'+person.phone.replace(/\D/g,"")+'">'+esc(person.phone)+'</a></dd><dt>WhatsApp</dt><dd><a href="'+esc(person.whatsapp)+'">Message on WhatsApp</a></dd><dt>Email</dt><dd><a href="mailto:'+esc(person.email)+'">'+esc(person.email)+'</a></dd></dl></article>';
 const companyCard='<article class="card contact-card"><h3>'+esc(companyContact.name)+'</h3><dl class="contact-details"><dt>Phone</dt><dd>'+companyContact.phones.map(phone=>'<a href="tel:'+phone.replace(/\D/g,"")+'">'+esc(phone)+'</a>').join("")+'</dd><dt>Email</dt><dd>'+companyContact.emails.map(email=>'<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>').join("")+'</dd><dt>Location</dt><dd>'+esc(companyContact.location)+'</dd></dl></article>';
 let contactPage=hero("Contact","Contact SAYANJALI NEXUS","Reach our Hyderabad team for company enquiries, software projects, product demonstrations and partnerships.");

@@ -6,7 +6,7 @@ const root=path.resolve("_site");
 const localeRoot=path.join(root,"pt-br");
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
 const pages=walk(localeRoot).filter(file=>file.endsWith(".html"));
-assert.equal(pages.length,40,"Expected current 40 localized preview pages");
+assert.equal(pages.length,41,"Expected current 41 localized preview pages");
 const routes=pages.map(file=>"/"+path.relative(root,file).replaceAll(path.sep,"/").replace(/index\.html$/,""));
 const browser=await chromium.launch({headless:true});
 fs.mkdirSync(path.join(root,"browser-screenshots"),{recursive:true});
