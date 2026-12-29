@@ -67,7 +67,8 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  html=html.replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+esc(canonical)+'">');
  html=html.replace(/<link rel="alternate" hreflang="en-IN" href="[^"]*">/,'<link rel="alternate" hreflang="en-IN" href="'+esc(base+route)+'"><link rel="alternate" hreflang="pt-BR" href="'+esc(canonical)+'"><link rel="alternate" hreflang="x-default" href="'+esc(base+route)+'">');
  const prefixInternal=value=>{
-  if(!value.startsWith(base)||value===base)return value;
+  if(value===base)return base+"pt-br/";
+  if(!value.startsWith(base))return value;
   const rest=value.slice(base.length);
   if(rest.startsWith("assets/")||["favicon.ico","apple-touch-icon.png","site.webmanifest"].some(x=>rest===x))return value;
   return base+"pt-br/"+rest;
