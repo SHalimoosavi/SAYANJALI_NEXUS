@@ -111,6 +111,18 @@ assert.deepEqual(englishSentenceFindings,[],"English sentences remain in generat
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const notFound=fs.readFileSync(path.join(root,"404.html"),"utf8");
 for(const phrase of ["location.pathname.includes(\"/pt-br/\")","document.documentElement.lang=\"pt-BR\"","Não foi possível encontrar esta página.","Ir para a página inicial",base+"pt-br/products/"])assert.ok(notFound.includes(phrase),"Localized 404 handling missing: "+phrase);
+const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'),"Sitemap must declare the XHTML namespace");
+for(const file of actualHtml){
+ const relative=file.replace(/^pt-br\//,"").replace(/index\.html$/,"");
+ const route=relative===""?"/":"/"+relative;
+ const portugueseUrl=base+"pt-br"+route;
+ const englishUrl=base+route;
+ assert.ok(sitemap.includes("<loc>"+portugueseUrl+"</loc>"),"Missing localized sitemap URL: "+portugueseUrl);
+ assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="en-IN" href="'+englishUrl+'"/>'),"Missing English sitemap alternate: "+route);
+ assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="pt-BR" href="'+portugueseUrl+'"/>'),"Missing Portuguese sitemap alternate: "+route);
+ assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="x-default" href="'+englishUrl+'"/>'),"Missing x-default sitemap alternate: "+route);
+}
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
 console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,genericCompanyAndLegalPages:genericFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
