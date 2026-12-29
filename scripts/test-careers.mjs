@@ -5,6 +5,8 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 import {buildCareersPages} from "./careers-build.mjs";
+import {localizeCareersHtml} from "./careers-i18n.mjs";
+import {loadLocale,translate} from "./i18n.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const readJson=name=>JSON.parse(fs.readFileSync(path.join(root,name),"utf8"));

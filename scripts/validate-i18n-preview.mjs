@@ -10,6 +10,7 @@ const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
  {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.jobDescription"]},
+ {file:"pt-br/careers/remote-freelance-business-development-lead-generation-associate/index.html",route:"/careers/remote-freelance-business-development-lead-generation-associate/",meta:"generic.careerJob",body:["localized.careers.jobTitle","localized.careers.jobDescription","localized.careers.jobCompensation","localized.careers.jobQualifications"]},
  {file:"pt-br/open-source/index.html",route:"/open-source/",meta:"generic.os",body:["localized.os.title","localized.os.lead","localized.os.projects"]},
  {file:"pt-br/syj-token/index.html",route:"/syj-token/",meta:"generic.token",body:["localized.token.text.0","localized.token.text.1","localized.token.text.13"]},
  {file:"pt-br/blockchain/index.html",route:"/blockchain/",meta:"generic.blockchain",body:["localized.blockchain.text.0","localized.blockchain.text.1","localized.blockchain.text.13"]},
@@ -98,7 +99,7 @@ for(const asset of assetRefs){
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
-assert.equal(actualHtml.length,46,"Expected 46 localized preview pages");
+assert.equal(actualHtml.length,47,"Expected 47 localized preview pages");
 for(const file of actualHtml){const html=fs.readFileSync(path.join(root,file),"utf8");assert.ok(!/NOT PRODUCTION-READY|NOT MAINNET-READY/.test(html),"Untranslated blockchain readiness banner remains in "+file);}
 
 const englishMarkers=/\b(the|and|with|from|this|that|for|is|are|to|of|in|on|not|when|what|who|how|can|will|does|do|a|an|as|by|or|be|it|its|their|our|we|you|your|has|have|was|were|but|if|which|than|while|into|before|after|at|they|them|these|those|there|here|about|without|through|using|based|built|designed|support|services|company|page|more|read|view|browse|learn|contact|apply|role|job|remote|work|home|email|phone|open|current|status|development|project|technology|software|business|leadership|team|profile|available|please|must|should|would|could|may|also|all|any|each|every|some|many|other|same|such|between|under|over|because|during|until|then|whether|where|why|whom|whose|frequently|questions|answers|overview|features|limitations|getting|started|related|products|details|evidence|repository|documentation|terms|privacy|security|operations|location|facts|application|form|submit|selected|file|error|attach|choose|responsibilities|qualifications|compensation|engagement|opportunities|process|management|international|global|client|quality|delivery|workflow|workflows|businesses|offers|describes|intended|remains|currently|according|following|however|therefore)\b/gi;
