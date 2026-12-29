@@ -393,6 +393,6 @@
     "product.syj-video-forge.tests": "GitHub Actions का एक रन मिला। रिपॉज़िटरी के QA मार्गदर्शन में भौतिक हार्डवेयर पर वास्तविक GPU इन्फ़रेंस सत्यापित नहीं है।",
     "product.syj-video-forge.limitations": "README के अनुसार वास्तविक हार्डवेयर पर इन्फ़रेंस तब तक असत्यापित है जब तक रिपोर्ट की समीक्षा न हो। GitHub Pages केवल स्टैटिक UI होस्ट करता है।",
     "product.syj-video-forge.metaDescription": "SYJ Video Forge टेक्स्ट-टू-वीडियो और इमेज-टू-वीडियो के लिए प्रयोगात्मक ऐप है, जिसमें स्टैटिक फ्रंटएंड, लोकल बैकएंड और प्लग करने योग्य इन्फ़रेंस प्रदाता हैं।",
-    "team.ausaja-abbas.alt": ""
+    "team.ausaja-abbas.alt": "औसाजा अब्बास, निदेशक और रियल एस्टेट प्रमुख का AA मोनोग्राम"
   }
 }
