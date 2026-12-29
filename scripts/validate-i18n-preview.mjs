@@ -25,9 +25,13 @@ for(const href of hrefs.filter(value=>value.startsWith(base))){
  if(href.includes("/assets/")||/\/(favicon\.ico|apple-touch-icon\.png|site\.webmanifest)$/.test(href))continue;
  assert.ok(href.startsWith(base+"pt-br/"),"Internal page link escaped preview locale: "+href);
 }
-const assets=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match=>match[1]).filter(value=>value.includes("/assets/"));
-assert.ok(assets.length>=3,"Expected CSS, JS and image assets");
-for(const asset of assets)assert.ok(asset.startsWith(base+"assets/"),"Asset path must remain rooted at site assets: "+asset);
+const assetRefs=[...html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)].flatMap(match=>match[1].split(",").map(part=>part.trim().split(/\\s+/)[0])).filter(value=>value.startsWith(base+"assets/"));
+assert.ok(assetRefs.length>=3,"Expected CSS, JS and image assets");
+const basePath=new URL(base).pathname;
+for(const asset of assetRefs){
+ const relative=new URL(asset).pathname.slice(basePath.length);
+ assert.ok(fs.existsSync(path.join(root,relative)),"Referenced asset file is missing from the build: "+asset);
+}
 assert.ok(!html.includes(base+"pt-br/assets/"),"Preview must not prefix static asset paths");
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");

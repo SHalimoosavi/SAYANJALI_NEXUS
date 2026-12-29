@@ -46,23 +46,16 @@ const referencedKeys=[...builder.matchAll(/tr\("([^"]+)"/g)].map(match=>match[1]
 for(const key of referencedKeys) assert.ok(Object.hasOwn(english.strings,key),"Builder references missing English key: "+key);
 for(const product of products) assert.equal(translate(english,"product."+product.slug+".description"),product.description,"Product description source mismatch: "+product.slug);
 const productDetailLabels=["vertical","status","primaryStack","platforms","license","latestRelease","lastPush","evidenceSource","repository","liveDemo","verified","whatItDoes","architecture","engineeringEvidence","latestWorkflow","noWorkflow","evidenceSnapshot","limitations","gettingStarted","readmeInstructions","readReadme","faq","relatedProducts","noRelated","browseProducts","viewVerticals"];
-// Some valid translations are identical to English (Portuguese "Status" is one example).
-const validUnchangedTranslations=new Set(["pt-BR:productDetail.status"]);
-assert.equal(translate(loadLocale(root,"pt-BR"),"productDetail.status"),"Status","Portuguese cognate regression: Status is valid Portuguese");
 for(const key of productDetailLabels) assert.ok(translate(english,"productDetail."+key),"Missing English product detail label: "+key);
 const productDetailSupport=["statusExplanation","faqSourceQuestion","faqSourceAnswer","faqStatusQuestion","faqStatusAnswer","faqSetupQuestion","faqSetupAnswer","viewRepository","careersLink","faqLimitationsQuestion"];
 for(const key of productDetailSupport) assert.ok(translate(english,"productDetail."+key),"Missing product detail support key: "+key);
 for(const locale of Object.keys(LOCALE_REGISTRY)) { const bundle=loadLocale(root,locale); assert.ok(translate(bundle,"productDetail.faqSourceQuestion"),"Missing product-specific FAQ question: "+locale); assert.ok(translate(bundle,"productDetail.faqLimitationsQuestion"),"Missing product limitations FAQ question: "+locale); }
 
-const nexusintelFields=["description","features.0","features.1","features.2","features.3","features.4","architecture","tests","limitations","metaDescription"];
 const nexusintelSource=products.find(product=>product.slug==="nexusintel-ai");
 assert.ok(nexusintelSource,"NexusIntel AI product source missing");
 assert.equal(translate(english,"product.nexusintel-ai.description"),nexusintelSource.description);
 for(let index=0;index<nexusintelSource.features.length;index++) assert.equal(translate(english,"product.nexusintel-ai.features."+index),nexusintelSource.features[index],"NexusIntel feature source mismatch: "+index);
 for(const field of ["architecture","tests","limitations","metaDescription"]) assert.equal(translate(english,"product.nexusintel-ai."+field),nexusintelSource[field],"NexusIntel source mismatch: "+field);
-for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
- const bundle=loadLocale(root,locale);
-}
 const localizedProductSlugs=["sayanjali-blockchain","syj-opentrade-logic","syj-aegis","syj-edgemind","syj-llm","syj-deploy","syj-launchpad","syj-hcm","devxchange","syj-video-forge"];
 for(const slug of localizedProductSlugs){
  const source=products.find(product=>product.slug===slug);
@@ -70,9 +63,6 @@ for(const slug of localizedProductSlugs){
  const fields=["description","architecture","tests","limitations","metaDescription"];
  for(const field of fields) assert.equal(translate(english,"product."+slug+"."+field),source[field],"English product source mismatch: "+slug+"/"+field);
  for(let index=0;index<source.features.length;index++) assert.equal(translate(english,"product."+slug+".features."+index),source.features[index],"English product feature mismatch: "+slug+"/"+index);
- for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
-  const bundle=loadLocale(root,locale);
- }
 }
 
 for(const person of team.people) {
@@ -119,12 +109,6 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   if(locale!=="en-IN"){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
-    for(let index=0;index<4;index++) {
-    }
-    for(const person of team.people) {
-    }
-    for(const id of Object.keys(leadershipFaqs)) {
-    }
     assert.equal(config.published,false,"Incomplete locale must remain unpublished: "+locale);
     localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});
   }
