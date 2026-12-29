@@ -73,7 +73,7 @@ function makeFormContext(appsScriptUrl,fetchImpl,messages={}){
  const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},SAYANJALI_CAREERS_MESSAGES:messages,location:{search:"?position=SYJ-BD-001"}};
  const document={querySelector:()=>form};
  const requests=[];
- const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:fetchImpl || (async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};})};
+ const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:async(url,options)=>{requests.push({url,options});if(fetchImpl)return fetchImpl(url,options);return {json:async()=>({ok:true,acknowledgementSent:true})};}};
  vm.createContext(context);vm.runInContext(client,context);
  return {handlers,position,status,submit,requests,fileInput};
 }
@@ -235,6 +235,6 @@ await ptFailure.handlers.submit({preventDefault(){}});
 assert.match(ptFailure.status.textContent,/Não foi possível confirmar o recebimento/);
 assert.equal(ptFailure.status.dataset.state,"error");
 assert.equal(ptFailure.submit.disabled,true);
-assert.equal(ptFailure.requests.length,0,"network failure test must not reach a live endpoint");
+assert.equal(ptFailure.requests.length,1,"network failure must be produced by the single mocked fetch; no live endpoint is contacted");
 
 console.log("Careers tests: client CV validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; configured production page PASS; isolated unconfigured page PASS; offline form guard and email fallback PASS; ambiguous network/CORS acknowledgement guidance and disabled retry PASS; duplicate response handling PASS; JobPosting dates and sitemap lastmod PASS; generated pt-BR Careers and job pages, Portuguese CV validation, offline/error/success messages and localized JobPosting schema PASS; all client requests mocked.");
