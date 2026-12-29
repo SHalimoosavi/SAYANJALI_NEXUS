@@ -11,6 +11,11 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  ["Application form","localized.careers.applicationForm"],["Complete the form below and attach your CV (PDF, DOC or DOCX, up to 5 MB).","localized.careers.formIntro"],["Full name","localized.careers.fullName"],["Email address","localized.careers.email"],["Phone / WhatsApp","localized.careers.phone"],["City / Country","localized.careers.cityCountry"],["Position","localized.careers.position"],["General application","localized.careers.generalApplication"],["Relevant experience","localized.careers.experience"],["Portfolio / LinkedIn / GitHub link (optional)","localized.careers.portfolioOptional"],["Availability","localized.careers.availability"],["Short message","localized.careers.message"],["CV / Resume","localized.careers.cv"],["PDF, DOC or DOCX · maximum 5 MB","localized.careers.cvHelp"],["Leave this field empty","localized.careers.leaveEmpty"],["I consent to SAYANJALI NEXUS using my application details and CV for recruitment review and follow-up.","localized.careers.consent"],["Submit application","localized.careers.submit"],["Careers frequently asked questions","localized.careers.faqHeading"],
  ["Position ID","localized.careers.positionId"],["Work arrangement","localized.careers.workArrangement"],["Applicant location","localized.careers.applicantLocation"],["Engagement","localized.careers.engagement"],["Posted","localized.careers.posted"],["Apply by","localized.careers.applyBy"],["Responsibilities","localized.careers.responsibilities"],["Who can apply","localized.careers.whoCanApply"],["Compensation and engagement","localized.careers.compAndEngagement"],["All career opportunities","localized.careers.allOpportunities"]
  ];
+ // Longest strings first: the short pairs below would otherwise break the job title apart.
+ replace("The current opening is "+job.title+".","localized.careers.openingOne",{title:tr("localized.careers.jobTitle")});
+ replace("Yes. "+job.title+" is remote and work from home.","localized.careers.faqA1Yes",{title:tr("localized.careers.jobTitle")});
+ replace(job.metaTitle,"localized.careers.jobMetaTitle");
+ replace(job.title,"localized.careers.jobTitle");
  for(const [source,key] of pairs)replace(source,key);
  replace("Online applications are not yet available.","localized.careers.onlineUnavailable");
  replace("Online applications are not yet available. Please email your CV and application details to "+email+".","localized.careers.offlineNotice",{email});
@@ -31,6 +36,7 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. Each vacancy states its work arrangement; the current opening is remote and work from home.","localized.careers.currentWorkLocation");
  replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. This position is remote and work from home, not an office-based Hyderabad vacancy.","localized.careers.jobWorkLocation");
  replace("This is a freelance, commission-only engagement. It does not include a fixed monthly salary.","localized.careers.jobCommissionNote");
+ html=html.replaceAll(">Compensation<",">Remuneração<");
  html=html.replaceAll("Careers / OPEN","Carreiras / ABERTA").replaceAll(" / OPEN"," / ABERTA");
  html=html.replaceAll(" / OPEN"," / ABERTA");
  html=html.replaceAll(">Open<",">Aberta<");
