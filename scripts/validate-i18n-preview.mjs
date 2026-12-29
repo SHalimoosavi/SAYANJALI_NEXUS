@@ -36,7 +36,7 @@ for(const spec of specs){
 const genericRoutes={docs:"/docs/",engineering:"/engineering/",roadmap:"/roadmap/",changelog:"/changelog/",press:"/press/",privacy:"/privacy/",terms:"/terms/",security:"/security/"};
 const genericFiles=[];
 for(const [slug,route] of Object.entries(genericRoutes)){
- const file="pt-br"+(route===" /"?"index.html":route.slice(1)+"index.html");
+ const file="pt-br/"+route.slice(1)+"index.html";
  const html=fs.readFileSync(path.join(root,file),"utf8");
  genericFiles.push(file);
  assert.match(html,/<html lang="pt-BR">/,"Wrong generic page language: "+slug);
