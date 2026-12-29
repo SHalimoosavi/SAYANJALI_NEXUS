@@ -124,6 +124,6 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
   fileHelp:"PDF, DOC ou DOCX · máximo de 5 MB"
  };
  const messageScript='<script>window.SAYANJALI_CAREERS_MESSAGES='+JSON.stringify(messages)+';</script>';
- html=html.replace(/(<script>window\\.SAYANJALI_CAREERS_CONFIG=[\\s\\S]*?<\\/script>)/, "$1"+messageScript);
+ html=html.replace(/(<script>window\.SAYANJALI_CAREERS_CONFIG=[\s\S]*?<\/script>)/, "$1"+messageScript);
  return html;
 }
