@@ -117,7 +117,7 @@ for(const file of actualHtml){
  const relative=file.replace(/^pt-br\//,"").replace(/index\.html$/,"");
  const route=relative===""?"/":"/"+relative;
  const portugueseUrl=base+"pt-br"+route;
- const englishUrl=base+route;
+ const englishUrl=base+route.replace(/^\/+/,"");
  assert.ok(sitemap.includes("<loc>"+portugueseUrl+"</loc>"),"Missing localized sitemap URL: "+portugueseUrl);
  assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="en-IN" href="'+englishUrl+'"/>'),"Missing English sitemap alternate: "+route);
  assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="pt-BR" href="'+portugueseUrl+'"/>'),"Missing Portuguese sitemap alternate: "+route);
