@@ -9,6 +9,7 @@ const pages=walk(localeRoot).filter(file=>file.endsWith(".html"));
 assert.equal(pages.length,30,"Expected four primary pages and 26 product detail pages");
 const routes=pages.map(file=>"/"+path.relative(root,file).replaceAll(path.sep,"/").replace(/index\.html$/,""));
 const browser=await chromium.launch({headless:true});
+fs.mkdirSync(path.join(root,"browser-screenshots"),{recursive:true});
 const results=[];
 try{
  for(const width of [320,375,768,1024,1440]){
