@@ -9,7 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
- {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.privacy"]},
+ {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.jobDescription"]},
  {file:"pt-br/open-source/index.html",route:"/open-source/",meta:"generic.os",body:["localized.os.title","localized.os.lead","localized.os.projects"]},
  {file:"pt-br/syj-token/index.html",route:"/syj-token/",meta:"generic.token",body:["localized.token.text.0","localized.token.text.1","localized.token.text.13"]},
  {file:"pt-br/blockchain/index.html",route:"/blockchain/",meta:"generic.blockchain",body:["localized.blockchain.text.0","localized.blockchain.text.1","localized.blockchain.text.13"]},
