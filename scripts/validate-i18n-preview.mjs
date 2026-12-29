@@ -4,35 +4,55 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadLocale,translate} from "./i18n.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const html=fs.readFileSync(path.join(root,"pt-br/index.html"),"utf8");
 const site=JSON.parse(fs.readFileSync(path.join(root,"data/site.json"),"utf8"));
 const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-assert.match(html,/<html lang="pt-BR">/,"Preview document language must be pt-BR");
-assert.ok(html.includes('<link rel="canonical" href="'+base+'pt-br/">'),"Preview canonical must target pt-br homepage");
-assert.ok(html.includes("<title>"+esc(translate(locale,"meta.home.title"))+"</title>"),"Preview title must be localized");
-assert.ok(html.includes('<meta name="description" content="'+esc(translate(locale,"meta.home.description"))+'">'),"Preview description must be localized");
-for(const [key,route] of [["nav.products","/products/"],["nav.ecosystem","/ecosystem/"],["nav.blockchain","/blockchain/"],["nav.docs","/docs/"],["nav.openSource","/open-source/"],["nav.careers","/careers/"],["nav.globalOperations","/global-operations/"],["nav.about","/about/"],["nav.founderTeam","/founder-team/"],["nav.contact","/contact/"]]){
- const label=esc(translate(locale,key));
- assert.ok(html.includes('href="'+base+"pt-br"+route+'">'+label+"</a>"),"Localized navigation link missing: "+key);
+const specs=[
+ {file:"pt-br/index.html",route:"/",meta:"home",body:["content.site.heroLine","content.site.about","page.home.facts","page.home.buildPublic"]},
+ {file:"pt-br/about/index.html",route:"/about/",meta:"about",body:["page.about.title","page.about.brand","page.about.facts","page.about.founderTeam","team.hyder-ali-khan.text"]},
+ {file:"pt-br/founder-team/index.html",route:"/founder-team/",meta:"team",body:["page.team.title","page.team.description","page.team.leadership","team.syed-ali-hasan-moosavi.text","team.hyder-ali-khan.text"]},
+ {file:"pt-br/products/index.html",route:"/products/",meta:"products",body:["page.products.title","page.products.description","page.products.catalogue"]}
+];
+const nav=[["nav.products","/products/"],["nav.ecosystem","/ecosystem/"],["nav.blockchain","/blockchain/"],["nav.docs","/docs/"],["nav.openSource","/open-source/"],["nav.careers","/careers/"],["nav.globalOperations","/global-operations/"],["nav.about","/about/"],["nav.founderTeam","/founder-team/"],["nav.contact","/contact/"]];
+const htmlByFile={};
+for(const spec of specs){
+ const html=fs.readFileSync(path.join(root,spec.file),"utf8");
+ htmlByFile[spec.file]=html;
+ assert.match(html,/<html lang="pt-BR">/,"Wrong document language: "+spec.file);
+ assert.ok(html.includes('<link rel="canonical" href="'+base+"pt-br"+(spec.route==="/" ? "/" : spec.route)+'">'),"Wrong localized canonical: "+spec.file);
+ assert.ok(html.includes("<title>"+esc(translate(locale,"meta."+spec.meta+".title"))+"</title>"),"Wrong localized title: "+spec.file);
+ assert.ok(html.includes('<meta name="description" content="'+esc(translate(locale,"meta."+spec.meta+".description"))+'">'),"Wrong localized description: "+spec.file);
+ for(const key of spec.body)assert.ok(html.includes(esc(translate(locale,key))),"Localized body content missing "+key+" in "+spec.file);
+ for(const [key,route] of nav){
+  assert.ok(html.includes('href="'+base+"pt-br"+route+'">'+esc(translate(locale,key))+"</a>"),"Localized navigation missing "+key+" in "+spec.file);
+ }
+ const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+ for(const href of hrefs.filter(value=>value.startsWith(base))){
+  if(href.includes("/assets/")||/\/(favicon\.ico|apple-touch-icon\.png|site\.webmanifest)$/.test(href))continue;
+  assert.ok(href.startsWith(base+"pt-br/"),"Internal page link escaped pt-BR prefix in "+spec.file+": "+href);
+ }
 }
-assert.ok(html.includes(esc(translate(locale,"content.site.heroLine"))),"Localized homepage hero/body copy missing");
-assert.ok(html.includes(esc(translate(locale,"content.site.about"))),"Localized homepage company body copy missing");
-assert.ok(html.includes(esc(translate(locale,"page.home.facts"))),"Localized homepage section heading missing");
-const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-for(const href of hrefs.filter(value=>value.startsWith(base))){
- if(href.includes("/assets/")||/\/(favicon\.ico|apple-touch-icon\.png|site\.webmanifest)$/.test(href))continue;
- assert.ok(href.startsWith(base+"pt-br/"),"Internal page link escaped preview locale: "+href);
+const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
+const productHtml=htmlByFile["pt-br/products/index.html"];
+for(const product of products)assert.ok(productHtml.includes(esc(translate(locale,"product."+product.slug+".description"))),"Missing translated catalogue description: "+product.slug);
+const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
+const teamHtml=htmlByFile["pt-br/founder-team/index.html"];
+for(const person of team.people){
+ assert.ok(teamHtml.includes(esc(translate(locale,"team."+person.id+".title"))),"Missing translated team title: "+person.id);
+ if(person.text)assert.ok(teamHtml.includes(esc(translate(locale,"team."+person.id+".text"))),"Missing translated team profile: "+person.id);
 }
-const assetRefs=[...html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)].flatMap(match=>match[1].split(",").map(part=>part.trim().split(/\\s+/)[0])).filter(value=>value.startsWith(base+"assets/"));
-assert.ok(assetRefs.length>=3,"Expected CSS, JS and image assets");
+const assetRefs=Object.values(htmlByFile).flatMap(html=>[...html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)].flatMap(match=>match[1].split(",").map(part=>part.trim().split(/\s+/)[0])).filter(value=>value.startsWith(base+"assets/")));
+assert.ok(assetRefs.length>=10,"Expected static CSS, JS, logo and portrait assets across primary pages");
 const basePath=new URL(base).pathname;
 for(const asset of assetRefs){
  const relative=new URL(asset).pathname.slice(basePath.length);
- assert.ok(fs.existsSync(path.join(root,relative)),"Referenced asset file is missing from the build: "+asset);
+ assert.ok(fs.existsSync(path.join(root,relative)),"Referenced asset file missing from build: "+asset);
 }
-assert.ok(!html.includes(base+"pt-br/assets/"),"Preview must not prefix static asset paths");
+const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
+const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
+assert.deepEqual(actualHtml,specs.map(spec=>spec.file).sort(),"Unexpected pt-BR HTML output set");
+for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
-console.log(JSON.stringify({locale:"pt-BR",file:"pt-br/index.html",canonical:base+"pt-br/",navigation:"10 translated links",localizedBody:true,metadata:true,assets:assets.length,tests:"passed"},null,2));
+console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
