@@ -36,6 +36,23 @@ for(const spec of specs){
 const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
 const productHtml=htmlByFile["pt-br/products/index.html"];
 for(const product of products)assert.ok(productHtml.includes(esc(translate(locale,"product."+product.slug+".description"))),"Missing translated catalogue description: "+product.slug);
+const productFiles=[];
+for(const product of products){
+ const route="/products/"+product.slug+"/";
+ const file="pt-br/products/"+product.slug+"/index.html";
+ const html=fs.readFileSync(path.join(root,file),"utf8");
+ productFiles.push(file);
+ assert.match(html,/<html lang="pt-BR">/,"Wrong product document language: "+product.slug);
+ assert.ok(html.includes('<link rel="canonical" href="'+base+"pt-br"+route+'">'),"Wrong product canonical: "+product.slug);
+ for(const key of ["description","architecture","tests","limitations","metaDescription"])assert.ok(html.includes(esc(translate(locale,"product."+product.slug+"."+key))),"Missing localized product "+key+": "+product.slug);
+ for(let i=0;i<product.features.length;i++)assert.ok(html.includes(esc(translate(locale,"product."+product.slug+".features."+i))),"Missing localized product feature "+i+": "+product.slug);
+ for(const key of ["productDetail.whatItDoes","productDetail.architecture","productDetail.engineeringEvidence","productDetail.limitations","productDetail.gettingStarted","productDetail.faq","productDetail.relatedProducts"])assert.ok(html.includes(esc(translate(locale,key))),"Missing localized product detail label "+key+": "+product.slug);
+ const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+ for(const href of hrefs.filter(value=>value.startsWith(base))){
+  if(href.includes("/assets/")||/\\/(favicon\\.ico|apple-touch-icon\\.png|site\\.webmanifest)$/.test(href))continue;
+  assert.ok(href.startsWith(base+"pt-br/"),"Product internal link escaped pt-BR prefix in "+product.slug+": "+href);
+ }
+}
 const localizedRepoCount=String(site.publicRepoCount)+" "+translate(locale,"page.home.fact.repositories")+" "+translate(locale,"page.home.fact.asOf");
 assert.ok(htmlByFile["pt-br/products/index.html"].includes(esc(localizedRepoCount)),"Products catalogue repository evidence line must be localized");
 const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
@@ -53,8 +70,8 @@ for(const asset of assetRefs){
 }
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
-assert.deepEqual(actualHtml,specs.map(spec=>spec.file).sort(),"Unexpected pt-BR HTML output set");
+assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...productFiles].sort(),"Unexpected pt-BR HTML output set");
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
-console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
+console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
