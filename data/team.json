@@ -56,13 +56,18 @@
       "nameSpelling": "Ausaja Abbas",
       "title": "Director and Real Estate Head",
       "text": "Strategic direction and organizational leadership. Contributing to the long-term vision and operational excellence of the enterprise.",
-      "source": null,
-      "crop": null,
-      "objectPosition": "50% 50%",
+      "source": "source-assets/team/ausaja-abbas-original.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 0.9990243902439024,
+        "height": 0.64,
+        "unit": "normalized"
+      },
+      "objectPosition": "47% 33%",
       "order": 3,
-      "kind": "monogram",
-      "monogram": "AA",
-      "alt": ""
+      "kind": "photo",
+      "alt": "Portrait of Ausaja Abbas, Director and Real Estate Head of SAYANJALI NEXUS"
     },
     {
       "id": "shabber-ali-khan",
