@@ -941,6 +941,10 @@
     "localized.careers.offlineNotice": "As candidaturas online ainda não estão disponíveis. Envie seu currículo e os dados da candidatura para {email}.",
     "localized.careers.summaryApply": "Candidate-se usando o formulário online abaixo e anexe seu currículo.",
     "localized.careers.currentWorkLocation": "A vaga atual é remota. Consulte o anúncio para conhecer as condições e os requisitos específicos.",
-    "localized.careers.pageTitle": "Carreiras na SAYANJALI NEXUS"
+    "localized.careers.pageTitle": "Carreiras na SAYANJALI NEXUS",
+    "localized.careers.footerStatement": "Construindo ecossistemas que fortalecem a humanidade por meio da tecnologia, sustentabilidade, saúde, agricultura e inovação.",
+    "localized.careers.footerQuote": "O futuro pertence a quem constrói ecossistemas, não apenas empresas.",
+    "localized.careers.rights": "Todos os direitos reservados.",
+    "localized.careers.engineeringRoadmap": "Roteiro de engenharia"
   }
 }
