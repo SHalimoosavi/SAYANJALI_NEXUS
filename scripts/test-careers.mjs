@@ -193,8 +193,9 @@ for(const [label,html] of [["Careers",ptCareers],["job",ptJob]]){
  assert.ok(html.includes(ptTranslate("footer.engineering")),"Engineering footer link must be translated");
  assert.ok(html.includes(ptTranslate("footer.roadmap")),"Roadmap footer link must be translated");
  assert.doesNotMatch(html,/>Engineering<|>Roadmap</,label+" footer must not retain translated labels in English");
- assert.ok(html.includes("window.SAYANJALI_CAREERS_MESSAGES="),label+" page must load Portuguese form messages");
+ if(label==="Careers")assert.ok(html.includes("window.SAYANJALI_CAREERS_MESSAGES="),"Careers page must load Portuguese form messages");
 }
+assert.ok(ptJob.includes(site.siteUrl+"pt-br/careers/?position=SYJ-BD-001#application"),"Portuguese job page apply CTA must open the Portuguese Careers form with its position preselected");
 const ptMessages=messagesFrom(ptCareers);
 assert.equal(ptMessages.fileRequired,"Anexe seu currículo.");
 assert.equal(ptMessages.fileType,"O currículo deve estar em formato PDF, DOC ou DOCX.");
