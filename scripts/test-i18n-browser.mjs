@@ -17,7 +17,8 @@ try{
   await page.route("https://shalimoosavi.github.io/SAYANJALI_NEXUS/**",async routeRequest=>{
    const requested=new URL(routeRequest.request().url());
    const localPath=requested.pathname.replace(/^\/SAYANJALI_NEXUS\//,"/");
-   await routeRequest.continue({url:"http://127.0.0.1:4173"+localPath+requested.search});
+   const response=await routeRequest.fetch({url:"http://127.0.0.1:4173"+localPath+requested.search});
+   await routeRequest.fulfill({response});
   });
   for(const route of routes){
    const response=await page.goto("http://127.0.0.1:4173"+route,{waitUntil:"networkidle"});
