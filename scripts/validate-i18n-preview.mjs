@@ -12,7 +12,9 @@ const specs=[
  {file:"pt-br/index.html",route:"/",meta:"home",body:["content.site.heroLine","content.site.about","page.home.facts","page.home.buildPublic"]},
  {file:"pt-br/about/index.html",route:"/about/",meta:"about",body:["page.about.title","page.about.brand","page.about.facts","page.about.founderTeam","team.hyder-ali-khan.text"]},
  {file:"pt-br/founder-team/index.html",route:"/founder-team/",meta:"team",body:["page.team.title","page.team.description","page.team.leadership","team.syed-ali-hasan-moosavi.text","team.hyder-ali-khan.text"]},
- {file:"pt-br/products/index.html",route:"/products/",meta:"products",body:["page.products.title","page.products.description","page.products.catalogue"]}
+ {file:"pt-br/products/index.html",route:"/products/",meta:"products",body:["page.products.title","page.products.description","page.products.catalogue"]},
+ {file:"pt-br/ecosystem/index.html",route:"/ecosystem/",meta:"generic.ecosystem",body:["localized.ecosystem.title","localized.ecosystem.lead","localized.ecosystem.section.verticals","localized.ecosystem.section.relationships"]},
+ {file:"pt-br/founder-team/hyder-ali-khan/index.html",route:"/founder-team/hyder-ali-khan/",meta:"generic.hyder",body:["localized.hyder.lead","localized.hyder.section","localized.hyder.roleSummary"]}
 ];
 const nav=[["nav.products","/products/"],["nav.ecosystem","/ecosystem/"],["nav.blockchain","/blockchain/"],["nav.docs","/docs/"],["nav.openSource","/open-source/"],["nav.careers","/careers/"],["nav.globalOperations","/global-operations/"],["nav.about","/about/"],["nav.founderTeam","/founder-team/"],["nav.contact","/contact/"]];
 const htmlByFile={};
@@ -47,7 +49,7 @@ for(const [slug,route] of Object.entries(genericRoutes)){
  for(const [key,navRoute] of nav)assert.ok(html.includes('href="'+base+"pt-br"+navRoute+'">'+esc(translate(locale,key))+"</a>"),"Localized navigation missing "+key+" on "+slug);
  const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
  for(const href of hrefs.filter(value=>value.startsWith(base))){
-  if(href.includes("/assets/")||/\\/(favicon\\.ico|apple-touch-icon\\.png|site\\.webmanifest)$/.test(href))continue;
+  if(href.includes("/assets/")||/\/(favicon\.ico|apple-touch-icon\.png|site\.webmanifest)$/.test(href))continue;
   assert.ok(href.startsWith(base+"pt-br/"),"Generic internal link escaped pt-BR prefix in "+slug+": "+href);
  }
 }
@@ -68,7 +70,7 @@ for(const product of products){
  for(const key of ["productDetail.whatItDoes","productDetail.architecture","productDetail.engineeringEvidence","productDetail.limitations","productDetail.gettingStarted","productDetail.faq","productDetail.relatedProducts"])assert.ok(html.includes(esc(translate(locale,key))),"Missing localized product detail label "+key+": "+product.slug);
  const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
  for(const href of hrefs.filter(value=>value.startsWith(base))){
-  if(href.includes("/assets/")||/\\/(favicon\\.ico|apple-touch-icon\\.png|site\\.webmanifest)$/.test(href))continue;
+  if(href.includes("/assets/")||/\/(favicon\.ico|apple-touch-icon\.png|site\.webmanifest)$/.test(href))continue;
   assert.ok(href.startsWith(base+"pt-br/"),"Product internal link escaped pt-BR prefix in "+product.slug+": "+href);
  }
 }
@@ -90,6 +92,22 @@ for(const asset of assetRefs){
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
+assert.equal(actualHtml.length,40,"Expected four primary pages, ecosystem and Hyder profile, 26 product details and eight company/legal pages");
+
+const englishMarkers=/\b(the|and|with|from|this|that|for|is|are|to|of|in|on|not|when|what|who|how|can|will|does|do|a|an|as|by|or|be|it|its|their|our|we|you|your|has|have|was|were|but|if|which|than|while|into|before|after|at|they|them|these|those|there|here|about|without|through|using|based|built|designed|support|services|company|page|more|read|view|browse|learn|contact|apply|role|job|remote|work|home|email|phone|open|current|status|development|project|technology|software|business|leadership|team|profile|available|please|must|should|would|could|may|also|all|any|each|every|some|many|other|same|such|between|under|over|because|during|until|then|whether|where|why|whom|whose|frequently|questions|answers|overview|features|limitations|getting|started|related|products|details|evidence|repository|documentation|terms|privacy|security|operations|location|facts|application|form|submit|selected|file|error|attach|choose|responsibilities|qualifications|compensation|engagement|opportunities|process|management|international|global|client|quality|delivery|workflow|workflows|businesses|offers|describes|intended|remains|currently|according|following|however|therefore)\b/gi;
+const portugueseMarkers=/\b(o|a|os|as|de|da|do|das|dos|em|no|na|nos|nas|para|por|com|sem|que|uma|um|e|ou|é|são|está|estão|foi|ser|como|mais|menos|não|seu|sua|seus|suas|este|esta|esse|essa|ao|aos|à|às|também|entre|sobre|cada|pelo|pela|pelos|pelas|apenas|pode|podem|deve|devem|será|serão|tem|têm|já|ainda|quando|onde|quem|qual|quais|porque|durante|após|antes|até|desde|caso|outra|outro|outras|outros|todos|todas|muitos|muitas|alguns|algumas|foi|foram|sua|seus)\b/i;
+const htmlText=html=>html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<svg[\s\S]*?<\/svg>/gi," ").replace(/<pre[\s\S]*?<\/pre>/gi," ").replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g," ").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi," ").replace(/&[a-z#0-9]+;/gi," ").replace(/\s+/g," ").trim();
+const englishSentenceFindings=[];
+for(const file of actualHtml){
+ const html=fs.readFileSync(path.join(root,file),"utf8");
+ const sentences=htmlText(html).split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>=6);
+ for(const sentence of sentences){
+  const markers=sentence.match(englishMarkers)||[];
+  if(markers.length>=2&&!portugueseMarkers.test(sentence))englishSentenceFindings.push(file+": "+sentence.slice(0,240));
+ }
+}
+assert.deepEqual(englishSentenceFindings,[],"English sentences remain in generated pt-BR pages: "+englishSentenceFindings.join(" | "));
+
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const notFound=fs.readFileSync(path.join(root,"404.html"),"utf8");
 for(const phrase of ["location.pathname.includes(\"/pt-br/\")","document.documentElement.lang=\"pt-BR\"","Não foi possível encontrar esta página.","Ir para a página inicial",base+"pt-br/products/"])assert.ok(notFound.includes(phrase),"Localized 404 handling missing: "+phrase);
