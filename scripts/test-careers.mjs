@@ -184,7 +184,7 @@ const ptCareers=localizeCareersHtml({html:ptPages["/careers/"],route:"/careers/"
 const ptJobRoute="/careers/"+jobs[0].slug+"/";
 const ptJob=localizeCareersHtml({html:ptPages[ptJobRoute],route:ptJobRoute,site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
 function messagesFrom(html){
- const match=html.match(/window\\.SAYANJALI_CAREERS_MESSAGES=(\\{[\\s\\S]*?\\});/);
+ const prefix="window.SAYANJALI_CAREERS_MESSAGES=";const start=html.indexOf(prefix);const end=html.indexOf(";</script>",start);const raw=start>=0&&end>start?html.slice(start+prefix.length,end):"";
  assert.ok(match,"localized Careers page must inject Portuguese client messages");
  return JSON.parse(match[1]);
 }
@@ -221,7 +221,7 @@ assert.equal(ptInvalid.requests.length,0,"Portuguese validation must not submit 
 const ptOffline=makeFormContext("",undefined,ptMessages);
 await ptOffline.handlers.submit({preventDefault(){}});
 assert.match(ptOffline.status.textContent,/As candidaturas online ainda não estão configuradas/);
-assert.match(ptOffline.status.textContent,/careers\\.sayanjali@gmail\\.com/);
+assert.ok(ptOffline.status.textContent.includes("careers.sayanjali@gmail.com"));
 assert.equal(ptOffline.status.dataset.state,"error");
 assert.equal(ptOffline.requests.length,0,"offline Portuguese form must not call any endpoint");
 const ptSuccess=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:true,acknowledgementSent:true})}),ptMessages);
