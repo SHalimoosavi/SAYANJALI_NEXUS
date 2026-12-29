@@ -100,13 +100,13 @@ function factsSection(items){return section(tr("page.home.facts"),facts(items));
 function productCard(p){return card(p.name,tr("product."+p.slug+".description"),"/products/"+p.slug+"/",tr("status."+p.status));}
 function productPage(p){
  const path="/products/"+p.slug+"/";
- const category=({"Enterprise SaaS":"SaaS","Blockchain & Web3":"blockchain","Trade & Compliance":"compliance","Cybersecurity & OSINT":"security","AI & LLM Infrastructure":"AI runtime","Artificial Intelligence":"AI software","Developer Tools & Open Source":"developer tool","Industrial & Logistics Technology":"industrial software","Real Estate & Smart Infrastructure":"property software","Logistics & Transportation":"logistics software","E-Commerce":"marketplace software"})[p.vertical]||"software";
+ const category=Object.hasOwn(locale.strings,"productVertical."+p.vertical)?tr("productVertical."+p.vertical):({"Enterprise SaaS":"SaaS","Blockchain & Web3":"blockchain","Trade & Compliance":"compliance","Cybersecurity & OSINT":"security","AI & LLM Infrastructure":"AI runtime","Artificial Intelligence":"AI software","Developer Tools & Open Source":"developer tool","Industrial & Logistics Technology":"industrial software","Real Estate & Smart Infrastructure":"property software","Logistics & Transportation":"logistics software","E-Commerce":"marketplace software"})[p.vertical]||"software";
  const productKey="product."+p.slug+".";
  const productText=(field,index)=>{const key=productKey+field+(index===undefined?"":"."+index);if(locale.locale==="en-IN"||!Object.hasOwn(locale.strings,key))return index===undefined?p[field]:p[field]?.[index];return tr(key);};
  const desc=productText("metaDescription");
  const title=(p.name+" | "+category+" | SAYANJALI NEXUS").length<=60?(p.name+" | "+category+" | SAYANJALI NEXUS"):(p.name+" | "+category).slice(0,60);
  const items=[
-  [tr("productDetail.vertical"),esc(p.vertical)],
+  [tr("productDetail.vertical"),esc(category)],
   [tr("productDetail.status"),'<span class="badge">'+tr("status."+p.status)+'</span> — '+esc(tr("productDetail.statusExplanation"))],
   [tr("productDetail.primaryStack"),esc(p.stack.join(", "))],
   ...(p.platforms?[[tr("productDetail.platforms"),esc(p.platforms.join(", "))]]:[]),
