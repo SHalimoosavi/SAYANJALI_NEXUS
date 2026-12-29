@@ -42,6 +42,22 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='source-assets/' --exclude='node_modules/' --exclude='_site/' ./ _site/
           node scripts/validate-team-assets.mjs _site
+      - name: Install Playwright Chromium
+        working-directory: branch
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Browser-test pt-BR at required viewport widths
+        working-directory: branch
+        run: |
+          python3 -m http.server 4173 --directory _site > "$RUNNER_TEMP/pt-br-preview-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pt-br-preview-server.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/pt-br/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/pt-br/ > /dev/null
+          node scripts/test-i18n-browser.mjs
       - name: Verify preview leaves English output unchanged
         run: |
           set -euo pipefail
