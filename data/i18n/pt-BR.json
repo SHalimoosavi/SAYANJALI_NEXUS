@@ -939,6 +939,8 @@
     "localized.careers.heroLead": "A SAYANJALI NEXUS PRIVATE LIMITED é uma empresa de tecnologia sediada em Hyderabad, Telangana, Índia, que desenvolve produtos de IA, infraestrutura blockchain e software empresarial. {opening}",
     "localized.careers.openingOne": "A vaga atualmente aberta é {title}.",
     "localized.careers.offlineNotice": "As candidaturas online ainda não estão disponíveis. Envie seu currículo e os dados da candidatura para {email}.",
-    "localized.careers.summaryApply": "Candidate-se usando o formulário online abaixo e anexe seu currículo."
+    "localized.careers.summaryApply": "Candidate-se usando o formulário online abaixo e anexe seu currículo.",
+    "localized.careers.currentWorkLocation": "A vaga atual é remota. Consulte o anúncio para conhecer as condições e os requisitos específicos.",
+    "localized.careers.pageTitle": "Carreiras na SAYANJALI NEXUS"
   }
 }

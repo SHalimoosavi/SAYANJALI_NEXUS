@@ -2,6 +2,7 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 export function localizeCareersHtml({html,route,site,jobs,careersConfig,translate}){
  const job=jobs[0],email=careersConfig.applicationEmail,base=site.siteUrl;
  const tr=(key,values={})=>translate(key,values);
+ html=html.replaceAll("Careers at SAYANJALI NEXUS",tr("localized.careers.pageTitle"));
  const replace=(source,key,values={})=>{html=html.replaceAll(source,tr(key,values));};
  const pairs=[
  ["Products","localized.careers.navProducts"],["Ecosystem","localized.careers.navEcosystem"],["Blockchain","localized.careers.navBlockchain"],["Docs","localized.careers.navDocs"],["Open Source","localized.careers.navOpenSource"],["Careers","localized.careers.navCareers"],["About","localized.careers.navAbout"],["Contact","localized.careers.navContact"],
@@ -24,10 +25,11 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  replace(job.compensation,"localized.careers.jobCompensation");
  replace("Qualified candidates in "+job.applicantCountry+" may apply. "+job.qualifications,"localized.careers.faqA3Yes",{country:job.applicantCountry,qualifications:tr("localized.careers.jobQualifications")});
  replace("The system attempts to email an acknowledgement after the application is received. The team reviews applications and contacts candidates when there is a suitable next step.","localized.careers.faqA4Configured");
- replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. Each vacancy states its work arrangement; the current opening is remote and work from home.","A vaga atual é remota. Consulte o anúncio para conhecer as condições e os requisitos específicos.");
+ replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. Each vacancy states its work arrangement; the current opening is remote and work from home.","localized.careers.currentWorkLocation");
  replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. This position is remote and work from home, not an office-based Hyderabad vacancy.","localized.careers.jobWorkLocation");
  replace("This is a freelance, commission-only engagement. It does not include a fixed monthly salary.","localized.careers.jobCommissionNote");
  replace("Careers / OPEN","Carreiras / ABERTA");
+ html=html.replaceAll(" / OPEN"," / ABERTA");
  replace("Open","Aberta");
  replace(job.category,"localized.careers.jobCategory");
  replace(job.title,"localized.careers.jobTitle");
