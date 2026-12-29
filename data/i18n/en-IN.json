@@ -377,6 +377,21 @@
     "product.syj-video-forge.architecture": "The repository separates the static web interface from a local backend and worker/inference environment.",
     "product.syj-video-forge.tests": "A GitHub Actions run was found. Real GPU inference on physical hardware is explicitly not verified in the repository's QA guidance.",
     "product.syj-video-forge.limitations": "The README says real-hardware inference remains unverified until a report is reviewed. GitHub Pages hosts only the static UI.",
-    "product.syj-video-forge.metaDescription": "SYJ Video Forge is an experimental text-to-video and image-to-video app with a static frontend, local backend and pluggable inference providers."
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge is an experimental text-to-video and image-to-video app with a static frontend, local backend and pluggable inference providers.",
+    "product.syj-gridsync-os.description": "Industrial edge middleware for telemetry ingestion, grid-constraint validation and distributed energy resource orchestration.",
+    "product.syj-talentflow-cli.description": "A recruitment automation CLI for resume parsing, candidate matching, interview preparation and recruiter communications.",
+    "product.syj-leadforge.description": "An open-source lead qualification and website-audit toolkit for freelancers, web developers and agencies.",
+    "product.syj-quickstock-sync.description": "An offline inventory application for small vendors with local stock records, sales, dispatch, restocking and reports.",
+    "product.syj-mail-intelligence-ai.description": "A self-hostable email assistant for Gmail classification, importance scoring, summaries and reply drafting using local models.",
+    "product.syj-gst-reconciliation.description": "A Python tool for reconciling supplier and purchase GST invoice workbooks and producing Excel reports.",
+    "product.syj-re-workstation.description": "A command-line toolkit for static APK inspection, metadata extraction, permissions review and report comparison.",
+    "product.ai-zara-web-widget.description": "An embeddable floating chat widget for adding an AI assistant interface to a website.",
+    "product.syj-github-optimiser.description": "A command-line tool for automating GitHub profile README, repository topics and release workflows.",
+    "product.syj-personality-for-github.description": "A GitHub profile analysis tool that scores public profile signals and produces archetypes, charts and shareable cards.",
+    "product.syj-calling-crm.description": "A lightweight CRM for tracking leads and calls, built with a Node.js service and TypeScript application stack.",
+    "product.syj-os.description": "A browser-based virtual-device simulator prototype for exploring system interface and product concepts.",
+    "product.syj-canvasforge.description": "A browser-based PDF, image and document editor that processes files on the client side.",
+    "product.syj-property-sync.description": "A property-listing synchronization proof of concept demonstrating validation, normalization and duplicate detection.",
+    "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems."
   }
 }
