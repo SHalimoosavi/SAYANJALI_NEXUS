@@ -209,8 +209,8 @@ if(previewMode){
  const requestedCareerPage=process.env.I18N_PREVIEW_CAREERS_PAGE||"";
  if(requestedCareerPage==="careers"||requestedCareerPage==="job"){
   const careerPages=buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest});
-  const route=requestedCareerPage==="careers"?"/careers/":"/careers/"+jobs[0].slug+"/";
-  built[route]=localizeCareersHtml({html:careerPages[route],route,site,jobs,careersConfig,translate:(key,values)=>tr(key,values)});
+  const routes=requestedCareerPage==="job"?["/careers/","/careers/"+jobs[0].slug+"/"]:["/careers/"];
+  for(const route of routes)built[route]=localizeCareersHtml({html:careerPages[route],route,site,jobs,careersConfig,translate:(key,values)=>tr(key,values)});
  }
 }else Object.assign(built,buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest}));
 if(!previewMode)for(const job of jobs){const html=built["/careers/"+job.slug+"/"];const marker='<script type="application/ld+json">';const start=html?html.indexOf(marker):-1;const end=start<0?-1:html.indexOf("</script>",start);if(start<0||end<0)throw new Error("JobPosting JSON-LD missing: "+job.id);const graph=JSON.parse(html.slice(start+marker.length,end))["@graph"];const posting=graph.find(x=>x["@type"]==="JobPosting");if(!posting)throw new Error("JobPosting schema missing: "+job.id);for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(posting[key]===undefined||posting[key]===null||posting[key]==="")throw new Error("JobPosting "+job.id+" missing schema field "+key);if(Date.parse(posting.validThrough+"T23:59:59Z")<Date.now())throw new Error("Expired JobPosting schema: "+job.id);if(posting.baseSalary!==undefined)throw new Error("Do not publish an unverified baseSalary: "+job.id);}
