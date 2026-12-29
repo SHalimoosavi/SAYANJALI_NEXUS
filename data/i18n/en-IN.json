@@ -392,6 +392,17 @@
     "product.syj-os.description": "A browser-based virtual-device simulator prototype for exploring system interface and product concepts.",
     "product.syj-canvasforge.description": "A browser-based PDF, image and document editor that processes files on the client side.",
     "product.syj-property-sync.description": "A property-listing synchronization proof of concept demonstrating validation, normalization and duplicate detection.",
-    "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems."
+    "product.syj-logistics-fabric.description": "A self-hostable reference node for sharing signed shipment events between independently operated logistics systems.",
+    "productVertical.Enterprise SaaS": "SaaS",
+    "productVertical.Blockchain & Web3": "blockchain",
+    "productVertical.Trade & Compliance": "compliance",
+    "productVertical.Cybersecurity & OSINT": "security",
+    "productVertical.AI & LLM Infrastructure": "AI runtime",
+    "productVertical.Artificial Intelligence": "AI software",
+    "productVertical.Developer Tools & Open Source": "developer tool",
+    "productVertical.Industrial & Logistics Technology": "industrial software",
+    "productVertical.Real Estate & Smart Infrastructure": "property software",
+    "productVertical.Logistics & Transportation": "logistics software",
+    "productVertical.E-Commerce": "marketplace software"
   }
 }
