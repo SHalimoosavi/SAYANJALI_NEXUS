@@ -9,7 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
- {file:"pt-br/faq/index.html",route:"/faq/",meta:"faq",body:["faq.page.title","faq.page.lead","faq.page.section","faq.page.0.question","faq.page.19.answer"]},
+ {file:"pt-br/faq/index.html",route:"/faq/",meta:"generic.faq",body:["localized.faq.title","localized.faq.lead","localized.faq.section","localized.faq.0.question","localized.faq.19.answer"]},
  {file:"pt-br/index.html",route:"/",meta:"home",body:["content.site.heroLine","content.site.about","page.home.facts","page.home.buildPublic"]},
  {file:"pt-br/about/index.html",route:"/about/",meta:"about",body:["page.about.title","page.about.brand","page.about.facts","page.about.founderTeam","team.hyder-ali-khan.text"]},
  {file:"pt-br/founder-team/index.html",route:"/founder-team/",meta:"team",body:["page.team.title","page.team.description","page.team.leadership","team.syed-ali-hasan-moosavi.text","team.hyder-ali-khan.text"]},
