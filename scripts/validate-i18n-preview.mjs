@@ -123,6 +123,12 @@ for(const file of actualHtml){
  assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="pt-BR" href="'+portugueseUrl+'"/>'),"Missing Portuguese sitemap alternate: "+route);
  assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="x-default" href="'+englishUrl+'"/>'),"Missing x-default sitemap alternate: "+route);
 }
+for(const file of actualHtml){
+ const relative=file.replace(/^pt-br\//,"");
+ const englishFile=relative;
+ const englishHtml=fs.readFileSync(path.join(root,englishFile),"utf8");
+ assert.ok(englishHtml.includes('hreflang="en-IN"')&&englishHtml.includes('hreflang="pt-BR"')&&englishHtml.includes('hreflang="x-default"'),"English page is missing reciprocal hreflang: "+englishFile);
+}
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
 console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,genericCompanyAndLegalPages:genericFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
