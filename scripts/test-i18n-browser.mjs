@@ -14,11 +14,17 @@ const results=[];
 try{
  for(const width of [320,375,768,1024,1440]){
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+  await page.route("https://shalimoosavi.github.io/SAYANJALI_NEXUS/**",async routeRequest=>{
+   const requested=new URL(routeRequest.request().url());
+   const localPath=requested.pathname.replace(/^\\/SAYANJALI_NEXUS\\//,"/");
+   await routeRequest.continue({url:"http://127.0.0.1:4173"+localPath+requested.search});
+  });
   for(const route of routes){
    const response=await page.goto("http://127.0.0.1:4173"+route,{waitUntil:"networkidle"});
    assert.ok(response&&response.status()===200,"HTTP failure at "+width+"px: "+route);
    const state=await page.evaluate(()=>({lang:document.documentElement.lang,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,title:document.title}));
    assert.equal(state.lang,"pt-BR","Wrong language at "+route);
+   assert.ok(state.title.length>0,"Missing page title at "+route);
    assert.ok(state.scrollWidth<=state.clientWidth+1,"Horizontal overflow at "+width+"px: "+route+" ("+state.scrollWidth+">"+state.clientWidth+")");
   }
   await page.goto("http://127.0.0.1:4173/pt-br/",{waitUntil:"networkidle"});
