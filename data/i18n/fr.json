@@ -393,6 +393,6 @@
     "product.syj-video-forge.tests": "Une exécution GitHub Actions a été trouvée. L’inférence GPU réelle sur matériel physique n’est pas vérifiée dans les consignes QA du dépôt.",
     "product.syj-video-forge.limitations": "Le README précise que l’inférence sur matériel réel reste non vérifiée tant qu’un rapport n’a pas été examiné. GitHub Pages héberge uniquement l’interface statique.",
     "product.syj-video-forge.metaDescription": "SYJ Video Forge est une application expérimentale de génération vidéo à partir de texte et d’images, avec frontend statique, backend local et fournisseurs d’inférence modulaires.",
-    "team.ausaja-abbas.alt": ""
+    "team.ausaja-abbas.alt": "Monogramme AA d’Ausaja Abbas, directrice et responsable immobilier"
   }
 }
