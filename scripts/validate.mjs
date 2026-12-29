@@ -206,7 +206,7 @@ if(fs.existsSync(artworkDir)){
   if(/#008000|#3FA535|rgba\(0,\s*128,\s*0|#142018|#8B4513|#0A0A0A|#FFD700/i.test(svg))errors.push("Global Operations SVG contains a retired green/legacy palette value: "+file);
  }
 }
-const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls)if(!routes.some(r=>abs(r)===u))errors.push("Sitemap contains unexpected URL "+u);
+const urls=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);for(const r of routes)if(!urls.includes(abs(r)))errors.push("Sitemap missing "+r);for(const u of urls){if(routes.some(r=>abs(r)===u))continue;const prefix=site.siteUrl+"pt-br/";if(u.startsWith(prefix)){const route="/"+u.slice(prefix.length);const previewFile=path.join(root,"pt-br",route.slice(1),"index.html");if(routes.includes(route)&&fs.existsSync(previewFile)&&fs.readFileSync(previewFile,"utf8").includes('<html lang="pt-BR">'))continue;}errors.push("Sitemap contains unexpected URL "+u);}
 if(!fs.readFileSync(path.join(root,"robots.txt"),"utf8").includes("Sitemap: "+site.siteUrl+"sitemap.xml"))errors.push("robots.txt sitemap mismatch");
 if(!fs.readFileSync(path.join(root,"404.html"),"utf8").includes('name="robots" content="noindex, follow"'))errors.push("404 noindex missing");
 const css=fs.statSync(path.join(root,"assets/site.css")).size,js=fs.statSync(path.join(root,"assets/site.js")).size,homeSize=fs.statSync(path.join(root,"index.html")).size;if(css>60*1024)errors.push("CSS exceeds 60 KB");if(js>30*1024)errors.push("JS exceeds 30 KB");if(homeSize+css+js>250*1024)errors.push("Home first-load exceeds 250 KB");
