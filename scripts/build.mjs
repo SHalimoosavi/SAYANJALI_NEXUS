@@ -106,7 +106,7 @@ function factsSection(items){return section(tr("page.home.facts"),facts(items));
 function productCard(p){return card(p.name,tr("product."+p.slug+".description"),"/products/"+p.slug+"/",tr("status."+p.status));}
 function productPage(p){
  const path="/products/"+p.slug+"/";
- const category=tr("productVertical."+p.vertical);
+ const category=previewMode?tr("productVertical."+p.vertical):p.vertical;
  const productKey="product."+p.slug+".";
  const productText=(field,index)=>{const key=productKey+field+(index===undefined?"":"."+index);if(locale.locale==="en-IN"||!Object.hasOwn(locale.strings,key))return index===undefined?p[field]:p[field]?.[index];return tr(key);};
  const desc=productText("metaDescription");
