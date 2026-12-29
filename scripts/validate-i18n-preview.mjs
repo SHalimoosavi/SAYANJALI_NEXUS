@@ -110,7 +110,7 @@ assert.deepEqual(englishSentenceFindings,[],"English sentences remain in generat
 
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const notFound=fs.readFileSync(path.join(root,"404.html"),"utf8");
-for(const phrase of ["location.pathname.includes(\"/pt-br/\")","document.documentElement.lang=\"pt-BR\"","Não foi possível encontrar esta página.","Ir para a página inicial",base+"pt-br/products/"])assert.ok(notFound.includes(phrase),"Localized 404 handling missing: "+phrase);
+for(const phrase of ["location.pathname.includes(\"/pt-br/\")","document.documentElement.lang=\"pt-BR\"","Não foi possível encontrar esta página.","Ir para a página inicial","base+\"pt-br/products/\""])assert.ok(notFound.includes(phrase),"Localized 404 handling missing: "+phrase);
 const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
 assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'),"Sitemap must declare the XHTML namespace");
 for(const file of actualHtml){
