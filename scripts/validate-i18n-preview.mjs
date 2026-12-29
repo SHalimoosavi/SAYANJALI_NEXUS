@@ -142,3 +142,23 @@ for(const file of actualHtml){
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
 console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,genericCompanyAndLegalPages:genericFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
+
+// Every link into /pt-br/ must point at a generated file.
+{
+ // Service pages not translated yet. Remove each slug when its page is added.
+ const pending=new Set(["data-entry-processing","virtual-assistance","lead-generation","email-chat-support","voice-call-centre","crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
+ const siteBase="https://shalimoosavi.github.io/SAYANJALI_NEXUS/pt-br/";
+ const dir=path.join(root,"pt-br"),missing=[];
+ for(const name of fs.readdirSync(dir,{recursive:true}).filter(n=>n.endsWith(".html"))){
+  const page=fs.readFileSync(path.join(dir,name),"utf8");
+  for(const [,href] of page.matchAll(/<a\s[^>]*?href="([^"]+)"/g)){
+   if(!href.startsWith(siteBase))continue;
+   let target=href.slice(siteBase.length).split(/[?#]/)[0];
+   if(target===""||target.endsWith("/"))target+="index.html";
+   if(!fs.existsSync(path.join(dir,target))&&!pending.has(target.replace(/index\.html$/,"")))missing.push(name+" -> "+target);
+  }
+ }
+ assert.deepEqual(missing,[],"Links to missing pt-BR pages");
+ for(const route of pending)assert.ok(!fs.existsSync(path.join(dir,route,"index.html")),"Remove from pending list: "+route);
+ console.log("pt-BR link check passed; pending pages: "+pending.size);
+}

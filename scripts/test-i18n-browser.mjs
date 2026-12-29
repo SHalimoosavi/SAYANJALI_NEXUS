@@ -35,3 +35,35 @@ try{
  }
 }finally{await browser.close();}
 console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:results},null,2));
+
+// Language selector: same page in the other language, with and without JavaScript.
+{
+ const browser=await chromium.launch({headless:true});
+ const site="https://shalimoosavi.github.io/SAYANJALI_NEXUS/";
+ const failures=[];
+ for(const javaScriptEnabled of [true,false])for(const width of [375,1440]){
+  const context=await browser.newContext({javaScriptEnabled,viewport:{width,height:900}});
+  const page=await context.newPage();
+  await page.route(site+"**",async request=>{
+   const url=new URL(request.request().url());
+   const response=await request.fetch({url:"http://127.0.0.1:4173/"+url.pathname.replace(/^\/SAYANJALI_NEXUS\//,"")});
+   await request.fulfill({response});
+  });
+  for(const route of ["","about/","products/","careers/"]){
+   for(const [from,to,lang] of [["pt-br/"+route,route,"en-IN"],[route,"pt-br/"+route,"pt-BR"]]){
+    const label="js="+javaScriptEnabled+" width="+width+" /"+from+" -> "+lang;
+    await page.goto(site+from);
+    const link=page.locator('.language-selector a[lang="'+lang+'"]');
+    if(!await link.count()){failures.push(label+": no selector link");continue;}
+    if(!await link.first().isVisible()){failures.push(label+": link not visible");continue;}
+    await link.first().click();
+    await page.waitForLoadState();
+    if(page.url()!==site+to)failures.push(label+": landed on "+page.url());
+   }
+  }
+  await context.close();
+ }
+ await browser.close();
+ if(failures.length)throw new Error("Language selector failures ("+failures.length+"):\n"+failures.join("\n"));
+ console.log("Language selector checks passed");
+}
