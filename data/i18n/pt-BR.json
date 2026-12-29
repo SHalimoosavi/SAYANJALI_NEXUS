@@ -581,6 +581,17 @@
     "meta.generic.terms.title": "Termos de uso | SAYANJALI NEXUS",
     "meta.generic.terms.description": "Termos de uso do website da SAYANJALI NEXUS e informações sobre licenças de software e links externos.",
     "meta.generic.security.title": "Segurança e divulgação | SAYANJALI NEXUS",
-    "meta.generic.security.description": "Como relatar vulnerabilidades de segurança em websites e repositórios públicos da SAYANJALI NEXUS."
+    "meta.generic.security.description": "Como relatar vulnerabilidades de segurança em websites e repositórios públicos da SAYANJALI NEXUS.",
+    "productVertical.Enterprise SaaS": "SaaS empresarial",
+    "productVertical.Blockchain & Web3": "Blockchain e Web3",
+    "productVertical.Trade & Compliance": "Comércio e conformidade",
+    "productVertical.Cybersecurity & OSINT": "Cibersegurança e OSINT",
+    "productVertical.AI & LLM Infrastructure": "Infraestrutura de IA e LLM",
+    "productVertical.Artificial Intelligence": "Inteligência artificial",
+    "productVertical.Developer Tools & Open Source": "Ferramentas para desenvolvedores e código aberto",
+    "productVertical.Industrial & Logistics Technology": "Tecnologia industrial e logística",
+    "productVertical.Real Estate & Smart Infrastructure": "Imóveis e infraestrutura inteligente",
+    "productVertical.Logistics & Transportation": "Logística e transporte",
+    "productVertical.E-Commerce": "Comércio eletrônico"
   }
 }
