@@ -9,6 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
+ {file:"pt-br/open-source/index.html",route:"/open-source/",meta:"generic.os",body:["localized.os.title","localized.os.lead","localized.os.projects"]},
  {file:"pt-br/syj-token/index.html",route:"/syj-token/",meta:"generic.token",body:["localized.token.text.0","localized.token.text.1","localized.token.text.13"]},
  {file:"pt-br/blockchain/index.html",route:"/blockchain/",meta:"generic.blockchain",body:["localized.blockchain.text.0","localized.blockchain.text.1","localized.blockchain.text.13"]},
  {file:"pt-br/contact/index.html",route:"/contact/",meta:"generic.contact",body:["localized.contact.title","localized.contact.lead","localized.contact.details","localized.contact.careers"]},
@@ -96,7 +97,7 @@ for(const asset of assetRefs){
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
-assert.equal(actualHtml.length,44,"Expected 44 localized preview pages");
+assert.equal(actualHtml.length,45,"Expected 45 localized preview pages");
 
 const englishMarkers=/\b(the|and|with|from|this|that|for|is|are|to|of|in|on|not|when|what|who|how|can|will|does|do|a|an|as|by|or|be|it|its|their|our|we|you|your|has|have|was|were|but|if|which|than|while|into|before|after|at|they|them|these|those|there|here|about|without|through|using|based|built|designed|support|services|company|page|more|read|view|browse|learn|contact|apply|role|job|remote|work|home|email|phone|open|current|status|development|project|technology|software|business|leadership|team|profile|available|please|must|should|would|could|may|also|all|any|each|every|some|many|other|same|such|between|under|over|because|during|until|then|whether|where|why|whom|whose|frequently|questions|answers|overview|features|limitations|getting|started|related|products|details|evidence|repository|documentation|terms|privacy|security|operations|location|facts|application|form|submit|selected|file|error|attach|choose|responsibilities|qualifications|compensation|engagement|opportunities|process|management|international|global|client|quality|delivery|workflow|workflows|businesses|offers|describes|intended|remains|currently|according|following|however|therefore)\b/gi;
 const portugueseMarkers=/\b(o|a|os|as|de|da|do|das|dos|em|no|na|nos|nas|para|por|com|sem|que|uma|um|e|ou|é|são|está|estão|foi|ser|como|mais|menos|não|seu|sua|seus|suas|este|esta|esse|essa|ao|aos|à|às|também|entre|sobre|cada|pelo|pela|pelos|pelas|apenas|pode|podem|deve|devem|será|serão|tem|têm|já|ainda|quando|onde|quem|qual|quais|porque|durante|após|antes|até|desde|caso|outra|outro|outras|outros|todos|todas|muitos|muitas|alguns|algumas|foi|foram|sua|seus)\b/i;
