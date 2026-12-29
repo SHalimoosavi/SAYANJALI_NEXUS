@@ -63,19 +63,19 @@ assert.equal(post(oversized).ok,false);
 const missing={...payload,email:"missing@example.org",fullName:""};
 assert.equal(post(missing).ok,false);
 
-function makeFormContext(appsScriptUrl,fetchImpl){
+function makeFormContext(appsScriptUrl,fetchImpl,messages={}){
  const handlers={};let selectedIndex=0;const options=[{value:"GENERAL",textContent:"General application"},{value:"SYJ-BD-001",textContent:"Remote Freelance Business Development / Lead Generation Associate"}];
  const position={options};Object.defineProperty(position,"value",{get:()=>options[selectedIndex].value,set:v=>{selectedIndex=options.findIndex(o=>o.value===v);}});Object.defineProperty(position,"selectedIndex",{get:()=>selectedIndex});
  const status={textContent:"",dataset:{},hidden:true},submit={disabled:false,textContent:"Submit application"},file={name:"resume.pdf",type:"application/pdf",size:1024};
  const fileInput={files:[file],value:"",addEventListener:()=>{}},fileHelp={textContent:""};
  const fields={fullName:{value:"Test Candidate"},email:{value:"candidate@example.org"},phone:{value:"+91 9876543210"},location:{value:"Hyderabad, India"},experience:{value:"Two years in lead generation"},portfolio:{value:""},availability:{value:"Immediate"},message:{value:"Please consider my application."},consent:{checked:true},website:{value:""}};
  const form={elements:fields,reportValidity:()=>true,reset:()=>{},addEventListener:(name,fn)=>{handlers[name]=fn;},querySelector:q=>({"[data-application-status]":status,"[type=submit]":submit,"#cv-file":fileInput,"#cv-help":fileHelp,"#position":position}[q]||null)};
- const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},location:{search:"?position=SYJ-BD-001"}};
+ const window={SAYANJALI_CAREERS_CONFIG:{appsScriptUrl},SAYANJALI_CAREERS_MESSAGES:messages,location:{search:"?position=SYJ-BD-001"}};
  const document={querySelector:()=>form};
  const requests=[];
  const context={window,document,URLSearchParams,FileReader:function(){this.readAsDataURL=()=>{this.result="data:application/pdf;base64,JVBERi0xLjQ=";this.onload();};},fetch:fetchImpl || (async(url,options)=>{requests.push({url,options});return {json:async()=>({ok:true,acknowledgementSent:true})};})};
  vm.createContext(context);vm.runInContext(client,context);
- return {handlers,position,status,submit,requests};
+ return {handlers,position,status,submit,requests,fileInput};
 }
 
 const liveForm=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec");
@@ -173,4 +173,67 @@ const sitemap=fs.readFileSync(new URL("../sitemap.xml",import.meta.url),"utf8");
 const jobUrl="https://shalimoosavi.github.io/SAYANJALI_NEXUS/careers/"+jobData.slug+"/";
 assert.ok(sitemap.includes("<loc>"+jobUrl+"</loc><lastmod>"+jobData.datePosted+"</lastmod>"),"job sitemap lastmod must match its initial publication date");
 
-console.log("Careers tests: client CV validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; configured production page PASS; isolated unconfigured page PASS; offline form guard and email fallback PASS; ambiguous network/CORS acknowledgement guidance and disabled retry PASS; duplicate response handling PASS; JobPosting dates and sitemap lastmod PASS.");
+
+// Exercise the actual pt-BR output of both Careers routes and the same client
+// script used by the generated pages. Every fetch below is mocked; no live
+// Apps Script endpoint is contacted.
+const ptLocale=loadLocale(root,"pt-BR");
+const ptTranslate=(key,values)=>translate(ptLocale,key,values);
+const ptPages=buildCareersPages({site,jobs,careersConfig:configuredConfig,brandManifest});
+const ptCareers=localizeCareersHtml({html:ptPages["/careers/"],route:"/careers/",site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
+const ptJobRoute="/careers/"+jobs[0].slug+"/";
+const ptJob=localizeCareersHtml({html:ptPages[ptJobRoute],route:ptJobRoute,site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
+function messagesFrom(html){
+ const match=html.match(/window\\.SAYANJALI_CAREERS_MESSAGES=(\\{[\\s\\S]*?\\});/);
+ assert.ok(match,"localized Careers page must inject Portuguese client messages");
+ return JSON.parse(match[1]);
+}
+for(const [label,html] of [["Careers",ptCareers],["job",ptJob]]){
+ assert.match(html,/<html lang="pt-BR">/,label+" page must be Portuguese");
+ assert.ok(html.includes(ptTranslate("footer.engineering")),"Engineering footer link must be translated");
+ assert.ok(html.includes(ptTranslate("footer.roadmap")),"Roadmap footer link must be translated");
+ assert.doesNotMatch(html,/>Engineering<|>Roadmap</,label+" footer must not retain translated labels in English");
+ assert.ok(html.includes("window.SAYANJALI_CAREERS_MESSAGES="),label+" page must load Portuguese form messages");
+}
+const ptMessages=messagesFrom(ptCareers);
+assert.equal(ptMessages.fileRequired,"Anexe seu currículo.");
+assert.equal(ptMessages.fileType,"O currículo deve estar em formato PDF, DOC ou DOCX.");
+assert.equal(ptMessages.fileLarge,"O currículo deve ter no máximo 5 MB.");
+const ptJobSchemaStart=ptJob.indexOf(marker),ptJobSchemaEnd=ptJob.indexOf("</script>",ptJobSchemaStart);
+const ptJobGraph=JSON.parse(ptJob.slice(ptJobSchemaStart+marker.length,ptJobSchemaEnd))["@graph"];
+const ptPosting=ptJobGraph.find(x=>x["@type"]==="JobPosting");
+assert.equal(ptPosting.title,ptTranslate("localized.careers.jobTitle"),"JobPosting title must be Portuguese");
+assert.equal(ptPosting.description,ptTranslate("localized.careers.jobDescription"),"JobPosting description must be Portuguese");
+assert.equal(ptPosting.datePosted,jobs[0].datePosted,"JobPosting publication date must remain unchanged");
+assert.equal(ptPosting.validThrough,jobs[0].validThrough,"JobPosting deadline must remain unchanged");
+const ptValidationBrowser={window:{SAYANJALI_CAREERS_MESSAGES:ptMessages},document:{querySelector:()=>null},URLSearchParams};
+vm.runInNewContext(client,ptValidationBrowser);
+const ptValidate=ptValidationBrowser.window.SAYANJALI_CAREERS.validateResume;
+assert.equal(ptValidate(null).message,ptMessages.fileRequired);
+assert.equal(ptValidate({name:"resume.exe",type:"application/pdf",size:100}).message,ptMessages.fileType);
+assert.equal(ptValidate({name:"resume.pdf",type:"application/pdf",size:5*1024*1024+1}).message,ptMessages.fileLarge);
+assert.equal(ptValidate({name:"resume.pdf",type:"application/pdf",size:0}).message,ptMessages.fileEmpty);
+const ptInvalid=makeFormContext("",undefined,ptMessages);
+ptInvalid.fileInput.files=[];
+await ptInvalid.handlers.submit({preventDefault(){}});
+assert.equal(ptInvalid.status.textContent,ptMessages.fileRequired);
+assert.equal(ptInvalid.requests.length,0,"Portuguese validation must not submit a request");
+const ptOffline=makeFormContext("",undefined,ptMessages);
+await ptOffline.handlers.submit({preventDefault(){}});
+assert.match(ptOffline.status.textContent,/As candidaturas online ainda não estão configuradas/);
+assert.match(ptOffline.status.textContent,/careers\\.sayanjali@gmail\\.com/);
+assert.equal(ptOffline.status.dataset.state,"error");
+assert.equal(ptOffline.requests.length,0,"offline Portuguese form must not call any endpoint");
+const ptSuccess=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>({json:async()=>({ok:true,acknowledgementSent:true})}),ptMessages);
+await ptSuccess.handlers.submit({preventDefault(){}});
+assert.equal(ptSuccess.status.textContent,ptMessages.success);
+assert.equal(ptSuccess.status.dataset.state,"success");
+assert.equal(ptSuccess.requests.length,1,"only the mocked fetch may receive the Portuguese form submission");
+const ptFailure=makeFormContext("https://script.google.com/macros/s/TEST_DEPLOYMENT/exec",async()=>{throw new TypeError("Failed to fetch");},ptMessages);
+await ptFailure.handlers.submit({preventDefault(){}});
+assert.match(ptFailure.status.textContent,/Não foi possível confirmar o recebimento/);
+assert.equal(ptFailure.status.dataset.state,"error");
+assert.equal(ptFailure.submit.disabled,true);
+assert.equal(ptFailure.requests.length,0,"network failure test must not reach a live endpoint");
+
+console.log("Careers tests: client CV validation PASS; Apps Script email/attachment/acknowledgement simulation PASS; invalid/oversized/honeypot/duplicate cases PASS; configured production page PASS; isolated unconfigured page PASS; offline form guard and email fallback PASS; ambiguous network/CORS acknowledgement guidance and disabled retry PASS; duplicate response handling PASS; JobPosting dates and sitemap lastmod PASS; generated pt-BR Careers and job pages, Portuguese CV validation, offline/error/success messages and localized JobPosting schema PASS; all client requests mocked.");

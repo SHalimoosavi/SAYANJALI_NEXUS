@@ -25,6 +25,7 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  html=html.replace('If online submission is unavailable, email your CV and application details to '+emailLink,'Se o envio online não estiver disponível, envie seu currículo e os dados da candidatura para '+emailLink);
  const opening="SAYANJALI NEXUS PRIVATE LIMITED is a technology company based in Hyderabad, Telangana, India, building AI products, blockchain infrastructure and enterprise software. ";
  html=html.replaceAll("Building ecosystems that empower humanity through technology, sustainability, healthcare, agriculture, and innovation.",tr("localized.careers.footerStatement")).replaceAll("The future belongs to those who build ecosystems, not just companies.",tr("localized.careers.footerQuote")).replaceAll("All Rights Reserved.",tr("localized.careers.rights")).replaceAll("Engineering Roadmap",tr("localized.careers.engineeringRoadmap"));
+ html=html.replaceAll(">Engineering<",">"+tr("footer.engineering")+"<").replaceAll(">Roadmap<",">"+tr("footer.roadmap")+"<");
  html=html.replaceAll("<dt>Company</dt>","<dt>Empresa</dt>").replaceAll(">Company</h3>"," >Empresa</h3>").replaceAll(">Company</a>",">Empresa</a>").replaceAll(">Resources<",">Recursos<").replaceAll(">Recruitment<",">Recrutamento<");
  replace(opening,"localized.careers.heroLead",{opening:""});
  replace("The current opening is "+job.title+".","localized.careers.openingOne",{title:tr("localized.careers.jobTitle")});
@@ -89,9 +90,40 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
   const graph=JSON.parse(html.slice(start+marker.length,end));
   const rewrite=value=>Array.isArray(value)?value.map(rewrite):value&&typeof value==="object"?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,rewrite(v)])):typeof value==="string"?prefixInternal(value):value;
   const localizedGraph=rewrite(graph);
+  for(const node of localizedGraph["@graph"]||[]){
+   if(node["@type"]==="JobPosting"){
+    node.title=tr("localized.careers.jobTitle");
+    node.description=tr("localized.careers.jobDescription");
+    node.qualifications=tr("localized.careers.jobQualifications");
+    node.responsibilities=job.responsibilities.map((_,index)=>tr("localized.careers.jobResp"+index));
+   }
+   if(node["@type"]==="WebPage"&&route!=="/careers/"){
+    node.name=tr("meta.generic.careerJob.title");
+    node.description=tr("meta.generic.careerJob.description");
+   }
+   if(node["@type"]==="BreadcrumbList")for(const item of node.itemListElement||[])if(item.position===3)item.name=tr("localized.careers.jobTitle");
+  }
   html=html.slice(0,start+marker.length)+JSON.stringify(localizedGraph)+html.slice(end);
  }
  html=html.replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+esc(canonical)+'">');
  html=html.replace(/<link rel="alternate" hreflang="en-IN" href="[^"]*">/,'<link rel="alternate" hreflang="en-IN" href="'+esc(base+route)+'"><link rel="alternate" hreflang="pt-BR" href="'+esc(canonical)+'"><link rel="alternate" hreflang="x-default" href="'+esc(base+route)+'">');
+ const messages={
+  fileRequired:"Anexe seu currículo.",
+  fileType:"O currículo deve estar em formato PDF, DOC ou DOCX.",
+  fileLarge:"O currículo deve ter no máximo 5 MB.",
+  fileEmpty:"O arquivo de currículo selecionado está vazio.",
+  readError:"Não foi possível ler o currículo. Selecione o arquivo novamente.",
+  offline:"As candidaturas online ainda não estão configuradas. Envie seu currículo e os dados da candidatura para {email}.",
+  sendingButton:"Enviando candidatura…",
+  sendingStatus:"Enviando sua candidatura com segurança…",
+  success:"Obrigado. Sua candidatura foi recebida pela SAYANJALI NEXUS.",
+  successNoAck:"A confirmação automática não pôde ser enviada; recebemos seu e-mail de candidatura.",
+  uncertain:"Não foi possível confirmar o recebimento da candidatura. Verifique sua caixa de entrada e a pasta de spam antes de tentar novamente. Se não receber uma confirmação, envie seu currículo e os dados da candidatura para {email}. Não envie novamente imediatamente; o servidor bloqueia candidaturas duplicadas recentes por dez minutos.",
+  uncertainButton:"Verifique o e-mail antes de tentar novamente",
+  submitButton:"Enviar candidatura",
+  fileHelp:"PDF, DOC ou DOCX · máximo de 5 MB"
+ };
+ const messageScript='<script>window.SAYANJALI_CAREERS_MESSAGES='+JSON.stringify(messages)+';</script>';
+ html=html.replace(/(<script>window\\.SAYANJALI_CAREERS_CONFIG=[\\s\\S]*?<\\/script>)/, "$1"+messageScript);
  return html;
 }
