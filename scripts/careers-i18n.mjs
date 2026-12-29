@@ -94,6 +94,9 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
    if(node["@type"]==="JobPosting"){
     node.title=tr("localized.careers.jobTitle");
     node.description=tr("localized.careers.jobDescription");
+    node.datePosted=job.datePosted;
+    node.validThrough=job.validThrough;
+    node.employmentType=job.employmentType;
     node.qualifications=tr("localized.careers.jobQualifications");
     node.responsibilities=job.responsibilities.map((_,index)=>tr("localized.careers.jobResp"+index));
    }
