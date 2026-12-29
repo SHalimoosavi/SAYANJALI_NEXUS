@@ -700,6 +700,19 @@
     "localized.faq.questions": "Perguntas",
     "localized.faq.section": "Perguntas e respostas",
     "meta.generic.faq.title": "Perguntas frequentes | SAYANJALI NEXUS",
-    "meta.generic.faq.description": "Respostas sobre a empresa, seus produtos, desenvolvimento, contato e documentação pública."
+    "meta.generic.faq.description": "Respostas sobre a empresa, seus produtos, desenvolvimento, contato e documentação pública.",
+    "localized.contact.kicker": "Contato",
+    "localized.contact.title": "Entre em contato com a SAYANJALI NEXUS",
+    "localized.contact.lead": "Entre em contato com nossa equipe em Hyderabad para consultas sobre a empresa, projetos de software, demonstrações de produtos e parcerias.",
+    "localized.contact.details": "Dados de contato",
+    "localized.contact.phone": "Telefone",
+    "localized.contact.email": "E-mail",
+    "localized.contact.location": "Localização",
+    "localized.contact.whatsapp": "Enviar mensagem pelo WhatsApp",
+    "localized.contact.founder": "Fundador",
+    "localized.contact.cofounder": "Cofundador",
+    "localized.contact.careers": "Carreiras e vagas abertas",
+    "meta.generic.contact.title": "Contato | SAYANJALI NEXUS",
+    "meta.generic.contact.description": "Entre em contato com a SAYANJALI NEXUS em Hyderabad para consultas, projetos, demonstrações e parcerias."
   }
 }
