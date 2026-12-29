@@ -24,6 +24,7 @@ jobs:
         working-directory: branch
         run: |
           npm ci
+          find . -type f \( -name '*.mjs' -o -name '*.js' \) -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 -r -n1 node --check
           npm run images:process
           npm run test:i18n
           node scripts/build.mjs
