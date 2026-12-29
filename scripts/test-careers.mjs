@@ -185,8 +185,8 @@ const ptJobRoute="/careers/"+jobs[0].slug+"/";
 const ptJob=localizeCareersHtml({html:ptPages[ptJobRoute],route:ptJobRoute,site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
 function messagesFrom(html){
  const prefix="window.SAYANJALI_CAREERS_MESSAGES=";const start=html.indexOf(prefix);const end=html.indexOf(";</script>",start);const raw=start>=0&&end>start?html.slice(start+prefix.length,end):"";
- assert.ok(match,"localized Careers page must inject Portuguese client messages");
- return JSON.parse(match[1]);
+ assert.ok(raw,"localized Careers page must inject Portuguese client messages");
+ return JSON.parse(raw);
 }
 for(const [label,html] of [["Careers",ptCareers],["job",ptJob]]){
  assert.match(html,/<html lang="pt-BR">/,label+" page must be Portuguese");
