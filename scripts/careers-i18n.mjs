@@ -71,6 +71,9 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
   return base+"pt-br/"+rest;
  };
  html=html.replace(/href="([^"]+)"/g,(match,value)=>'href="'+esc(prefixInternal(value))+'"');
+ const globalNav='<a href="'+esc(base+'pt-br/global-operations/')+'">'+esc(translate("nav.globalOperations"))+'</a>';
+ const founderNav='<a href="'+esc(base+'pt-br/founder-team/')+'">'+esc(translate("nav.founderTeam"))+'</a>';
+ html=html.replace(/(<a href="[^"]*pt-br\/about\/">)/,globalNav+founderNav+"$1");
  const marker='<script type="application/ld+json">',start=html.indexOf(marker),end=html.indexOf("</script>",start);
  if(start>=0&&end>start){
   const graph=JSON.parse(html.slice(start+marker.length,end));
