@@ -36,6 +36,8 @@ for(const spec of specs){
 const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
 const productHtml=htmlByFile["pt-br/products/index.html"];
 for(const product of products)assert.ok(productHtml.includes(esc(translate(locale,"product."+product.slug+".description"))),"Missing translated catalogue description: "+product.slug);
+const localizedRepoCount=String(site.publicRepoCount)+" "+translate(locale,"page.home.fact.repositories")+" "+translate(locale,"page.home.fact.asOf");
+assert.ok(htmlByFile["pt-br/products/index.html"].includes(esc(localizedRepoCount)),"Products catalogue repository evidence line must be localized");
 const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
 const teamHtml=htmlByFile["pt-br/founder-team/index.html"];
 for(const person of team.people){
