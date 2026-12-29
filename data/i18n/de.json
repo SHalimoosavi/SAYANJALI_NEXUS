@@ -392,6 +392,7 @@
     "product.syj-video-forge.architecture": "Das Repository trennt die statische Weboberfläche von einem lokalen Backend und der Worker-/Inferenzumgebung.",
     "product.syj-video-forge.tests": "Ein GitHub-Actions-Lauf wurde gefunden. Reale GPU-Inferenz auf physischer Hardware ist laut QA-Hinweisen des Repositorys nicht verifiziert.",
     "product.syj-video-forge.limitations": "Laut README bleibt die Inferenz auf echter Hardware ungeprüft, bis ein Bericht bewertet wurde. GitHub Pages hostet nur die statische Oberfläche.",
-    "product.syj-video-forge.metaDescription": "SYJ Video Forge ist eine experimentelle Text-zu-Video- und Bild-zu-Video-Anwendung mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern."
+    "product.syj-video-forge.metaDescription": "SYJ Video Forge ist eine experimentelle Text-zu-Video- und Bild-zu-Video-Anwendung mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern.",
+    "team.ausaja-abbas.alt": ""
   }
 }
