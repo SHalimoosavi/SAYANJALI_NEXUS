@@ -66,7 +66,7 @@ const htmlFiles=walkHtml(root);
 for(const file of htmlFiles){
  const html=fs.readFileSync(file,"utf8"),rel=path.relative(root,file).replaceAll(path.sep,"/");
  const label=rel||"index.html";
- const routePath=rel.replace(/^(?:pt-br|es|fr|de|ur|hi|te)\\//,"");
+ const routePath=rel.replace(new RegExp("^(?:pt-br|es|fr|de|ur|hi|te)/"),"");
  const header=(html.match(/<header class="site-header">[\s\S]*?<\/header>/)||[])[0]||"";
  const footer=(html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)||[])[0]||"";
  for(const [where,markup] of [["header",header],["footer",footer]]){
