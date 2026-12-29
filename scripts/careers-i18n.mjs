@@ -28,9 +28,9 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. Each vacancy states its work arrangement; the current opening is remote and work from home.","localized.careers.currentWorkLocation");
  replace("SAYANJALI NEXUS is based in Hyderabad, Telangana, India. This position is remote and work from home, not an office-based Hyderabad vacancy.","localized.careers.jobWorkLocation");
  replace("This is a freelance, commission-only engagement. It does not include a fixed monthly salary.","localized.careers.jobCommissionNote");
- replace("Careers / OPEN","Carreiras / ABERTA");
+ html=html.replaceAll("Careers / OPEN","Carreiras / ABERTA").replaceAll(" / OPEN"," / ABERTA");
  html=html.replaceAll(" / OPEN"," / ABERTA");
- replace("Open","Aberta");
+ html=html.replaceAll(">Open<",">Aberta<");
  replace(job.category,"localized.careers.jobCategory");
  replace(job.title,"localized.careers.jobTitle");
  replace(job.description,"localized.careers.jobDescription");
