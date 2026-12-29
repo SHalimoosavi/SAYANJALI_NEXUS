@@ -253,7 +253,7 @@
     "productDetail.careersLink": "Carreiras",
     "product.sayanjali-blockchain.architecture": "O nó Go é a implementação na trilha de produção. O código Python é mantido como implementação de referência/oráculo. Cosmos SDK e CometBFT são propostas de arquitetura futura, não componentes entregues.",
     "product.sayanjali-blockchain.tests": "TESTING.md informa que 231 testes cobrem carteiras, transações, blocos, mineração e consenso, validação da cadeia, rede P2P e API REST. A suíte não foi executada novamente nesta auditoria do site. O workflow Build 1 C-1 Verification da branch main foi concluído com sucesso em 12 de novembro de 2026. Um workflow separado de Production Validation na branch fix/api-strict-json falhou nessa data; não era uma execução da main.",
-    "product.sayanjali-blockchain.limitations": "O repositório declara NOT PRODUCTION-READY e NOT MAINNET-READY. A validação da cadeia de ferramentas de produção e a execução dos scanners de segurança ainda estão pendentes na documentação atual.",
+    "product.sayanjali-blockchain.limitations": "O repositório declara que NÃO ESTÁ PRONTO PARA PRODUÇÃO e NÃO ESTÁ PRONTO PARA MAINNET. A validação da cadeia de ferramentas de produção e a execução dos scanners de segurança ainda estão pendentes na documentação atual.",
     "product.sayanjali-blockchain.metaDescription": "SAYANJALI BLOCKCHAIN é um projeto Layer-1 em estágio de testnet, com nó Go e implementação de referência Python. O repositório registra etapas de validação ainda pendentes.",
     "product.sayanjali-blockchain.features.0": "Base de protocolo em Go e nó nas pastas cmd/syjd e internal",
     "product.sayanjali-blockchain.features.1": "Implementação de referência/oráculo em Python para compatibilidade e regressão",
@@ -837,6 +837,7 @@
     "localized.os.vertical": "Vertical",
     "localized.os.status": "Status",
     "meta.generic.os.title": "Código aberto | SAYANJALI NEXUS",
-    "meta.generic.os.description": "Catálogo de repositórios públicos da SAYANJALI NEXUS, com finalidades, verticais e status."
+    "meta.generic.os.description": "Catálogo de repositórios públicos da SAYANJALI NEXUS, com finalidades, verticais e status.",
+    "localized.blockchain.text.27": "NÃO PRONTO PARA PRODUÇÃO · NÃO PRONTO PARA MAINNET"
   }
 }
