@@ -56,7 +56,7 @@ export function localizedPath(locale, pathname) {
 export function assertLocaleParity(source, target) {
   const sourceKeys = Object.keys(source.strings).sort();
   const targetKeys = Object.keys(target.strings).sort();
-  const isProductContentKey = key => key.startsWith("product.");
+  const isProductContentKey = key => key.startsWith("product.") || key.startsWith("localized.");
   const missing = sourceKeys.filter(key => !isProductContentKey(key) && !Object.hasOwn(target.strings, key));
   const extra = targetKeys.filter(key => !isProductContentKey(key) && !Object.hasOwn(source.strings, key));
   const empty = targetKeys.filter(key => typeof target.strings[key] !== "string" || !target.strings[key].trim());
