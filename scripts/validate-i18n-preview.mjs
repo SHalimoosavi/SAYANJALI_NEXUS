@@ -9,6 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
+ {file:"pt-br/global-operations/index.html",route:"/global-operations/",meta:"generic.globalOperations",body:["localized.globalOperations.pillar.intro","localized.globalOperations.pillar.definition","localized.globalOperations.pillar.whoFor","localized.globalOperations.pillar.section.0.body","localized.globalOperations.pillar.faq.0.a"]},
  {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.jobDescription"]},
  {file:"pt-br/careers/remote-freelance-business-development-lead-generation-associate/index.html",route:"/careers/remote-freelance-business-development-lead-generation-associate/",meta:"generic.careerJob",body:["localized.careers.jobTitle","localized.careers.jobDescription","localized.careers.jobCompensation","localized.careers.jobQualifications"]},
  {file:"pt-br/open-source/index.html",route:"/open-source/",meta:"generic.os",body:["localized.os.title","localized.os.lead","localized.os.projects"]},

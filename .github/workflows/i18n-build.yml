@@ -32,7 +32,7 @@ jobs:
           npm run test:i18n
           I18N_PREVIEW_ALTERNATES=pt-BR node scripts/build.mjs
           find . -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -name sitemap.xml -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-before-preview.sha256"
-          I18N_PREVIEW_CAREERS_PAGE=job I18N_PREVIEW_LOCALE=pt-BR node scripts/build.mjs
+          I18N_PREVIEW_CAREERS_PAGE=job I18N_PREVIEW_GLOBAL_OPERATIONS_PAGE=pillar I18N_PREVIEW_LOCALE=pt-BR node scripts/build.mjs
           find . -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -name sitemap.xml -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-after-preview.sha256"
       - name: Validate branch
         working-directory: branch
