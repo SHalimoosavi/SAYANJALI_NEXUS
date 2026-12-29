@@ -63,6 +63,7 @@ for(const product of products){
  assert.match(html,/<html lang="pt-BR">/,"Wrong product document language: "+product.slug);
  assert.ok(html.includes('<link rel="canonical" href="'+base+"pt-br"+route+'">'),"Wrong product canonical: "+product.slug);
  for(const key of ["description","architecture","tests","limitations","metaDescription"])assert.ok(html.includes(esc(translate(locale,"product."+product.slug+"."+key))),"Missing localized product "+key+": "+product.slug);
+ assert.ok(html.includes(esc(translate(locale,"productVertical."+product.vertical))),"Missing localized product vertical: "+product.slug);
  for(let i=0;i<product.features.length;i++)assert.ok(html.includes(esc(translate(locale,"product."+product.slug+".features."+i))),"Missing localized product feature "+i+": "+product.slug);
  for(const key of ["productDetail.whatItDoes","productDetail.architecture","productDetail.engineeringEvidence","productDetail.limitations","productDetail.gettingStarted","productDetail.faq","productDetail.relatedProducts"])assert.ok(html.includes(esc(translate(locale,key))),"Missing localized product detail label "+key+": "+product.slug);
  const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
