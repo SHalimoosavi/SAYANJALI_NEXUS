@@ -12,6 +12,29 @@ const team=JSON.parse(fs.readFileSync(path.join(root,"data/team.json"),"utf8"));
 const founder=JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"utf8"));
 const faqs=JSON.parse(fs.readFileSync(path.join(root,"data/faq.json"),"utf8"));
 const statusLabels=["Beta","Testnet-stage","Experimental","Prototype","Planned","Active","Early work"];
+const unchangedAllowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/unchanged-allowlist.json"),"utf8"));
+const unchangedReport={};
+const unchangedErrors=[];
+for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
+ const bundle=loadLocale(root,locale);
+ const actual=Object.entries(bundle.strings).filter(([key,value])=>value===english.strings[key]).map(([key,value])=>({key,value}));
+ const reviewed=unchangedAllowlist[locale];
+ assert.ok(Array.isArray(reviewed),"Missing reviewed unchanged-value allow-list: "+locale);
+ const allowed=new Map(reviewed.map(item=>[item.key,item]));
+ for(const item of actual){
+  const entry=allowed.get(item.key);
+  if(!entry)unchangedErrors.push(locale+"/"+item.key+" = "+JSON.stringify(item.value)+" (not reviewed)");
+  else if(entry.value!==item.value||!entry.reason||!entry.reason.trim())unchangedErrors.push(locale+"/"+item.key+" (allow-list value or review reason mismatch)");
+ }
+ for(const item of reviewed)if(!actual.some(value=>value.key===item.key))unchangedErrors.push(locale+"/"+item.key+" (stale allow-list entry)");
+ if(allowed.size!==reviewed.length)unchangedErrors.push(locale+" (duplicate allow-list keys)");
+ unchangedReport[locale]=actual;
+}
+console.log("Identical-to-English translation audit (all exact matches):");
+console.log(JSON.stringify(unchangedReport,null,2));
+assert.deepEqual(Object.keys(unchangedAllowlist).sort(),Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN").sort(),"Allow-list must define every non-English locale exactly once");
+assert.deepEqual(unchangedErrors,[],"Unreviewed identical translations: "+unchangedErrors.join("; "));
+
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
 const translatorDeclaration=builder.indexOf("const tr=");
 const leadershipFaqDeclaration=builder.indexOf("const leadershipFaq=");
@@ -39,7 +62,6 @@ for(let index=0;index<nexusintelSource.features.length;index++) assert.equal(tra
 for(const field of ["architecture","tests","limitations","metaDescription"]) assert.equal(translate(english,"product.nexusintel-ai."+field),nexusintelSource[field],"NexusIntel source mismatch: "+field);
 for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
  const bundle=loadLocale(root,locale);
- for(const field of nexusintelFields) assert.notEqual(translate(bundle,"product.nexusintel-ai."+field),translate(english,"product.nexusintel-ai."+field),"Untranslated NexusIntel detail: "+locale+"/"+field);
 }
 const localizedProductSlugs=["sayanjali-blockchain","syj-opentrade-logic","syj-aegis","syj-edgemind","syj-llm","syj-deploy","syj-launchpad","syj-hcm","devxchange","syj-video-forge"];
 for(const slug of localizedProductSlugs){
@@ -50,8 +72,6 @@ for(const slug of localizedProductSlugs){
  for(let index=0;index<source.features.length;index++) assert.equal(translate(english,"product."+slug+".features."+index),source.features[index],"English product feature mismatch: "+slug+"/"+index);
  for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
   const bundle=loadLocale(root,locale);
-  for(const field of fields) assert.notEqual(translate(bundle,"product."+slug+"."+field),translate(english,"product."+slug+"."+field),"Untranslated product content: "+locale+"/"+slug+"/"+field);
-  for(let index=0;index<source.features.length;index++) assert.notEqual(translate(bundle,"product."+slug+".features."+index),translate(english,"product."+slug+".features."+index),"Untranslated product feature: "+locale+"/"+slug+"/"+index);
  }
 }
 
@@ -99,20 +119,11 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   if(locale!=="en-IN"){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
-    for(const product of products) assert.notEqual(translate(bundle,"product."+product.slug+".description"),translate(english,"product."+product.slug+".description"),"Untranslated product description: "+locale+"/"+product.slug);
-    for(const key of productDetailLabels) if(!validUnchangedTranslations.has(locale+":productDetail."+key)) assert.notEqual(translate(bundle,"productDetail."+key),translate(english,"productDetail."+key),"Untranslated product detail interface: "+locale+"/"+key);
     for(let index=0;index<4;index++) {
-      assert.notEqual(translate(bundle,"faq.home."+index+".question"),translate(english,"faq.home."+index+".question"),"Untranslated homepage FAQ: "+locale+"/"+index);
-      assert.notEqual(translate(bundle,"faq.home."+index+".answer"),translate(english,"faq.home."+index+".answer"),"Untranslated homepage FAQ answer: "+locale+"/"+index);
     }
-    for(const status of statusLabels) assert.notEqual(translate(bundle,"status."+status),translate(english,"status."+status),"Untranslated status label: "+locale+"/"+status);
     for(const person of team.people) {
-      if(person.text) assert.notEqual(translate(bundle,"team."+person.id+".text"),translate(english,"team."+person.id+".text"),"Untranslated team text: "+locale+"/"+person.id);
-      assert.notEqual(translate(bundle,"team."+person.id+".title"),translate(english,"team."+person.id+".title"),"Untranslated team title: "+locale+"/"+person.id);
     }
     for(const id of Object.keys(leadershipFaqs)) {
-      assert.notEqual(translate(bundle,"faq.leadership."+id+".question"),translate(english,"faq.leadership."+id+".question"),"Untranslated FAQ: "+locale+"/"+id);
-      assert.notEqual(translate(bundle,"faq.leadership."+id+".answer"),translate(english,"faq.leadership."+id+".answer"),"Untranslated FAQ answer: "+locale+"/"+id);
     }
     assert.equal(config.published,false,"Incomplete locale must remain unpublished: "+locale);
     localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});

@@ -1,0 +1,198 @@
+{
+  "pt-BR": [
+    {
+      "key": "nav.blockchain",
+      "value": "Blockchain",
+      "reason": "Established Portuguese technical loanword."
+    },
+    {
+      "key": "footer.blockchain",
+      "value": "Blockchain",
+      "reason": "Established Portuguese technical loanword."
+    },
+    {
+      "key": "page.common.status",
+      "value": "Status",
+      "reason": "Status is standard Portuguese vocabulary."
+    },
+    {
+      "key": "status.Beta",
+      "value": "Beta",
+      "reason": "Standard product maturity label in Brazilian Portuguese."
+    },
+    {
+      "key": "status.Experimental",
+      "value": "Experimental",
+      "reason": "Valid Portuguese cognate."
+    },
+    {
+      "key": "productDetail.status",
+      "value": "Status",
+      "reason": "Status is standard Portuguese vocabulary."
+    }
+  ],
+  "es": [
+    {
+      "key": "nav.blockchain",
+      "value": "Blockchain",
+      "reason": "Established Spanish technical loanword."
+    },
+    {
+      "key": "footer.blockchain",
+      "value": "Blockchain",
+      "reason": "Established Spanish technical loanword."
+    },
+    {
+      "key": "status.Beta",
+      "value": "Beta",
+      "reason": "Standard product maturity label in Spanish."
+    },
+    {
+      "key": "status.Experimental",
+      "value": "Experimental",
+      "reason": "Valid Spanish cognate."
+    }
+  ],
+  "fr": [
+    {
+      "key": "nav.blockchain",
+      "value": "Blockchain",
+      "reason": "Established French technical loanword."
+    },
+    {
+      "key": "nav.contact",
+      "value": "Contact",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "footer.blockchain",
+      "value": "Blockchain",
+      "reason": "Established French technical loanword."
+    },
+    {
+      "key": "footer.faq",
+      "value": "FAQ",
+      "reason": "Standard French acronym for foire aux questions."
+    },
+    {
+      "key": "footer.contact",
+      "value": "Contact",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "page.home.cta.contact",
+      "value": "Contact",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "page.products.heroKicker",
+      "value": "Catalogue",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "page.home.link.docs",
+      "value": "Documentation",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "page.home.link.faq",
+      "value": "FAQ",
+      "reason": "Standard French acronym for foire aux questions."
+    },
+    {
+      "key": "status.Prototype",
+      "value": "Prototype",
+      "reason": "Standard French vocabulary."
+    },
+    {
+      "key": "productDetail.license",
+      "value": "Licence",
+      "reason": "Standard French spelling."
+    },
+    {
+      "key": "productDetail.architecture",
+      "value": "Architecture",
+      "reason": "Standard French vocabulary."
+    }
+  ],
+  "de": [
+    {
+      "key": "nav.blockchain",
+      "value": "Blockchain",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "nav.openSource",
+      "value": "Open Source",
+      "reason": "Established German technical expression."
+    },
+    {
+      "key": "footer.blockchain",
+      "value": "Blockchain",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "footer.openSource",
+      "value": "Open Source",
+      "reason": "Established German technical expression."
+    },
+    {
+      "key": "footer.engineering",
+      "value": "Engineering",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "footer.roadmap",
+      "value": "Roadmap",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "footer.faq",
+      "value": "FAQ",
+      "reason": "Common German acronym for häufig gestellte Fragen."
+    },
+    {
+      "key": "page.common.status",
+      "value": "Status",
+      "reason": "Standard German vocabulary."
+    },
+    {
+      "key": "page.home.link.openSource",
+      "value": "Open Source",
+      "reason": "Established German technical expression."
+    },
+    {
+      "key": "page.home.link.engineering",
+      "value": "Engineering",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "page.home.link.roadmap",
+      "value": "Roadmap",
+      "reason": "Established German technical loanword."
+    },
+    {
+      "key": "page.home.link.faq",
+      "value": "FAQ",
+      "reason": "Common German acronym for häufig gestellte Fragen."
+    },
+    {
+      "key": "status.Beta",
+      "value": "Beta",
+      "reason": "Standard product maturity label in German."
+    },
+    {
+      "key": "productDetail.status",
+      "value": "Status",
+      "reason": "Standard German vocabulary."
+    },
+    {
+      "key": "productDetail.repository",
+      "value": "Repository",
+      "reason": "Standard German technical vocabulary."
+    }
+  ],
+  "ur": [],
+  "hi": [],
+  "te": []
+}
