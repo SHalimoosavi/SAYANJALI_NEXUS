@@ -58,10 +58,10 @@ export function assertLocaleParity(source, target) {
   const targetKeys = Object.keys(target.strings).sort();
   const isLocaleSpecificContentKey = key => key.startsWith("product.") || key.startsWith("localized.") || key.startsWith("meta.generic.");
   const missing = sourceKeys.filter(key => !isLocaleSpecificContentKey(key) && !Object.hasOwn(target.strings, key));
-  const extra = targetKeys.filter(key => !isProductContentKey(key) && !Object.hasOwn(source.strings, key));
+  const extra = targetKeys.filter(key => !isLocaleSpecificContentKey(key) && !Object.hasOwn(source.strings, key));
   const empty = targetKeys.filter(key => typeof target.strings[key] !== "string" || !target.strings[key].trim());
   const placeholders = key => [...String(source.strings[key] || "").matchAll(/{([a-zA-Z0-9_]+)}/g)].map(match => match[1]).sort().join(",");
-  const placeholderMismatch = sourceKeys.filter(key => !isProductContentKey(key) && Object.hasOwn(target.strings, key) && placeholders(key) !== [...String(target.strings[key] || "").matchAll(/{([a-zA-Z0-9_]+)}/g)].map(match => match[1]).sort().join(","));
+  const placeholderMismatch = sourceKeys.filter(key => !isLocaleSpecificContentKey(key) && Object.hasOwn(target.strings, key) && placeholders(key) !== [...String(target.strings[key] || "").matchAll(/{([a-zA-Z0-9_]+)}/g)].map(match => match[1]).sort().join(","));
   if (missing.length || extra.length || empty.length || placeholderMismatch.length) {
     throw new Error("Locale " + target.locale + " is incomplete. Missing: " + missing.join(", ") + "; extra: " + extra.join(", ") + "; empty: " + empty.join(", ") + "; placeholder mismatch: " + placeholderMismatch.join(", "));
   }
