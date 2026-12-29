@@ -33,6 +33,24 @@ for(const spec of specs){
   assert.ok(href.startsWith(base+"pt-br/"),"Internal page link escaped pt-BR prefix in "+spec.file+": "+href);
  }
 }
+const genericRoutes={docs:"/docs/",engineering:"/engineering/",roadmap:"/roadmap/",changelog:"/changelog/",press:"/press/",privacy:"/privacy/",terms:"/terms/",security:"/security/"};
+const genericFiles=[];
+for(const [slug,route] of Object.entries(genericRoutes)){
+ const file="pt-br"+(route===" /"?"index.html":route.slice(1)+"index.html");
+ const html=fs.readFileSync(path.join(root,file),"utf8");
+ genericFiles.push(file);
+ assert.match(html,/<html lang="pt-BR">/,"Wrong generic page language: "+slug);
+ assert.ok(html.includes('<link rel="canonical" href="'+base+"pt-br"+route+'">'),"Wrong generic canonical: "+slug);
+ assert.ok(html.includes("<title>"+esc(translate(locale,"meta.generic."+slug+".title"))+"</title>"),"Wrong generic title: "+slug);
+ assert.ok(html.includes('<meta name="description" content="'+esc(translate(locale,"meta.generic."+slug+".description"))+'">'),"Wrong generic description: "+slug);
+ assert.ok(html.includes(translate(locale,"localized."+slug+".body",{company:site.company,location:site.location,tagline:site.tagline})),"Missing localized generic body: "+slug);
+ for(const [key,navRoute] of nav)assert.ok(html.includes('href="'+base+"pt-br"+navRoute+'">'+esc(translate(locale,key))+"</a>"),"Localized navigation missing "+key+" on "+slug);
+ const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+ for(const href of hrefs.filter(value=>value.startsWith(base))){
+  if(href.includes("/assets/")||/\\/(favicon\\.ico|apple-touch-icon\\.png|site\\.webmanifest)$/.test(href))continue;
+  assert.ok(href.startsWith(base+"pt-br/"),"Generic internal link escaped pt-BR prefix in "+slug+": "+href);
+ }
+}
 const products=JSON.parse(fs.readFileSync(path.join(root,"data/products.json"),"utf8"));
 const productHtml=htmlByFile["pt-br/products/index.html"];
 for(const product of products)assert.ok(productHtml.includes(esc(translate(locale,"product."+product.slug+".description"))),"Missing translated catalogue description: "+product.slug);
@@ -70,8 +88,8 @@ for(const asset of assetRefs){
 }
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
-assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...productFiles].sort(),"Unexpected pt-BR HTML output set");
+assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
 for(const other of ["es","fr","de","ur","hi","te"])assert.ok(!fs.existsSync(path.join(root,other)),"Other locale must remain unpublished: "+other);
 const staticWorkflow=fs.readFileSync(path.join(root,".github/workflows/static.yml"),"utf8");
 assert.ok(!staticWorkflow.includes("I18N_PREVIEW_LOCALE"),"Production static.yml must never enable incomplete locale previews");
-console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
+console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAndLang:"passed on all pages",navigation:"10 translated links per page",catalogueDescriptions:products.length,productDetailPages:productFiles.length,genericCompanyAndLegalPages:genericFiles.length,teamProfiles:team.people.length,assetReferences:assetRefs.length,tests:"passed"},null,2));
