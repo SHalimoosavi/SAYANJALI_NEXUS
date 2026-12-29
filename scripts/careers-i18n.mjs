@@ -19,7 +19,7 @@ export function localizeCareersHtml({html,route,site,jobs,careersConfig,translat
  const opening="SAYANJALI NEXUS PRIVATE LIMITED is a technology company based in Hyderabad, Telangana, India, building AI products, blockchain infrastructure and enterprise software. ";
  replace(opening,"localized.careers.heroLead",{opening:""});
  replace("The current opening is "+job.title+".","localized.careers.openingOne",{title:tr("localized.careers.jobTitle")});
- replace("Apply using the online application form below and attach your CV.","localized.careers.faqA0Configured");
+ replace("Apply using the online application form below and attach your CV.","localized.careers.summaryApply");
  replace("Yes. "+job.title+" is remote and work from home.","localized.careers.faqA1Yes",{title:tr("localized.careers.jobTitle")});
  replace(job.compensation,"localized.careers.jobCompensation");
  replace("Qualified candidates in "+job.applicantCountry+" may apply. "+job.qualifications,"localized.careers.faqA3Yes",{country:job.applicantCountry,qualifications:tr("localized.careers.jobQualifications")});
