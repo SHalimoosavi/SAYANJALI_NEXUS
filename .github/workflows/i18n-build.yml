@@ -27,9 +27,9 @@ jobs:
           npm run images:process
           npm run test:i18n
           node scripts/build.mjs
-          find . -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-before-preview.sha256"
+          find . -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-before-preview.sha256"
           I18N_PREVIEW_LOCALE=pt-BR node scripts/build.mjs
-          find . -type f \\( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \\) -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-after-preview.sha256"
+          find . -type f \( -name '*.html' -o -name sitemap.xml -o -name robots.txt -o -name 'llms*.txt' \) -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/english-after-preview.sha256"
       - name: Validate branch
         working-directory: branch
         run: |
