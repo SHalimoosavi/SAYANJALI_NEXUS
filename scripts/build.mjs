@@ -159,9 +159,15 @@ const generic={
 const genericLocales={"/docs/":"docs","/engineering/":"engineering","/roadmap/":"roadmap","/changelog/":"changelog","/press/":"press","/privacy/":"privacy","/terms/":"terms","/security/":"security"};
 for(const [route,slug] of Object.entries(genericLocales)){
  const key="localized."+slug+".";
- let body=tr(key+"body",{company:site.company,location:site.location,tagline:site.tagline});
- if(slug==="docs")body+='<div class="grid">'+products.slice(0,12).map(p=>card(p.name,tr("localized.docs.repository"),"https://github.com/SHalimoosavi/"+p.repo)).join("")+'</div>';
- const content=hero(tr(key+"kicker"),tr(key+"title"),tr(key+"lead"))+factsSection([[tr("page.common.company"),esc(site.company)],[tr("page.common.location"),esc(site.location)],[tr("page.common.verified"),esc(verificationLabel)]])+section(tr(key+"section"),body,true);
+ let kicker,titleText,leadText,sectionText,body;
+ if(Object.hasOwn(locale.strings,key+"kicker")){
+  kicker=tr(key+"kicker");titleText=tr(key+"title");leadText=tr(key+"lead");sectionText=tr(key+"section");
+  body=tr(key+"body",{company:site.company,location:site.location,tagline:site.tagline});
+  if(slug==="docs")body+='<div class="grid">'+products.slice(0,12).map(p=>card(p.name,tr("localized.docs.repository"),"https://github.com/SHalimoosavi/"+p.repo)).join("")+'</div>';
+ }else{
+  const fallback=generic[route];[kicker,titleText,leadText,body]=fallback;sectionText=titleText;
+ }
+ const content=hero(kicker,titleText,leadText)+factsSection([[tr("page.common.company"),esc(site.company)],[tr("page.common.location"),esc(site.location)],[tr("page.common.verified"),esc(verificationLabel)]])+section(sectionText,body,true);
  out[route]=shell(route,"","",content);
 }let faqPage=hero("Answers","Frequently asked questions","Direct answers about the company, its products, development status, contact routes and public documentation.");faqPage+=factsSection([["Company",esc(site.company)],["Location",esc(site.location)],["Questions",String(faqs.length)],["Verification",esc(verificationLabel)]]);faqPage+=section("Questions and answers",faqs.map(x=>"<details><summary>"+esc(x.question)+"</summary><p>"+esc(x.answer)+"</p></details>").join(""),true);out["/faq/"]=shell("/faq/","","",faqPage,[faqSchema(faqs,"/faq/")]);
 const companyContact=contactData.company;
