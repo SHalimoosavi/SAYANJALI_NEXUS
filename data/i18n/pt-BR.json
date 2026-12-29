@@ -565,6 +565,22 @@
     "localized.security.lead": "Relate suspeitas de vulnerabilidades em um website ou projeto público da SAYANJALI NEXUS enviando um e-mail ao contato técnico existente.",
     "localized.security.section": "Segurança e divulgação de vulnerabilidades",
     "localized.security.body": "<h3>Como relatar</h3><p>Envie um e-mail para <a href=\"mailto:info.sayanjali@gmail.com\">info.sayanjali@gmail.com</a> com o repositório ou a página afetada, uma descrição concisa, etapas para reprodução, impacto potencial e um meio seguro de contato.</p><h3>Escopo</h3><p>Este canal destina-se a problemas de segurança em websites e repositórios mantidos publicamente pela SAYANJALI NEXUS. Não acesse, altere nem retenha dados de outra pessoa, não interrompa serviços nem teste sistemas sem autorização.</p><h3>O que incluir</h3><ul class=\"list\"><li>URL afetada, repositório e versão ou commit, quando conhecidos.</li><li>Etapas para reproduzir e comportamento esperado em comparação ao observado.</li><li>Avaliação de impacto e logs ou capturas de tela relevantes, com segredos removidos.</li><li>Seus dados de contato preferidos e qualquer mitigação sugerida.</li></ul><h3>Status do programa</h3><p>Nenhum programa de recompensa por bugs foi anunciado atualmente.</p>",
-    "localized.docs.repository": "Documentação do repositório e instruções de configuração."
+    "localized.docs.repository": "Documentação do repositório e instruções de configuração.",
+    "meta.generic.docs.title": "Central de documentação | SAYANJALI NEXUS",
+    "meta.generic.docs.description": "Documentação de instalação, configuração, arquitetura e APIs dos repositórios públicos de software da SAYANJALI NEXUS.",
+    "meta.generic.engineering.title": "Engenharia e evidências | SAYANJALI NEXUS",
+    "meta.generic.engineering.description": "Práticas de engenharia, evidências de CI, status de testes e limitações documentadas dos projetos da SAYANJALI NEXUS.",
+    "meta.generic.roadmap.title": "Roteiro | SAYANJALI NEXUS",
+    "meta.generic.roadmap.description": "Trabalho de software em andamento e verticais de negócio planejadas pela SAYANJALI NEXUS.",
+    "meta.generic.changelog.title": "Registro de alterações | SAYANJALI NEXUS",
+    "meta.generic.changelog.description": "Registro datado das alterações do website e das evidências públicas de produtos da SAYANJALI NEXUS.",
+    "meta.generic.press.title": "Imprensa e marca | SAYANJALI NEXUS",
+    "meta.generic.press.description": "Fatos institucionais, apresentação da empresa, slogan e links públicos da SAYANJALI NEXUS PRIVATE LIMITED.",
+    "meta.generic.privacy.title": "Política de privacidade | SAYANJALI NEXUS",
+    "meta.generic.privacy.description": "Como o website da SAYANJALI NEXUS trata candidaturas, currículos, e-mails e informações técnicas de hospedagem.",
+    "meta.generic.terms.title": "Termos de uso | SAYANJALI NEXUS",
+    "meta.generic.terms.description": "Termos de uso do website da SAYANJALI NEXUS e informações sobre licenças de software e links externos.",
+    "meta.generic.security.title": "Segurança e divulgação | SAYANJALI NEXUS",
+    "meta.generic.security.description": "Como relatar vulnerabilidades de segurança em websites e repositórios públicos da SAYANJALI NEXUS."
   }
 }
