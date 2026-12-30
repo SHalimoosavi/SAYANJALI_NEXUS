@@ -393,6 +393,8 @@
     "product.syj-video-forge.tests": "Ein GitHub-Actions-Lauf wurde gefunden. Reale GPU-Inferenz auf physischer Hardware ist laut QA-Hinweisen des Repositorys nicht verifiziert.",
     "product.syj-video-forge.limitations": "Laut README bleibt die Inferenz auf echter Hardware ungeprüft, bis ein Bericht bewertet wurde. GitHub Pages hostet nur die statische Oberfläche.",
     "product.syj-video-forge.metaDescription": "SYJ Video Forge ist eine experimentelle Text-zu-Video- und Bild-zu-Video-Anwendung mit statischem Frontend, lokalem Backend und austauschbaren Inferenzanbietern.",
-    "team.ausaja-abbas.alt": "Porträt von Ausaja Abbas, Director und Leiter Immobilien von SAYANJALI NEXUS"
+    "team.ausaja-abbas.alt": "Porträt von Ausaja Abbas, Director und Leiter Immobilien von SAYANJALI NEXUS",
+    "page.common.locationShort": "Hyderabad, Indien",
+    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. Alle Rechte vorbehalten."
   }
 }
