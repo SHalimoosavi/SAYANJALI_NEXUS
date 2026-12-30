@@ -54,7 +54,8 @@
     },
     {
       "key": "page.common.locationShort",
-      "reason": "Hyderabad and India are proper geographical names in Spanish; the phrase is intentionally retained."
+      "reason": "Hyderabad and India are proper geographical names in Spanish; the phrase is intentionally retained.",
+      "value": "Hyderabad, India"
     }
   ],
   "fr": [
