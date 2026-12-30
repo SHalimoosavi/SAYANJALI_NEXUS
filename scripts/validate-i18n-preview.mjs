@@ -9,6 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
+ {file:"pt-br/global-operations/crm-management/index.html",route:"/global-operations/crm-management/",meta:"localized.globalOperations.service.crm-management",body:["localized.globalOperations.service.crm-management.lead","localized.globalOperations.service.crm-management.boundaries.0","localized.globalOperations.service.crm-management.faq.7.a"]},
  {file:"pt-br/global-operations/voice-call-centre/index.html",route:"/global-operations/voice-call-centre/",meta:"localized.globalOperations.service.voice-call-centre",body:["localized.globalOperations.service.voice-call-centre.lead","localized.globalOperations.service.voice-call-centre.boundaries.0","localized.globalOperations.service.voice-call-centre.faq.7.a"]},
  {file:"pt-br/global-operations/email-chat-support/index.html",route:"/global-operations/email-chat-support/",meta:"localized.globalOperations.service.email-chat-support",body:["localized.globalOperations.service.email-chat-support.lead","localized.globalOperations.service.email-chat-support.boundaries.0","localized.globalOperations.service.email-chat-support.faq.7.a"]},
  {file:"pt-br/global-operations/lead-generation/index.html",route:"/global-operations/lead-generation/",meta:"localized.globalOperations.service.lead-generation",body:["localized.globalOperations.service.lead-generation.lead","localized.globalOperations.service.lead-generation.boundaries.0","localized.globalOperations.service.lead-generation.faq.7.a"]},
@@ -105,7 +106,7 @@ for(const asset of assetRefs){
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
-assert.equal(actualHtml.length,53,"Expected 53 localized preview pages");
+assert.equal(actualHtml.length,54,"Expected 54 localized preview pages");
 for(const file of actualHtml){const html=fs.readFileSync(path.join(root,file),"utf8");assert.ok(!/NOT PRODUCTION-READY|NOT MAINNET-READY/.test(html),"Untranslated blockchain readiness banner remains in "+file);}
 
 const englishMarkers=/\b(the|and|with|from|this|that|for|is|are|to|of|in|on|not|when|what|who|how|can|will|does|do|a|an|as|by|or|be|it|its|their|our|we|you|your|has|have|was|were|but|if|which|than|while|into|before|after|at|they|them|these|those|there|here|about|without|through|using|based|built|designed|support|services|company|page|more|read|view|browse|learn|contact|apply|role|job|remote|work|home|email|phone|open|current|status|development|project|technology|software|business|leadership|team|profile|available|please|must|should|would|could|may|also|all|any|each|every|some|many|other|same|such|between|under|over|because|during|until|then|whether|where|why|whom|whose|frequently|questions|answers|overview|features|limitations|getting|started|related|products|details|evidence|repository|documentation|terms|privacy|security|operations|location|facts|application|form|submit|selected|file|error|attach|choose|responsibilities|qualifications|compensation|engagement|opportunities|process|management|international|global|client|quality|delivery|workflow|workflows|businesses|offers|describes|intended|remains|currently|according|following|however|therefore)\b/gi;
@@ -151,7 +152,7 @@ console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAnd
 // Every link into /pt-br/ must point at a generated file.
 {
  // Service pages not translated yet. Remove each slug when its page is added.
- const pending=new Set(["crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
+ const pending=new Set(["accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
  const siteBase="https://shalimoosavi.github.io/SAYANJALI_NEXUS/pt-br/";
  const dir=path.join(root,"pt-br"),missing=[];
  for(const name of fs.readdirSync(dir,{recursive:true}).filter(n=>n.endsWith(".html"))){

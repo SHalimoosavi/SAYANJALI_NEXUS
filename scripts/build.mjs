@@ -228,7 +228,7 @@ if(previewMode){
  }else if(requestedGlobalOperationsPage && globalOpsSeo.services.some(s=>s.slug===requestedGlobalOperationsPage)){
   const slug=requestedGlobalOperationsPage;
   const localized=localizeGlobalOperationsPillar({globalOps,seo:globalOpsSeo,translate:(key,values)=>tr(key,values)});
-  const completedServices=["data-entry-processing","virtual-assistance","lead-generation","email-chat-support","voice-call-centre"];
+  const completedServices=["data-entry-processing","virtual-assistance","lead-generation","email-chat-support","voice-call-centre","crm-management"];
   if(!completedServices.includes(slug))throw new Error("Untranslated Global Operations service: "+slug);
   for(const service of localized.seo.services.filter(s=>completedServices.includes(s.slug))){
    const prefix="localized.globalOperations.service."+service.slug+".";
