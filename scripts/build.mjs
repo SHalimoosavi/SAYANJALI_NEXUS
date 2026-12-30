@@ -5,7 +5,7 @@ import {buildCareersPages} from "./careers-build.mjs";
 import {localizeCareersHtml} from "./careers-i18n.mjs";
 import {brandImage,brandLockup,brandIconLinks,brandOpenGraph,organizationSchema} from "./brand.mjs";
 import {buildGlobalOperationsPages} from "./global-operations-pages.mjs";
-import {localizeGlobalOperationsPillar,localizeGlobalOperationsPillarHtml} from "./global-operations-i18n.mjs";
+import {localizeGlobalOperationsPillar} from "./global-operations-i18n.mjs";
 import {buildGlobalOperationsArtwork} from "./build-global-operations-artwork.mjs";
 import {LOCALE_REGISTRY,loadLocale,translate} from "./i18n.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -242,7 +242,7 @@ if(previewMode){
   }
   const pages=buildGlobalOperationsPages({site,SITE_URL,abs,globalOps:localized.globalOps,seo:localized.seo,hero,section,factsSection,card,a,shell,faqSchema,serviceTranslate:(key)=>tr(key)});
   for(const completed of completedServices){const route="/global-operations/"+completed+"/";built[route]=pages[route];}
-  if(process.env.I18N_PREVIEW_INCLUDE_PILLAR==="1")built["/global-operations/"]=localizeGlobalOperationsPillarHtml(pages["/global-operations/"],key=>tr(key));
+  if(process.env.I18N_PREVIEW_INCLUDE_PILLAR==="1")built["/global-operations/"]=pages["/global-operations/"];
  }else if(requestedGlobalOperationsPage)throw new Error("Unknown isolated Global Operations preview page: "+requestedGlobalOperationsPage);
 }else for(const [route,html] of Object.entries(buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest})))built[route]=addSelector(html,route);
 if(!previewMode)for(const job of jobs){const html=built["/careers/"+job.slug+"/"];const marker='<script type="application/ld+json">';const start=html?html.indexOf(marker):-1;const end=start<0?-1:html.indexOf("</script>",start);if(start<0||end<0)throw new Error("JobPosting JSON-LD missing: "+job.id);const graph=JSON.parse(html.slice(start+marker.length,end))["@graph"];const posting=graph.find(x=>x["@type"]==="JobPosting");if(!posting)throw new Error("JobPosting schema missing: "+job.id);for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(posting[key]===undefined||posting[key]===null||posting[key]==="")throw new Error("JobPosting "+job.id+" missing schema field "+key);if(Date.parse(posting.validThrough+"T23:59:59Z")<Date.now())throw new Error("Expired JobPosting schema: "+job.id);if(posting.baseSalary!==undefined)throw new Error("Do not publish an unverified baseSalary: "+job.id);}

@@ -68,3 +68,17 @@ Keep the original English term where a localized equivalent would be ambiguous o
 - Keep every figure, date, name, URL and email identical to the English source.
 - Preserve legal disclaimers, privacy disclosures, security boundaries and product maturity warnings.
 - Do not claim native-speaker review unless documented evidence of that review exists.
+
+## Reviewed pt-BR terminology for this release
+
+| English source | Approved Brazilian Portuguese | Review note |
+|---|---|---|
+| International BPO & Managed Back-Office | BPO Internacional e Operações Administrativas Gerenciadas | Preserves international outsourcing and managed back-office meaning; BPO remains an industry acronym. |
+| Pricing status: indicative only, not binding. | Situação dos preços: apenas indicativos, sem caráter vinculante. | Retains both the indicative-only and non-binding qualifications. |
+| 5–10 team members, allocated to contracted work | 5 a 10 profissionais, alocados conforme os contratos | Preserves the capacity range and allocation to contracted work. |
+| Dedicated monthly teams · Hourly support · Fixed-scope projects | Equipes mensais dedicadas · Suporte por hora · Projetos de escopo fixo | Preserves all three commercial engagement models. |
+| Real Estate & Smart Infrastructure | Imóveis e Infraestrutura Inteligente | Preserves the property and infrastructure vertical. |
+| Public Welfare & Community Development | Bem-Estar Público e Desenvolvimento Comunitário | Preserves both public-welfare and community-development concepts. |
+| Developer Tools & Open Source | Ferramentas para Desenvolvedores e Código Aberto | Uses the glossary's preferred Portuguese rendering of open source. |
+
+Product names, registered company names, people, identifiers, code and version strings remain unchanged only where listed in the reviewed pt-BR unchanged-text allow-list. These exceptions do not permit untranslated headings, labels or descriptive copy.
