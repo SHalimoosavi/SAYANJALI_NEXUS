@@ -136,7 +136,7 @@ for(const file of actualHtml){
 for(const file of actualHtml){
  const relative=file.replace(/^pt-br\//,"");
  const englishFile=relative;
- if(englishFile==="global-operations/index.html"||englishFile==="global-operations/data-entry-processing/index.html")continue; // Preview-only route until the full pt-BR locale is publishable.
+ if(specs.some(spec=>spec.file===("pt-br/"+englishFile)&&spec.route?.startsWith("/global-operations/")))continue; // Preview-only route until the full pt-BR locale is publishable.
  const englishHtml=fs.readFileSync(path.join(root,englishFile),"utf8");
  assert.ok(englishHtml.includes('hreflang="en-IN"')&&englishHtml.includes('hreflang="pt-BR"')&&englishHtml.includes('hreflang="x-default"'),"English page is missing reciprocal hreflang: "+englishFile);
 }
