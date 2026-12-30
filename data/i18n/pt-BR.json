@@ -1433,8 +1433,8 @@
     "localized.globalOperations.service.it-technical-support.faq.6.a": "Usar ferramentas aprovadas pelo cliente, contas nominativas, permissões mínimas, autenticação multifator quando disponível, registros de sessão e acesso temporário quando suportado. Mudanças em produção exigem solicitação autorizada. O acesso é concedido apenas para a tarefa acordada e revogado quando não for mais necessário.",
     "localized.globalOperations.service.it-technical-support.faq.7.q": "Uma central terceirizada pode lidar com incidentes de segurança?",
     "localized.globalOperations.service.it-technical-support.faq.7.a": "O suporte rotineiro pode identificar e escalonar eventos suspeitos conforme o processo do cliente. Isso não implica perícia, autoridade de contenção, notificação de violação ou comando de incidentes. Essas responsabilidades permanecem com a equipe de segurança designada, salvo capacidade separadamente qualificada e contratada.",
-    "localized.globalOperations.pillar.kicker": "Operações globais",
-    "localized.globalOperations.pillar.title": "BPO Internacional e Operações Administrativas Gerenciadas",
+    "localized.globalOperations.pillar.kicker": "BPO Internacional e Operações Administrativas Gerenciadas",
+    "localized.globalOperations.pillar.title": "SAYANJALI NEXUS GLOBAL OPERATIONS",
     "localized.globalOperations.pillar.fact.0.label": "Base operacional",
     "localized.globalOperations.pillar.fact.0.value": "Hyderabad, Telangana, Índia",
     "localized.globalOperations.pillar.fact.1.label": "Capacidade inicial da equipe",
@@ -1459,6 +1459,9 @@
     "localized.globalOperations.pillar.delivery.body": "O modelo de entrega é baseado em um escritório físico, com sistemas dedicados aos fluxos de trabalho atribuídos. O endereço público não é divulgado. Horários de trabalho, condições de acesso, alocação da equipe e requisitos de sistema são confirmados para cada escopo contratado antes do início.",
     "localized.globalOperations.pillar.delivery.alt": "Ilustração conceitual da cidade e do ambiente de trabalho; não representa as instalações reais do escritório nem os profissionais.",
     "localized.globalOperations.pillar.delivery.imageAlt": "Ilustração conceitual de Hyderabad, com um perfil urbano inspirado no Charminar conectado a um espaço de operações empresariais. Não é uma fotografia do escritório.",
-    "localized.globalOperations.pillar.hero.alt": "Ilustração original de uma rede internacional de operações, com globo, nós de fluxo de trabalho conectados e painel empresarial estruturado."
+    "localized.globalOperations.pillar.hero.alt": "Ilustração original de uma rede internacional de operações, com globo, nós de fluxo de trabalho conectados e painel empresarial estruturado.",
+    "localized.globalOperations.pillar.commercialNote": "Os termos comerciais são definidos após a análise da carga de trabalho, capacidade e requisitos de entrega. Não se promete uma tarifa universal nem economia garantida.",
+    "localized.globalOperations.pillar.serviceType": "Terceirização de processos de negócios e suporte administrativo gerenciado",
+    "localized.globalOperations.pillar.deliveryProcess.alt": "Ilustração original do processo em cinco etapas, mostrando etapas conectadas desde a definição do escopo até o desenho do fluxo de trabalho, alocação da equipe, revisão de qualidade e entrega."
   }
 }

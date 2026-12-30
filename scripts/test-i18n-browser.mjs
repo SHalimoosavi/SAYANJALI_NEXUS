@@ -36,6 +36,51 @@ try{
 }finally{await browser.close();}
 console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:results},null,2));
 
+// Compare every generated pt-BR route with its English counterpart. Short headings,
+ // labels, button text and metadata are included; only reviewed unchanged strings pass.
+ {
+  const allowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/unchanged-allowlist.json"),"utf8"));
+  const approved=new Set((allowlist["pt-BR-pageText"]||[]).map(entry=>entry.value.normalize("NFKC").replace(/\s+/g," ").trim()));
+  const context=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await context.newPage();
+  const site="https://shalimoosavi.github.io/SAYANJALI_NEXUS/";
+  await page.route(site+"**",async request=>{
+   const url=new URL(request.request().url());
+   const localPath=url.pathname.replace(/^\/SAYANJALI_NEXUS\//,"/");
+   const response=await request.fetch({url:"http://127.0.0.1:4173"+localPath+url.search});
+   await request.fulfill({response});
+  });
+  const snapshot=()=>page.evaluate(()=>{
+   const values=[];
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(node.parentElement?.closest("script,style,noscript,svg"))continue;
+    const value=(node.nodeValue||"").normalize("NFKC").replace(/\s+/g," ").trim();
+    if(value)values.push(value);
+   }
+   values.push(document.title);
+   const description=document.querySelector('meta[name="description"]')?.content;
+   if(description)values.push(description);
+   return [...new Set(values.map(value=>value.normalize("NFKC").replace(/\s+/g," ").trim()).filter(Boolean))];
+  });
+  const findings=[];
+  for(const ptRoute of routes){
+   const enRoute=ptRoute.replace(/^\/pt-br(?=\/|$)/,"")||"/";
+   await page.goto(site+enRoute,{waitUntil:"networkidle"});
+   const english=await snapshot();
+   await page.goto(site+ptRoute,{waitUntil:"networkidle"});
+   const portuguese=new Set(await snapshot());
+   for(const text of english){
+    if(/^\d+(?:[.,]\d+)*$/.test(text)||approved.has(text))continue;
+    if(portuguese.has(text))findings.push({route:ptRoute,text});
+   }
+  }
+  await context.close();
+  assert.deepEqual(findings,[],"Untranslated English text nodes match the English page (add only reviewed names/code/versions to the allow-list): "+JSON.stringify(findings));
+  console.log(JSON.stringify({englishToPortuguesePageComparisons:routes.length,compared:"visible text nodes, short labels, headings, title and meta description",allowListEntries:approved.size,findings:0}));
+ }
+
 // Language selector: same page in the other language, with and without JavaScript.
 {
  const browser=await chromium.launch({headless:true});
