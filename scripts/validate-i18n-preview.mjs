@@ -9,6 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
+ {file:"pt-br/global-operations/virtual-assistance/index.html",route:"/global-operations/virtual-assistance/",meta:"localized.globalOperations.service.virtual-assistance",body:["localized.globalOperations.service.virtual-assistance.lead","localized.globalOperations.service.virtual-assistance.boundaries.0","localized.globalOperations.service.virtual-assistance.faq.7.a"]},
  {file:"pt-br/global-operations/data-entry-processing/index.html",route:"/global-operations/data-entry-processing/",meta:"localized.globalOperations.service.data-entry-processing",body:["localized.globalOperations.service.data-entry-processing.lead","localized.globalOperations.service.data-entry-processing.boundaries.0","localized.globalOperations.service.data-entry-processing.faq.7.a"]},
  {file:"pt-br/global-operations/index.html",route:"/global-operations/",meta:"generic.globalOperations",body:["localized.globalOperations.pillar.intro","localized.globalOperations.pillar.definition","localized.globalOperations.pillar.whoFor","localized.globalOperations.pillar.section.0.body","localized.globalOperations.pillar.faq.0.a"]},
  {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.jobDescription"]},
@@ -147,7 +148,7 @@ console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAnd
 // Every link into /pt-br/ must point at a generated file.
 {
  // Service pages not translated yet. Remove each slug when its page is added.
- const pending=new Set(["virtual-assistance","lead-generation","email-chat-support","voice-call-centre","crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
+ const pending=new Set(["lead-generation","email-chat-support","voice-call-centre","crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
  const siteBase="https://shalimoosavi.github.io/SAYANJALI_NEXUS/pt-br/";
  const dir=path.join(root,"pt-br"),missing=[];
  for(const name of fs.readdirSync(dir,{recursive:true}).filter(n=>n.endsWith(".html"))){
