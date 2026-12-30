@@ -1045,19 +1045,35 @@
     {
       "value": "README.md, PROJECT_STATUS.md, SECURITY_STATUS.md, TESTING.md, PHASE10_1_VALIDATION_REPORT.md",
       "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "Status / Beta",
+      "reason": "Reviewed product, project, platform, operating-system or maturity label."
+    },
+    {
+      "value": "Status / Experimental",
+      "reason": "Reviewed product, project, platform, operating-system or maturity label."
+    },
+    {
+      "value": "Windows, Linux, macOS",
+      "reason": "Reviewed product, project, platform, operating-system or maturity label."
+    },
+    {
+      "value": "Windows, Linux, macOS, iOS, Android, WebAssembly",
+      "reason": "Reviewed product, project, platform, operating-system or maturity label."
     }
   ],
   "patterns": [
     {
-      "pattern": "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\\\.[A-Z]{2,}$",
+      "pattern": "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$",
       "reason": "Email address identifier."
     },
     {
-      "pattern": "^\\\\+?[0-9][0-9 ()-]{6,}$",
+      "pattern": "^\\+?[0-9][0-9 ()-]{6,}$",
       "reason": "Telephone number identifier."
     },
     {
-      "pattern": "^https?://\\\\S+$",
+      "pattern": "^https?://\\S+$",
       "reason": "URL identifier."
     },
     {
@@ -1065,19 +1081,19 @@
       "reason": "Repository or account identifier."
     },
     {
-      "pattern": "^git clone https://github\\\\.com/SHalimoosavi/[A-Za-z0-9_.-]+\\\\.git(?:\\\\s+.*)?$",
+      "pattern": "^git clone https://github\\.com/SHalimoosavi/[A-Za-z0-9_.-]+\\.git(?:\\s+.*)?$",
       "reason": "Documented repository clone command."
     },
     {
-      "pattern": "^[A-Z0-9_.-]+\\\\.md(?:,\\\\s*[A-Z0-9_.-]+\\\\.md)*$",
+      "pattern": "^[A-Z0-9_.-]+\\.md(?:,\\s*[A-Z0-9_.-]+\\.md)*$",
       "reason": "Documentation filenames."
     },
     {
-      "pattern": "^v[0-9][A-Za-z0-9.-]*\\\\s*[—-]\\\\s*\\\\d{1,2}\\\\s+[A-Za-z]+\\\\s+\\\\d{4}$",
+      "pattern": "^v[0-9][A-Za-z0-9.-]*\\s*[—-]\\s*\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4}$",
       "reason": "Product version and release-date notation."
     },
     {
-      "pattern": "^\\\\d{4}-\\\\d{2}-\\\\d{2}$",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "reason": "ISO-formatted publication date."
     }
   ]
