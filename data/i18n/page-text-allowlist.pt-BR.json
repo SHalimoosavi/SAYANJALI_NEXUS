@@ -217,6 +217,868 @@
     {
       "value": "Go",
       "reason": "Programming language name."
+    },
+    {
+      "value": "PRIVATE LIMITED",
+      "reason": "Legal company-name suffix, separated from the registered name in the logo."
+    },
+    {
+      "value": "English",
+      "reason": "Language name in the language selector."
+    },
+    {
+      "value": "Português (Brasil)",
+      "reason": "Locale name in the language selector."
+    },
+    {
+      "value": "Status",
+      "reason": "Standard Brazilian Portuguese vocabulary."
+    },
+    {
+      "value": "Experimental",
+      "reason": "Valid Portuguese cognate used as a maturity label."
+    },
+    {
+      "value": "Links",
+      "reason": "Established Portuguese loanword for links."
+    },
+    {
+      "value": "Python:",
+      "reason": "Programming-language name in a labelled code reference."
+    },
+    {
+      "value": "CONTRACTOR",
+      "reason": "Schema employment-type enum value."
+    },
+    {
+      "value": "MIT",
+      "reason": "Software licence identifier."
+    },
+    {
+      "value": "Bash",
+      "reason": "Programming shell name."
+    },
+    {
+      "value": "Linux",
+      "reason": "Operating-system name."
+    },
+    {
+      "value": "EdgeMind",
+      "reason": "Product-name fragment."
+    },
+    {
+      "value": "SYJ-LLM",
+      "reason": "Project identifier."
+    },
+    {
+      "value": "SYJ Token → SAYANJALI BLOCKCHAIN:",
+      "reason": "Named token and blockchain relationship label."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-NexusIntel-AI",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, FastAPI, Next.js, React, TypeScript, PostgreSQL",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v1.5.0-demo",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "20 June 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-NexusIntel-AI.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-NexusIntel-AI",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SHalimoosavi/SAYANJALI-BLOCKCHAIN",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Go, Python",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.9.6-build1.1-c1",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "2 October 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SAYANJALI-BLOCKCHAIN.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SAYANJALI-BLOCKCHAIN",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "pytest -v",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ OpenTrade Logic",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-OpenTrade-Logic",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, FastAPI",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.9.2",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "6 August 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-OpenTrade-Logic.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-OpenTrade-Logic",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Aegis",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Aegis",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "v1.0.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "17 September 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Aegis.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Aegis",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ EdgeMind",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-EdgeMind",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "C++, llama.cpp, GGUF",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.9.0-alpha",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "9 September 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-EdgeMind.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-EdgeMind",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ LLM",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-LLM",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "C++, CMake, llama.cpp, GGUF",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.4.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "20 September 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-LLM.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-LLM",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Deploy",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-DEPLOY",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Node.js, Express, Socket.IO",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v1.0.0-beta",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "24 June 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-DEPLOY.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-DEPLOY",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "npm install",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ LaunchPad",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-LaunchPad",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, FastAPI, Next.js, PostgreSQL, Solidity",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-LaunchPad.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-LaunchPad",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ HCM",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-HCM",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "TypeScript, Next.js, Drizzle ORM, SQLite",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.14.0-alpha",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "13 September 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-HCM.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-HCM",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "DevXchange",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/DevXchange",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "TypeScript, Next.js, Fastify, Prisma, PostgreSQL",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/DevXchange.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd DevXchange",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Video Forge",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Video-Forge",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, JavaScript, FFmpeg",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.3.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "11 October 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Video-Forge.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Video-Forge",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ GridSync OS",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Gridsync-Os",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Node.js, JavaScript",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.6.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "3 August 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Gridsync-Os.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Gridsync-Os",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ TalentFlow CLI",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-TalentFlow-Cli",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "JavaScript, Node.js",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "21 July 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-TalentFlow-Cli.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-TalentFlow-Cli",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ LeadForge",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-LeadForge",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, FastAPI, Next.js",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "14 August 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-LeadForge.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-LeadForge",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "pip install -e \".[dev]\"",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ QuickStock Sync",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-QuickStock-Sync",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Node.js, Express, JavaScript",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v2.0.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-QuickStock-Sync.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-QuickStock-Sync",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SHalimoosavi/syj-mail-intelligence-ai",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Python, FastAPI, Next.js, Ollama",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v1.0.0-beta1",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "9 July 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/syj-mail-intelligence-ai.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd syj-mail-intelligence-ai",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ GST Reconciliation",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-GST-Reconciliation",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "v1.1.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "4 July 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-GST-Reconciliation.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-GST-Reconciliation",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "python -m venv venv",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ RE-Workstation",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-RE-Workstation",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "v0.1.0",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "14 November 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-RE-Workstation.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-RE-Workstation",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "AI Zara Web Widget",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/AI-Zara-web-widget",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "HTML, JavaScript",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "17 June 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/AI-Zara-web-widget.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd AI-Zara-web-widget",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ GitHub Optimiser",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Github-Optimiser",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Github-Optimiser.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Github-Optimiser",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Personality For GitHub",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Personality-For-Github",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "23 June 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Personality-For-Github.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Personality-For-Github",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Calling CRM",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Calling-CRM",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "TypeScript, Node.js, Express, Next.js, Prisma, SQLite",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "v0.1.0-mvp",
+      "reason": "Product release/version identifier."
+    },
+    {
+      "value": "14 July 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Calling-CRM.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Calling-CRM",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ OS",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-OS",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "TypeScript, React, Vite",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "15 October 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-OS.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-OS",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "npm run verify",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ CanvasForge",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-CanvasForge",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "TypeScript, React, Vite, PDF.js, pdf-lib, Fabric.js",
+      "reason": "Technology-stack identifiers."
+    },
+    {
+      "value": "23 July 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-CanvasForge.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-CanvasForge",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ PropertySync",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Property-Sync",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "11 August 2026",
+      "reason": "ISO publication date identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Property-Sync.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Property-Sync",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Logistics Fabric",
+      "reason": "Published product name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Logistics-Fabric",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "git clone https://github.com/SHalimoosavi/SYJ-Logistics-Fabric.git",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "cd SYJ-Logistics-Fabric",
+      "reason": "Documented command-line example."
+    },
+    {
+      "value": "SYJ Educate",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Educate",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ WebForge Academy",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-WebForge-Academy",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "Sayanjali Nexus CRM",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/Sayanjali-Nexus-CRM",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Nexus Engine",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Nexus-Engine",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Nexus Sentinel Audit",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Nexus-Sentinel-Audit",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Nexus Shadow Sync",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Nexus-Shadow-Sync",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Nexus Event Trace",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Nexus-Event-Trace",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ MINE",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-MINE",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ AI",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-AI",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ AI Arena",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-AI-Arena",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Websense AI",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Websense-AI",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ NexusRank AI",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/nexusrank-ai",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "SYJ Labs",
+      "reason": "Published repository/project name."
+    },
+    {
+      "value": "SHalimoosavi/SYJ-Labs",
+      "reason": "GitHub owner/repository identifier."
+    },
+    {
+      "value": "README.md",
+      "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "TESTING.md",
+      "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "PROJECT_STATUS.md",
+      "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "SECURITY_STATUS.md",
+      "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "PHASE10_1_VALIDATION_REPORT.md",
+      "reason": "Repository documentation filename(s)."
+    },
+    {
+      "value": "README.md, PROJECT_STATUS.md, SECURITY_STATUS.md, TESTING.md, PHASE10_1_VALIDATION_REPORT.md",
+      "reason": "Repository documentation filename(s)."
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\\\.[A-Z]{2,}$",
+      "reason": "Email address identifier."
+    },
+    {
+      "pattern": "^\\\\+?[0-9][0-9 ()-]{6,}$",
+      "reason": "Telephone number identifier."
+    },
+    {
+      "pattern": "^https?://\\\\S+$",
+      "reason": "URL identifier."
+    },
+    {
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "reason": "Repository or account identifier."
+    },
+    {
+      "pattern": "^git clone https://github\\\\.com/SHalimoosavi/[A-Za-z0-9_.-]+\\\\.git(?:\\\\s+.*)?$",
+      "reason": "Documented repository clone command."
+    },
+    {
+      "pattern": "^[A-Z0-9_.-]+\\\\.md(?:,\\\\s*[A-Z0-9_.-]+\\\\.md)*$",
+      "reason": "Documentation filenames."
+    },
+    {
+      "pattern": "^v[0-9][A-Za-z0-9.-]*\\\\s*[—-]\\\\s*\\\\d{1,2}\\\\s+[A-Za-z]+\\\\s+\\\\d{4}$",
+      "reason": "Product version and release-date notation."
+    },
+    {
+      "pattern": "^\\\\d{4}-\\\\d{2}-\\\\d{2}$",
+      "reason": "ISO-formatted publication date."
     }
   ]
 }

@@ -834,7 +834,7 @@
     "localized.os.projects": "Projetos",
     "localized.os.repository": "Repositório",
     "localized.os.purpose": "Finalidade",
-    "localized.os.vertical": "Vertical",
+    "localized.os.vertical": "Área",
     "localized.os.status": "Status",
     "meta.generic.os.title": "Código aberto | SAYANJALI NEXUS",
     "meta.generic.os.description": "Catálogo de repositórios públicos da SAYANJALI NEXUS, com finalidades, verticais e status.",
@@ -1462,6 +1462,8 @@
     "localized.globalOperations.pillar.hero.alt": "Ilustração original de uma rede internacional de operações, com globo, nós de fluxo de trabalho conectados e painel empresarial estruturado.",
     "localized.globalOperations.pillar.commercialNote": "Os termos comerciais são definidos após a análise da carga de trabalho, capacidade e requisitos de entrega. Não se promete uma tarifa universal nem economia garantida.",
     "localized.globalOperations.pillar.serviceType": "Terceirização de processos de negócios e suporte administrativo gerenciado",
-    "localized.globalOperations.pillar.deliveryProcess.alt": "Ilustração original do processo em cinco etapas, mostrando etapas conectadas desde a definição do escopo até o desenho do fluxo de trabalho, alocação da equipe, revisão de qualidade e entrega."
+    "localized.globalOperations.pillar.deliveryProcess.alt": "Ilustração original do processo em cinco etapas, mostrando etapas conectadas desde a definição do escopo até o desenho do fluxo de trabalho, alocação da equipe, revisão de qualidade e entrega.",
+    "page.common.locationShort": "Hyderabad, Índia",
+    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. Todos os direitos reservados."
   }
 }

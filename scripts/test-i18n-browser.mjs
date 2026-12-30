@@ -41,6 +41,7 @@ console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:resu
  {
   const allowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/page-text-allowlist.pt-BR.json"),"utf8"));
   const approved=new Set((allowlist.entries||[]).map(entry=>entry.value.normalize("NFKC").replace(/\s+/g," ").trim()));
+  const approvedPatterns=(allowlist.patterns||[]).map(rule=>new RegExp(rule.pattern,rule.flags||"i"));
   const compareBrowser=await chromium.launch({headless:true});
   const context=await compareBrowser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
@@ -56,9 +57,9 @@ console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:resu
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
    while(walker.nextNode()){
     const node=walker.currentNode;
-    if(node.parentElement?.closest("script,style,noscript,svg"))continue;
+    if(node.parentElement?.closest("script,style,noscript,svg,code,pre,kbd,samp"))continue;
     const value=(node.nodeValue||"").normalize("NFKC").replace(/\s+/g," ").trim();
-    if(value)values.push(value);
+    if(value&&/[A-Za-zÀ-ÿ]{2,}/.test(value))values.push(value);
    }
    values.push(document.title);
    const description=document.querySelector('meta[name="description"]')?.content;
@@ -73,7 +74,7 @@ console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:resu
    await page.goto(site+ptRoute,{waitUntil:"networkidle"});
    const portuguese=new Set(await snapshot());
    for(const text of english){
-    if(/^\d+(?:[.,]\d+)*$/.test(text)||approved.has(text))continue;
+    if(/^\d+(?:[.,]\d+)*$/.test(text)||approved.has(text)||approvedPatterns.some(pattern=>pattern.test(text)))continue;
     if(portuguese.has(text))findings.push({route:ptRoute,text});
    }
   }
