@@ -940,7 +940,7 @@
     "localized.careers.openingOne": "A vaga atualmente aberta é {title}.",
     "localized.careers.offlineNotice": "As candidaturas online ainda não estão disponíveis. Envie seu currículo e os dados da candidatura para {email}.",
     "localized.careers.summaryApply": "Candidate-se usando o formulário online abaixo e anexe seu currículo.",
-    "localized.careers.currentWorkLocation": "A vaga atual é remota. Consulte o anúncio para conhecer as condições e os requisitos específicos.",
+    "localized.careers.currentWorkLocation": "A SAYANJALI NEXUS está sediada em Hyderabad, Telangana, Índia. Cada vaga informa seu modelo de trabalho; a vaga atual é remota e em regime de trabalho em casa.",
     "localized.careers.pageTitle": "Carreiras na SAYANJALI NEXUS",
     "localized.careers.footerStatement": "Construindo ecossistemas que fortalecem a humanidade por meio da tecnologia, sustentabilidade, saúde, agricultura e inovação.",
     "localized.careers.footerQuote": "O futuro pertence a quem constrói ecossistemas, não apenas empresas.",
@@ -1464,6 +1464,21 @@
     "localized.globalOperations.pillar.serviceType": "Terceirização de processos de negócios e suporte administrativo gerenciado",
     "localized.globalOperations.pillar.deliveryProcess.alt": "Ilustração original do processo em cinco etapas, mostrando etapas conectadas desde a definição do escopo até o desenho do fluxo de trabalho, alocação da equipe, revisão de qualidade e entrega.",
     "page.common.locationShort": "Hyderabad, Índia",
-    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. Todos os direitos reservados."
+    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. Todos os direitos reservados.",
+    "localized.careers.openingMany": "Há {count} vagas abertas no momento; consulte os modelos de trabalho e as condições de cada uma.",
+    "localized.careers.summaryOffline": "As candidaturas online ainda não estão configuradas. Para se candidatar agora, envie seu currículo e seus dados para {email}.",
+    "localized.careers.logoAlt": "Logotipo da SAYANJALI NEXUS PRIVATE LIMITED sobre fundo branco.",
+    "localized.careers.message.fileRequired": "Anexe seu currículo.",
+    "localized.careers.message.fileType": "O currículo deve estar em formato PDF, DOC ou DOCX.",
+    "localized.careers.message.fileLarge": "O currículo deve ter no máximo 5 MB.",
+    "localized.careers.message.fileEmpty": "O arquivo de currículo selecionado está vazio.",
+    "localized.careers.message.readError": "Não foi possível ler o currículo. Selecione o arquivo novamente.",
+    "localized.careers.message.offline": "As candidaturas online ainda não estão configuradas. Envie seu currículo e os dados da candidatura para {email}.",
+    "localized.careers.message.sendingButton": "Enviando candidatura…",
+    "localized.careers.message.sendingStatus": "Enviando sua candidatura com segurança…",
+    "localized.careers.message.success": "Obrigado. Sua candidatura foi recebida pela SAYANJALI NEXUS.",
+    "localized.careers.message.successNoAck": "A confirmação automática não pôde ser enviada; recebemos seu e-mail de candidatura.",
+    "localized.careers.message.uncertain": "Não foi possível confirmar o recebimento da candidatura. Verifique sua caixa de entrada e a pasta de spam antes de tentar novamente. Se não receber uma confirmação, envie seu currículo e os dados da candidatura para {email}. Não envie novamente imediatamente; o servidor bloqueia candidaturas duplicadas recentes por dez minutos.",
+    "localized.careers.message.uncertainButton": "Verifique seu e-mail antes de tentar novamente"
   }
 }

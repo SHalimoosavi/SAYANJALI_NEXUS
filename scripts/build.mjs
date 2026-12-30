@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {buildCareersPages} from "./careers-build.mjs";
-import {localizeCareersHtml} from "./careers-i18n.mjs";
+
 import {brandImage,brandLockup,brandIconLinks,brandOpenGraph,organizationSchema} from "./brand.mjs";
 import {buildGlobalOperationsPages} from "./global-operations-pages.mjs";
 import {localizeGlobalOperationsPillar} from "./global-operations-i18n.mjs";
@@ -216,9 +216,9 @@ const built=pages({primaryPagesOnly:previewMode});
 if(previewMode){
  const requestedCareerPage=process.env.I18N_PREVIEW_CAREERS_PAGE||"";
  if(requestedCareerPage==="careers"||requestedCareerPage==="job"){
-  const careerPages=buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest});
+  const careerPages=buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest,translate:(key,values)=>tr(key,values),locale:previewLocale});
   const routes=requestedCareerPage==="job"?["/careers/","/careers/"+jobs[0].slug+"/"]:["/careers/"];
-  for(const route of routes)built[route]=addSelector(localizeCareersHtml({html:careerPages[route],route,site,jobs,careersConfig,translate:(key,values)=>tr(key,values)}),route);
+  for(const route of routes)built[route]=addSelector(careerPages[route],route);
  }
  const requestedGlobalOperationsPage=process.env.I18N_PREVIEW_GLOBAL_OPERATIONS_PAGE||"";
  if(requestedGlobalOperationsPage==="pillar"){
