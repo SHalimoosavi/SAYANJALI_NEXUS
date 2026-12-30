@@ -1479,6 +1479,7 @@
     "localized.careers.message.success": "Obrigado. Sua candidatura foi recebida pela SAYANJALI NEXUS.",
     "localized.careers.message.successNoAck": "A confirmação automática não pôde ser enviada; recebemos seu e-mail de candidatura.",
     "localized.careers.message.uncertain": "Não foi possível confirmar o recebimento da candidatura. Verifique sua caixa de entrada e a pasta de spam antes de tentar novamente. Se não receber uma confirmação, envie seu currículo e os dados da candidatura para {email}. Não envie novamente imediatamente; o servidor bloqueia candidaturas duplicadas recentes por dez minutos.",
-    "localized.careers.message.uncertainButton": "Verifique seu e-mail antes de tentar novamente"
+    "localized.careers.message.uncertainButton": "Verifique seu e-mail antes de tentar novamente",
+    "localized.careers.jobWorkLocationOther": "A SAYANJALI NEXUS está sediada em Hyderabad, Telangana, Índia. O modelo de trabalho desta posição é {workplace}."
   }
 }

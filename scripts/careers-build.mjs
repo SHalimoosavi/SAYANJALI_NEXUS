@@ -11,7 +11,7 @@ export function buildCareersPages({site,jobs,careersConfig,founder:founderInput,
  const founderManifest=manifestInput||JSON.parse(fs.readFileSync(path.join(root,"assets/img/founder-image-manifest.json"),"utf8"));
  const base=site.siteUrl,abs=p=>base+p.replace(/^\//,"");
  const {text:t,global:g,messages:formMessages}=createCareersI18n(translate);
- const localized=locale==="pt-BR",pageAbs=p=>base+(localized?"pt-br/":"")+p.replace(/^//,"");
+ const localized=locale==="pt-BR",pageAbs=p=>base+(localized?"pt-br/":"")+(p.startsWith("/")?p.slice(1):p);
  const formatDate=value=>new Intl.DateTimeFormat(localized?"pt-BR":"en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(value+"T00:00:00Z"));
  const visibleDate=formatDate(site.verifiedDate);
  const image=key=>{const item=founderManifest.images.find(x=>x.key===key);if(!item)throw new Error("Missing founder image "+key);return item;};
