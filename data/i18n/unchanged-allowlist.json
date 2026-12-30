@@ -51,6 +51,10 @@
       "key": "status.Experimental",
       "value": "Experimental",
       "reason": "Valid Spanish cognate."
+    },
+    {
+      "key": "page.common.locationShort",
+      "reason": "Hyderabad and India are proper geographical names in Spanish; the phrase is intentionally retained."
     }
   ],
   "fr": [
