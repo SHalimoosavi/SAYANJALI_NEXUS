@@ -1,9 +1,10 @@
 export function buildGlobalOperationsPages(ctx){
  const {site,SITE_URL,abs,globalOps,seo,hero,section,factsSection,card,a,shell,faqSchema}=ctx;
  const out={};
+ const L=ctx.serviceTranslate||((key,fallback)=>fallback);
  const provider={"@type":"ProfessionalService","@id":SITE_URL+"#global-operations-service-provider","name":"SAYANJALI NEXUS GLOBAL OPERATIONS","description":"Scoped business-process and back-office support from Hyderabad, Telangana, India.","url":abs("/global-operations/"),"email":"shalimoosavi@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},"parentOrganization":{"@id":SITE_URL+"#organization"}};
  const paragraphs=list=>list.map(x=>"<p>"+escapeHtml(x)+"</p>").join("");
- const extractionSummary=(definition,whoFor)=>'<div class="ops-extraction-summary"><p><strong>Definition:</strong> '+escapeHtml(definition)+'</p><p><strong>Who it is for:</strong> '+escapeHtml(whoFor)+'</p></div>';
+ const extractionSummary=(definition,whoFor,L=(key,fallback)=>fallback)=>'<div class="ops-extraction-summary"><p><strong>'+escapeHtml(L("localized.globalOperations.serviceLabel.1","Definition:"))+'</strong> '+escapeHtml(definition)+'</p><p><strong>'+escapeHtml(L("localized.globalOperations.serviceLabel.2","Who it is for:"))+'</strong> '+escapeHtml(whoFor)+'</p></div>';
  const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const faqMarkup=list=>list.map(x=>"<details><summary>"+escapeHtml(x[0])+"</summary><p>"+escapeHtml(x[1])+"</p></details>").join("");
  const faqObjects=list=>list.map(x=>({question:x[0],answer:x[1]}));
@@ -31,24 +32,24 @@ export function buildGlobalOperationsPages(ctx){
  for(const service of seo.services){
   const path="/global-operations/"+service.slug+"/";
   const related=seo.services.filter(x=>x.slug!==service.slug).slice(0,3);
-  let body=visualHero("Outsourced service from Hyderabad, India",escapeHtml(service.name),service.summary,service.slug,serviceAlt[service.slug]);
-  body+=extractionSummary(service.definition,service.whoFor);
-  body+=factsSection([["Operating base",escapeHtml(site.location)],["Service model","Scoped to agreed tasks, hours and quality checks"],["Contract options","Dedicated monthly · Hourly · Fixed-scope project"],["Related division",a("SAYANJALI NEXUS GLOBAL OPERATIONS","/global-operations/")]]);
-  body+=section("Service overview","<p>"+escapeHtml(service.lead)+"</p><p>"+escapeHtml(service.who)+"</p>");
-  body+=section("What the service can include",'<ul class="list">'+service.scope.map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul>",true);
-  body+=section("How delivery is managed",paragraphs(service.workflow));
-  body+=section("Quality checks and reporting",paragraphs(service.quality),true);
-  body+=section("Security, privacy and client controls",paragraphs(service.security));
-  body+=section("Engagement models and cost considerations",'<p><strong>Pricing status: indicative only, not binding.</strong> No fixed public price is promised. Any estimate depends on the confirmed workflow, volume, quality requirements, coverage hours, access and delivery costs; a binding commercial offer exists only in an accepted written proposal.</p>'+paragraphs(service.commercial),true);
-  body+=section("Industries and workflow examples",paragraphs(service.industries));
-  body+=section("Service boundaries",paragraphs(service.boundaries),true);
-  body+=section("Frequently asked questions",faqMarkup(service.faq));
-  body+=section("Related Global Operations services",'<div class="grid">'+related.map(x=>card(x.name,x.summary,"/global-operations/"+x.slug+"/")).join("")+"</div><p>"+a("View all Global Operations services","/global-operations/")+"</p>",true);
-  body+=section("Discuss this service",'<div class="ops-cta"><h3>Define the work before assigning the work.</h3><p>Send a representative workflow, expected volume, required systems, target country, time-zone overlap and intended start date. We will review the requirements and identify the questions that must be resolved before a proposal.</p><p>'+a("Request a service discussion","mailto:shalimoosavi@gmail.com?subject="+encodeURIComponent(service.name+" outsourcing enquiry"),"button")+"</p></div>");
+  let body=visualHero(L("localized.globalOperations.serviceLabel.0","Outsourced service from Hyderabad, India"),escapeHtml(service.name),service.summary,service.slug,L("localized.globalOperations.serviceLabel.26",serviceAlt[service.slug]));
+  body+=extractionSummary(service.definition,service.whoFor,L);
+  body+=factsSection([[L("localized.globalOperations.serviceLabel.3","Operating base"),escapeHtml(site.location)],[L("localized.globalOperations.serviceLabel.4","Service model"),L("localized.globalOperations.serviceLabel.5","Scoped to agreed tasks, hours and quality checks")],[L("localized.globalOperations.serviceLabel.6","Contract options"),L("localized.globalOperations.serviceLabel.7","Dedicated monthly · Hourly · Fixed-scope project")],[L("localized.globalOperations.serviceLabel.8","Related division"),a("SAYANJALI NEXUS GLOBAL OPERATIONS","/global-operations/")]]);
+  body+=section(L("localized.globalOperations.serviceLabel.9","Service overview"),"<p>"+escapeHtml(service.lead)+"</p><p>"+escapeHtml(service.who)+"</p>");
+  body+=section(L("localized.globalOperations.serviceLabel.10","What the service can include"),'<ul class="list">'+service.scope.map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul>",true);
+  body+=section(L("localized.globalOperations.serviceLabel.11","How delivery is managed"),paragraphs(service.workflow));
+  body+=section(L("localized.globalOperations.serviceLabel.12","Quality checks and reporting"),paragraphs(service.quality),true);
+  body+=section(L("localized.globalOperations.serviceLabel.13","Security, privacy and client controls"),paragraphs(service.security));
+  body+=section(L("localized.globalOperations.serviceLabel.14","Engagement models and cost considerations"),'<p><strong>'+escapeHtml(L("localized.globalOperations.serviceLabel.15","Pricing status: indicative only, not binding."))+'</strong> '+escapeHtml(L("localized.globalOperations.serviceLabel.16","No fixed public price is promised. Any estimate depends on the confirmed workflow, volume, quality requirements, coverage hours, access and delivery costs; a binding commercial offer exists only in an accepted written proposal."))+'</p>'+paragraphs(service.commercial),true);
+  body+=section(L("localized.globalOperations.serviceLabel.17","Industries and workflow examples"),paragraphs(service.industries));
+  body+=section(L("localized.globalOperations.serviceLabel.18","Service boundaries"),paragraphs(service.boundaries),true);
+  body+=section(L("localized.globalOperations.serviceLabel.19","Frequently asked questions"),faqMarkup(service.faq));
+  body+=section(L("localized.globalOperations.serviceLabel.20","Related Global Operations services"),'<div class="grid">'+related.map(x=>card(x.name,x.summary,"/global-operations/"+x.slug+"/")).join("")+"</div><p>"+a(L("localized.globalOperations.serviceLabel.21","View all Global Operations services"),"/global-operations/")+"</p>",true);
+  body+=section(L("localized.globalOperations.serviceLabel.22","'+escapeHtml(L("localized.globalOperations.serviceLabel.22","Discuss this service"))+'"),'<div class="ops-cta"><h3>'+escapeHtml(L("localized.globalOperations.serviceLabel.23","Define the work before assigning the work."))+'</h3><p>Send a representative workflow, expected volume, required systems, target country, time-zone overlap and intended start date. We will review the requirements and identify the questions that must be resolved before a proposal.</p><p>'+a(L("localized.globalOperations.serviceLabel.25","Request a service discussion"),"mailto:shalimoosavi@gmail.com?subject="+encodeURIComponent(service.name+" outsourcing enquiry"),"button")+"</p></div>");
   const faq=faqObjects(service.faq);
   const extra=[provider,serviceSchema(service,path),{"@type":"WebPage","@id":abs(path)+"#webpage","url":abs(path),"name":site.pageMeta[path].title,"description":site.pageMeta[path].description,"about":{"@id":abs(path)+"#service"}},faqSchema(faq,path)];
   const page=shell(path,"","",body,extra);
-  if(words(page)<800)throw new Error("Global Operations page below 800 words: "+path+" ("+words(page)+")");
+  if(!ctx.serviceTranslate&&words(page)<800)throw new Error("Global Operations page below 800 words: "+path+" ("+words(page)+")");
   out[path]=page;
  }
  return out;

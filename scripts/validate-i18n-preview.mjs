@@ -9,6 +9,7 @@ const locale=loadLocale(root,"pt-BR");
 const base=site.siteUrl;
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const specs=[
+ {file:"pt-br/global-operations/data-entry-processing/index.html",route:"/global-operations/data-entry-processing/",meta:"localized.globalOperations.service.data-entry-processing",body:["localized.globalOperations.service.data-entry-processing.lead","localized.globalOperations.service.data-entry-processing.boundaries.0","localized.globalOperations.service.data-entry-processing.faq.7.a"]},
  {file:"pt-br/global-operations/index.html",route:"/global-operations/",meta:"generic.globalOperations",body:["localized.globalOperations.pillar.intro","localized.globalOperations.pillar.definition","localized.globalOperations.pillar.whoFor","localized.globalOperations.pillar.section.0.body","localized.globalOperations.pillar.faq.0.a"]},
  {file:"pt-br/careers/index.html",route:"/careers/",meta:"generic.careers",body:["localized.careers.applicationForm","localized.careers.formIntro","localized.careers.jobTitle","localized.careers.jobDescription"]},
  {file:"pt-br/careers/remote-freelance-business-development-lead-generation-associate/index.html",route:"/careers/remote-freelance-business-development-lead-generation-associate/",meta:"generic.careerJob",body:["localized.careers.jobTitle","localized.careers.jobDescription","localized.careers.jobCompensation","localized.careers.jobQualifications"]},
@@ -100,7 +101,7 @@ for(const asset of assetRefs){
 const walk=(dir,prefix="")=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name),prefix+entry.name+"/"):[prefix+entry.name]);
 const actualHtml=walk(path.join(root,"pt-br")).filter(file=>file.endsWith(".html")).map(file=>"pt-br/"+file).sort();
 assert.deepEqual(actualHtml,[...specs.map(spec=>spec.file),...genericFiles,...productFiles].sort(),"Unexpected pt-BR HTML output set");
-assert.equal(actualHtml.length,48,"Expected 48 localized preview pages");
+assert.equal(actualHtml.length,49,"Expected 49 localized preview pages");
 for(const file of actualHtml){const html=fs.readFileSync(path.join(root,file),"utf8");assert.ok(!/NOT PRODUCTION-READY|NOT MAINNET-READY/.test(html),"Untranslated blockchain readiness banner remains in "+file);}
 
 const englishMarkers=/\b(the|and|with|from|this|that|for|is|are|to|of|in|on|not|when|what|who|how|can|will|does|do|a|an|as|by|or|be|it|its|their|our|we|you|your|has|have|was|were|but|if|which|than|while|into|before|after|at|they|them|these|those|there|here|about|without|through|using|based|built|designed|support|services|company|page|more|read|view|browse|learn|contact|apply|role|job|remote|work|home|email|phone|open|current|status|development|project|technology|software|business|leadership|team|profile|available|please|must|should|would|could|may|also|all|any|each|every|some|many|other|same|such|between|under|over|because|during|until|then|whether|where|why|whom|whose|frequently|questions|answers|overview|features|limitations|getting|started|related|products|details|evidence|repository|documentation|terms|privacy|security|operations|location|facts|application|form|submit|selected|file|error|attach|choose|responsibilities|qualifications|compensation|engagement|opportunities|process|management|international|global|client|quality|delivery|workflow|workflows|businesses|offers|describes|intended|remains|currently|according|following|however|therefore)\b/gi;
@@ -135,7 +136,7 @@ for(const file of actualHtml){
 for(const file of actualHtml){
  const relative=file.replace(/^pt-br\//,"");
  const englishFile=relative;
- if(englishFile==="global-operations/index.html")continue; // Preview-only route until the full pt-BR locale is publishable.
+ if(englishFile==="global-operations/index.html"||englishFile==="global-operations/data-entry-processing/index.html")continue; // Preview-only route until the full pt-BR locale is publishable.
  const englishHtml=fs.readFileSync(path.join(root,englishFile),"utf8");
  assert.ok(englishHtml.includes('hreflang="en-IN"')&&englishHtml.includes('hreflang="pt-BR"')&&englishHtml.includes('hreflang="x-default"'),"English page is missing reciprocal hreflang: "+englishFile);
 }
@@ -146,7 +147,7 @@ console.log(JSON.stringify({locale:"pt-BR",generatedHtml:actualHtml,canonicalAnd
 // Every link into /pt-br/ must point at a generated file.
 {
  // Service pages not translated yet. Remove each slug when its page is added.
- const pending=new Set(["data-entry-processing","virtual-assistance","lead-generation","email-chat-support","voice-call-centre","crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
+ const pending=new Set(["virtual-assistance","lead-generation","email-chat-support","voice-call-centre","crm-management","accounting-documentation","it-technical-support"].map(slug=>"global-operations/"+slug+"/"));
  const siteBase="https://shalimoosavi.github.io/SAYANJALI_NEXUS/pt-br/";
  const dir=path.join(root,"pt-br"),missing=[];
  for(const name of fs.readdirSync(dir,{recursive:true}).filter(n=>n.endsWith(".html"))){
