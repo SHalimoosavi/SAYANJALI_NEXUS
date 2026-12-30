@@ -32,8 +32,8 @@ for(const spec of specs){
  htmlByFile[spec.file]=html;
  assert.match(html,/<html lang="pt-BR">/,"Wrong document language: "+spec.file);
  assert.ok(html.includes('<link rel="canonical" href="'+base+"pt-br"+(spec.route==="/" ? "/" : spec.route)+'">'),"Wrong localized canonical: "+spec.file);
- assert.ok(html.includes("<title>"+esc(translate(locale,"meta."+spec.meta+".title"))+"</title>"),"Wrong localized title: "+spec.file);
- assert.ok(html.includes('<meta name="description" content="'+esc(translate(locale,"meta."+spec.meta+".description"))+'">'),"Wrong localized description: "+spec.file);
+ assert.ok(html.includes("<title>"+esc(translate(locale,spec.meta.startsWith("localized.globalOperations.service.")?spec.meta+".metaTitle":"meta."+spec.meta+".title"))+"</title>"),"Wrong localized title: "+spec.file);
+ assert.ok(html.includes('<meta name="description" content="'+esc(translate(locale,spec.meta.startsWith("localized.globalOperations.service.")?spec.meta+".metaDescription":"meta."+spec.meta+".description"))+'">'),"Wrong localized description: "+spec.file);
  for(const key of spec.body)assert.ok(html.includes(esc(translate(locale,key))),"Localized body content missing "+key+" in "+spec.file);
  for(const [key,route] of nav){
   assert.ok(html.includes('href="'+base+"pt-br"+route+'">'+esc(translate(locale,key))+"</a>"),"Localized navigation missing "+key+" in "+spec.file);
