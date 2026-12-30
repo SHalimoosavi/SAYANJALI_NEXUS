@@ -39,8 +39,8 @@ console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:resu
 // Compare every generated pt-BR route with its English counterpart. Short headings,
  // labels, button text and metadata are included; only reviewed unchanged strings pass.
  {
-  const allowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/unchanged-allowlist.json"),"utf8"));
-  const approved=new Set((allowlist["pt-BR-pageText"]||[]).map(entry=>entry.value.normalize("NFKC").replace(/\s+/g," ").trim()));
+  const allowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/page-text-allowlist.pt-BR.json"),"utf8"));
+  const approved=new Set((allowlist.entries||[]).map(entry=>entry.value.normalize("NFKC").replace(/\s+/g," ").trim()));
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage();
   const site="https://shalimoosavi.github.io/SAYANJALI_NEXUS/";

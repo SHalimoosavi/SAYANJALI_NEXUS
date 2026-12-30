@@ -1,0 +1,222 @@
+{
+  "locale": "pt-BR",
+  "reviewed": true,
+  "entries": [
+    {
+      "value": "SAYANJALI NEXUS",
+      "reason": "Company brand name."
+    },
+    {
+      "value": "SAYANJALI NEXUS PRIVATE LIMITED",
+      "reason": "Registered company name."
+    },
+    {
+      "value": "SAYANJALI NEXUS GLOBAL OPERATIONS",
+      "reason": "Division brand name."
+    },
+    {
+      "value": "SAYANJALI BLOCKCHAIN",
+      "reason": "Product and project name."
+    },
+    {
+      "value": "SYJ Token",
+      "reason": "Product and token name."
+    },
+    {
+      "value": "SYJ",
+      "reason": "Company token ticker."
+    },
+    {
+      "value": "NexusIntel AI",
+      "reason": "Product name."
+    },
+    {
+      "value": "SYJ Mail Intelligence AI",
+      "reason": "Product name."
+    },
+    {
+      "value": "SYJ Scholar AI",
+      "reason": "Product name."
+    },
+    {
+      "value": "ACE Livestock Farms",
+      "reason": "Venture name."
+    },
+    {
+      "value": "Al Falah Tahari Hotel & Tandoori Chai",
+      "reason": "Venture name."
+    },
+    {
+      "value": "Syed Ali Hasan Moosavi",
+      "reason": "Personal name."
+    },
+    {
+      "value": "Hyder Ali Khan",
+      "reason": "Personal name."
+    },
+    {
+      "value": "Ausaja Abbas",
+      "reason": "Personal name."
+    },
+    {
+      "value": "Shabber Ali Khan",
+      "reason": "Personal name."
+    },
+    {
+      "value": "Hyderabad, Telangana, India",
+      "reason": "Official operating location."
+    },
+    {
+      "value": "Hyderabad",
+      "reason": "City name."
+    },
+    {
+      "value": "Telangana",
+      "reason": "State name."
+    },
+    {
+      "value": "India",
+      "reason": "Country name."
+    },
+    {
+      "value": "GitHub",
+      "reason": "Platform name."
+    },
+    {
+      "value": "GitHub Pages",
+      "reason": "Platform name."
+    },
+    {
+      "value": "Blockchain",
+      "reason": "Established Portuguese technical loanword."
+    },
+    {
+      "value": "BPO",
+      "reason": "Industry acronym."
+    },
+    {
+      "value": "SaaS",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "CRM",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "AI",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "LLM",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "OSINT",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "API",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "CLI",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "SDK",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "JSON-LD",
+      "reason": "Technical format name."
+    },
+    {
+      "value": "SEO",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "CI/CD",
+      "reason": "Technical acronym."
+    },
+    {
+      "value": "FAQ",
+      "reason": "Common acronym."
+    },
+    {
+      "value": "Beta",
+      "reason": "Standard product maturity label."
+    },
+    {
+      "value": "Go 1.27.5",
+      "reason": "Software and version identifier."
+    },
+    {
+      "value": "Python 3",
+      "reason": "Software and version identifier."
+    },
+    {
+      "value": "Layer 1",
+      "reason": "Protocol term."
+    },
+    {
+      "value": "Layer-1",
+      "reason": "Protocol term."
+    },
+    {
+      "value": "mainnet",
+      "reason": "Protocol term."
+    },
+    {
+      "value": "testnet",
+      "reason": "Protocol term."
+    },
+    {
+      "value": "SYJ-BD-001",
+      "reason": "Job identifier."
+    },
+    {
+      "value": "The Giver",
+      "reason": "Company philosophy tagline and named concept."
+    },
+    {
+      "value": "Web3",
+      "reason": "Established technical ecosystem term."
+    },
+    {
+      "value": "WhatsApp",
+      "reason": "Product and service name."
+    },
+    {
+      "value": "PDF",
+      "reason": "Document format identifier."
+    },
+    {
+      "value": "DOC",
+      "reason": "Document format identifier."
+    },
+    {
+      "value": "DOCX",
+      "reason": "Document format identifier."
+    },
+    {
+      "value": "HTML",
+      "reason": "Web document format identifier."
+    },
+    {
+      "value": "CSS",
+      "reason": "Web styling format identifier."
+    },
+    {
+      "value": "JavaScript",
+      "reason": "Programming language name."
+    },
+    {
+      "value": "Python",
+      "reason": "Programming language name."
+    },
+    {
+      "value": "Go",
+      "reason": "Programming language name."
+    }
+  ]
+}
