@@ -66,6 +66,7 @@ const htmlFiles=walkHtml(root);
 for(const file of htmlFiles){
  const html=fs.readFileSync(file,"utf8"),rel=path.relative(root,file).replaceAll(path.sep,"/");
  const label=rel||"index.html";
+ const routePath=rel.replace(new RegExp("^(?:pt-br|es|fr|de|ur|hi|te)/"),"");
  const header=(html.match(/<header class="site-header">[\s\S]*?<\/header>/)||[])[0]||"";
  const footer=(html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)||[])[0]||"";
  for(const [where,markup] of [["header",header],["footer",footer]]){
@@ -81,9 +82,9 @@ for(const file of htmlFiles){
  if(!html.includes('href="'+siteUrl+'apple-touch-icon.png"'))fail(label+" apple-touch-icon link missing");
  if(!html.includes('href="'+siteUrl+'site.webmanifest"'))fail(label+" web manifest link missing");
  if(!html.includes('href="'+siteUrl+'assets/brand/sayanjali-nexus-mark-icon-192.png"'))fail(label+" 192px PNG favicon link missing");
- const globalOpsOg=label.startsWith("global-operations/")?(label==="global-operations/index.html"?"og-pillar.jpg":"og-"+label.split("/")[1]+".jpg"):null;
- const hyderProfileOg=label==="founder-team/hyder-ali-khan/index.html"?"assets/img/team/hyder-ali-khan-960.jpg":null;
- const expectedOg=globalOpsOg?siteUrl+"assets/global-operations/"+globalOpsOg:label==="founder-team/index.html"?siteUrl+founderOg:hyderProfileOg?siteUrl+hyderProfileOg:siteUrl+brandOg.filename.replace(/^\//,"");
+ const globalOpsOg=routePath.startsWith("global-operations/")?(routePath==="global-operations/index.html"?"og-pillar.jpg":"og-"+routePath.split("/")[1]+".jpg"):null;
+ const hyderProfileOg=routePath==="founder-team/hyder-ali-khan/index.html"?"assets/img/team/hyder-ali-khan-960.jpg":null;
+ const expectedOg=globalOpsOg?siteUrl+"assets/global-operations/"+globalOpsOg:routePath==="founder-team/index.html"?siteUrl+founderOg:hyderProfileOg?siteUrl+hyderProfileOg:siteUrl+brandOg.filename.replace(/^\//,"");
  if(hyderProfileOg&&!fs.existsSync(hyderProfileOg))fail(label+" approved profile portrait social image is missing");
  if(globalOpsOg&&!fs.existsSync(path.join(root,"assets/global-operations",globalOpsOg)))fail(label+" unique Global Operations social image is missing");
  const og=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1];
@@ -93,8 +94,8 @@ for(const file of htmlFiles){
  if(og!==expectedOg||tw!==expectedOg)fail(label+" Open Graph/Twitter image does not match the page's required image");
  if(!ogAlt||!twAlt)fail(label+" Open Graph/Twitter image alt text missing");
  const full=html.includes('src="'+siteUrl+'assets/brand/sayanjali-nexus-logo-full-256.png"');
- if(label==="about/index.html"&&!full)fail("About page must display the full logo on its light brand card");
- if(label!=="about/index.html"&&full)fail(label+" must not display the full logo as page content");
+ if(routePath==="about/index.html"&&!full)fail("About page must display the full logo on its light brand card");
+ if(routePath!=="about/index.html"&&full)fail(label+" must not display the full logo as page content");
 }
 
 if(errors.length){console.error(JSON.stringify({errors},null,2));process.exitCode=1;}

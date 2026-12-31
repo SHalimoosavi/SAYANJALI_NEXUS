@@ -1,0 +1,84 @@
+name: i18n build and check
+on:
+  push:
+    branches:
+      - "feat/multilingual-**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          path: branch
+      - name: Checkout main baseline
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: baseline
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build branch
+        working-directory: branch
+        run: |
+          npm ci
+          find . -type f \( -name '*.mjs' -o -name '*.js' \) -not -name sitemap.xml -not -path './node_modules/*' -not -path './.git/*' -not -path './_site/*' -not -path './pt-br/*' -print0 | sort -z | xargs -0 -r -n1 node --check
+          npm run images:process
+          npm run test:i18n
+          I18N_PREVIEW_ALTERNATES=pt-BR node scripts/build.mjs
+          I18N_PREVIEW_CAREERS_PAGE=job I18N_PREVIEW_GLOBAL_OPERATIONS_PAGE=data-entry-processing I18N_PREVIEW_INCLUDE_PILLAR=1 I18N_PREVIEW_LOCALE=pt-BR node scripts/build.mjs
+      - name: Validate branch
+        working-directory: branch
+        run: |
+          node scripts/validate-i18n-preview.mjs
+          node scripts/validate-founder-assets.mjs
+          node scripts/validate-director-assets.mjs
+          node scripts/validate-brand-images.mjs
+          python3 scripts/validate-sitemap.py
+          node scripts/validate.mjs
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='source-assets/' --exclude='node_modules/' --exclude='_site/' ./ _site/
+          node scripts/validate-team-assets.mjs _site
+      - name: Install Playwright Chromium
+        working-directory: branch
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Browser-test pt-BR at required viewport widths
+        working-directory: branch
+        run: |
+          python3 -m http.server 4173 --directory _site > "$RUNNER_TEMP/pt-br-preview-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pt-br-preview-server.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/pt-br/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/pt-br/ > /dev/null
+          node scripts/test-i18n-browser.mjs
+      - name: Build main and compare English output
+        run: |
+          set -euo pipefail
+          cd baseline
+          npm ci
+          npm run images:process
+          node scripts/build.mjs
+          cd ..
+          node branch/scripts/compare-english-main.mjs baseline branch | tee english-diff.txt
+      - name: Upload built site and diff
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i18n-build
+          path: |
+            branch/_site
+            english-diff.txt
