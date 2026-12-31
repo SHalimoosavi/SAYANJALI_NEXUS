@@ -6,7 +6,11 @@ import {brandImage,brandLockup,brandIconLinks,brandOpenGraph,organizationSchema}
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const template=fs.readFileSync(path.join(root,"templates/page.html"),"utf8");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+import {buildCareersPages as buildEnglishCareersPages} from "./careers-build-en.mjs";
+
 export function buildCareersPages({site,jobs,careersConfig,founder:founderInput,founderManifest:manifestInput,brandManifest,translate,locale="en-IN"}){
+ // English output comes from the unchanged generator from main.
+ if(!translate)return buildEnglishCareersPages({site,jobs,careersConfig,founder:founderInput,founderManifest:manifestInput,brandManifest});
  const founder=founderInput||JSON.parse(fs.readFileSync(path.join(root,"data/founder.json"),"utf8"));
  const founderManifest=manifestInput||JSON.parse(fs.readFileSync(path.join(root,"assets/img/founder-image-manifest.json"),"utf8"));
  const base=site.siteUrl,abs=p=>base+p.replace(/^\//,"");
