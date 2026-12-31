@@ -32,7 +32,7 @@ let failures=0;
 for (const p of new Set([...a,...b])) {
   if (!a.includes(p)||!b.includes(p)) { console.log('Inventory mismatch:',p); failures++; continue; }
   const x=normalize(p,fs.readFileSync(path.join(base,p),'utf8')), y=normalize(p,fs.readFileSync(path.join(branch,p),'utf8'));
-  if (x!==y) { console.log('Content mismatch:',p); failures++; }
+  if (x!==y) { console.log('Content mismatch:',p); let i=0; while(i<x.length && x[i]===y[i]) i++; console.log('First difference at',i,'baseline:',JSON.stringify(x.slice(Math.max(0,i-100),i+350)),'branch:',JSON.stringify(y.slice(Math.max(0,i-100),i+350))); failures++; }
 }
 console.log('Compared',a.length,'baseline files;',failures,'differences.');
 if (failures) process.exitCode=1;
