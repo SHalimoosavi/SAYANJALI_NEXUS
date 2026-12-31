@@ -109,7 +109,7 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   if(locale!=="en-IN"){
     const bundle=loadLocale(root,locale);
     assertLocaleParity(english,bundle);
-    assert.equal(config.published,false,"Incomplete locale must remain unpublished: "+locale);
+    assert.equal(config.published,locale==="pt-BR","Only completed locales may be published: "+locale);
     localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});
   }
 }
