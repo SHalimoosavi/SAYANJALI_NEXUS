@@ -3,7 +3,7 @@ import path from "node:path";
 
 export const LOCALE_REGISTRY = Object.freeze({
   "en-IN": { prefix: "", direction: "ltr", published: true, label: "English" },
-  "pt-BR": { prefix: "pt-br", direction: "ltr", published: false, label: "Português (Brasil)" },
+  "pt-BR": { prefix: "pt-br", direction: "ltr", published: true, label: "Português (Brasil)" },
   "es": { prefix: "es", direction: "ltr", published: false, label: "Español" },
   "fr": { prefix: "fr", direction: "ltr", published: false, label: "Français" },
   "de": { prefix: "de", direction: "ltr", published: false, label: "Deutsch" },
