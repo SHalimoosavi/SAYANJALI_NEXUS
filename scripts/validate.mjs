@@ -42,7 +42,7 @@ for(const route of routes){
  if(!html.includes('<link rel="icon" href="'+abs("/favicon.ico")+'" sizes="16x16 32x32 48x48" type="image/x-icon">'))errors.push(route+" favicon.ico link mismatch");
  if(brandManifest.svg?.included&&!html.includes('<link rel="icon" href="'+abs("/favicon.svg")+'" type="image/svg+xml">'))errors.push(route+" optimized SVG favicon link missing");
  if(!brandManifest.svg?.included&&html.includes("favicon.svg"))errors.push(route+" links an unpublished SVG favicon");
- if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");if(route.startsWith("/global-operations/")&&html.includes("hreflang="))errors.push(route+" declares hreflang without a published alternate-language page");
+ if(!html.includes('lang="en-IN"'))errors.push(route+" language mismatch");for(const m of html.matchAll(/hreflang="pt-BR" href="([^"]+)"/g))if(!fs.existsSync(path.join(root,m[1].slice(site.siteUrl.length),"index.html")))errors.push(route+" hreflang points to a missing pt-BR page");
  if(route!=="/contact/"&&route!=="/founder-team/"&&route!=="/founder-team/hyder-ali-khan/"&&!html.includes("Facts at a glance"))errors.push(route+" facts block missing");
  if(!html.includes("Last updated: 27 December 2026"))errors.push(route+" visible update date missing");
  if(!html.includes("application/ld+json"))errors.push(route+" JSON-LD missing");
