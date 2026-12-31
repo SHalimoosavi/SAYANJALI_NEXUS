@@ -23,7 +23,7 @@ function normalize(p,s) {
   }
   if (p==='sitemap.xml') {
     s=s.replace(/<url>[\s\S]*?<\/url>/g, block => /<loc>[^<]*\/pt-br\//.test(block) ? '' : block.replace(/<xhtml:link rel="alternate" hreflang="[^"]*" href="[^"]*"\/>/g,''));
-    s=s.replace(/ xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/g,'').replace(/^\s*$/gm,'');
+    s=s.replace(/ xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/g,'').replace(/^\s*$/gm,'').replace(/\n{2,}/g,'\n');
   }
   return s;
 }
