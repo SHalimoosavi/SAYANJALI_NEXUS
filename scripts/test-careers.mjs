@@ -5,7 +5,6 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 import {buildCareersPages} from "./careers-build.mjs";
-import {localizeCareersHtml} from "./careers-i18n.mjs";
 import {loadLocale,translate} from "./i18n.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -179,10 +178,10 @@ assert.ok(sitemap.includes("<loc>"+jobUrl+"</loc><lastmod>"+jobData.datePosted+"
 // Apps Script endpoint is contacted.
 const ptLocale=loadLocale(root,"pt-BR");
 const ptTranslate=(key,values)=>translate(ptLocale,key,values);
-const ptPages=buildCareersPages({site,jobs,careersConfig:configuredConfig,brandManifest});
-const ptCareers=localizeCareersHtml({html:ptPages["/careers/"],route:"/careers/",site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
+const ptPages=buildCareersPages({site,jobs,careersConfig:configuredConfig,brandManifest,translate:ptTranslate,locale:"pt-BR"});
+const ptCareers=ptPages["/careers/"];
 const ptJobRoute="/careers/"+jobs[0].slug+"/";
-const ptJob=localizeCareersHtml({html:ptPages[ptJobRoute],route:ptJobRoute,site,jobs,careersConfig:configuredConfig,translate:ptTranslate});
+const ptJob=ptPages[ptJobRoute];
 function messagesFrom(html){
  const prefix="window.SAYANJALI_CAREERS_MESSAGES=";const start=html.indexOf(prefix);const end=html.indexOf(";</script>",start);const raw=start>=0&&end>start?html.slice(start+prefix.length,end):"";
  assert.ok(raw,"localized Careers page must inject Portuguese client messages");
