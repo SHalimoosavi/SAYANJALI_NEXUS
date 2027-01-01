@@ -314,3 +314,19 @@ The current implementation is still a partial extraction milestone, not a produc
 - All translations remain machine-drafted and require native-language review. No localized routes have been generated or published.
 - CI evidence at this checkpoint: latest i18n build/check run [52391166023](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52391166023) was queued when checked. Earlier queued runs exist from the rapid per-locale content commits; no green result is claimed for this checkpoint.
 - Current branch head at this checkpoint: `58d93e83851ef45d5ff9f3f3307df977e8c71f23`. PR #19 remains draft, open and unmerged.
+
+
+## Current roadmap — supersedes historical checkpoints
+
+Published: en-IN, pt-BR. Planned delivery order: es, fr, de, ar, ur, hi, te. One draft PR per language; start the next only after the current language is green. All translations are machine-drafted, not native-reviewed. No merge, deployment or live form submission.
+
+- Shared groundwork (PR #22): registry-driven build, selector, hreflang, sitemap, validators and tests; reusable RTL for ar and ur. Adding a locale should require only a bundle and registry entry. Prove byte-identical en-IN and pt-BR output against main. Incomplete locales remain published:false.
+- Each language: 56 pages plus 404, form and browser messages, leftover-English check, browser tests at 320/375/768/1024/1440, and published-language parity. Partial bundles do not count as completed pages.
+- es, fr, de, ar, ur, hi, te: 0/56 verified complete each; 404 and form/browser coverage not verified. All remain unpublished.
+- PR #21: pt-BR country correction; full review and current-head CI verification pending.
+- Arabic preview run 53096791651 failed because image processing was missing before build (team-image-manifest.json). Commit 1e1f11e2a6fc6724a5475d971180d520d82daddb added image processing to the preview workflow. Verify the new run before claiming success.
+
+### Latest checkpoint — main style integration
+- Main 14562bbfdd92409b2879870bf7bfde1b11c92d7c merged into PR #21 and #22 branches; site.css preserved. No PR merged.
+- #21 merge head 8fe8a5a715df5cb3cea86883639011164fcb0489: live audit 53098432662 passed; team 53098437809, i18n 53098437827, validation 53098437819 running at last check.
+- #22: native details selector and current marker added (1b4327c01e4c47851d7bbff4f310d46886f163e3), CSS additions 9b2322ae889bb61eb66110b077d7aa38283ea8b2; contrast script f943772d952e90d7d7dee9b15356e1b9468d2c12 and screenshot workflow 225e676ca8b1b31ec115b205d67d0b351683992a. Registry alternate links 6ef54218aa9cd791a8a81fe9dbad33e6a058724e, URL fix c2f5897b9bac0ff3f5eba61587952401c3699144. Latest CI queued at checkpoint; contrast incomplete findings require manual review, axe does not establish icon contrast for every icon. Shared sitemap, complete parity and RTL work remain unfinished. No language delivery PR started.

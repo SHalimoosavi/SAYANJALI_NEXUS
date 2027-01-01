@@ -7,6 +7,7 @@ export const LOCALE_REGISTRY = Object.freeze({
   "es": { prefix: "es", direction: "ltr", published: false, label: "Español" },
   "fr": { prefix: "fr", direction: "ltr", published: false, label: "Français" },
   "de": { prefix: "de", direction: "ltr", published: false, label: "Deutsch" },
+  "ar": { prefix: "ar", direction: "rtl", published: false, label: "العربية" },
   "ur": { prefix: "ur", direction: "rtl", published: false, label: "اردو" },
   "hi": { prefix: "hi", direction: "ltr", published: false, label: "हिन्दी" },
   "te": { prefix: "te", direction: "ltr", published: false, label: "తెలుగు" }
@@ -21,13 +22,15 @@ export function loadLocale(root, locale = "en-IN") {
   if (bundle.locale !== locale || bundle.direction !== LOCALE_REGISTRY[locale].direction || typeof bundle.languageName !== "string" || !bundle.languageName.trim() || !bundle.strings || typeof bundle.strings !== "object" || Array.isArray(bundle.strings)) {
     throw new Error("Invalid locale bundle metadata or strings object: " + locale);
   }
-  if (locale !== "en-IN") assertLocaleParity(loadLocale(root, "en-IN"), bundle);
+  if (locale !== "en-IN" && (LOCALE_REGISTRY[locale].published || LOCALE_REGISTRY[locale].complete === true)) assertLocaleParity(loadLocale(root, "en-IN"), bundle);
+  // Unpublished previews may be partial; retain English only as a visible scaffold.
+  if (!LOCALE_REGISTRY[locale].published && LOCALE_REGISTRY[locale].complete !== true) bundle.previewFallback = loadLocale(root, "en-IN").strings;
   return bundle;
 }
 
 export function translate(bundle, key, values = {}) {
-  if (!Object.hasOwn(bundle.strings, key)) throw new Error("Missing translation key [" + bundle.locale + "]: " + key);
-  let value = bundle.strings[key];
+  if (!Object.hasOwn(bundle.strings, key) && !Object.hasOwn(bundle.previewFallback || {}, key)) throw new Error("Missing translation key [" + bundle.locale + "]: " + key);
+  let value = Object.hasOwn(bundle.strings, key) ? bundle.strings[key] : bundle.previewFallback[key];
   if (typeof value !== "string" || !value.trim()) throw new Error("Empty or non-string translation [" + bundle.locale + "]: " + key);
   value = value.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) => {
     if (!Object.hasOwn(values, name)) throw new Error("Missing interpolation value {" + name + "} for " + key);

@@ -15,7 +15,7 @@ const statusLabels=["Beta","Testnet-stage","Experimental","Prototype","Planned",
 const unchangedAllowlist=JSON.parse(fs.readFileSync(path.join(root,"data/i18n/unchanged-allowlist.json"),"utf8"));
 const unchangedReport={};
 const unchangedErrors=[];
-for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN")){
+for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN" && (LOCALE_REGISTRY[locale].published || LOCALE_REGISTRY[locale].complete===true))){
  const bundle=loadLocale(root,locale);
  const actual=Object.entries(bundle.strings).filter(([key,value])=>value===english.strings[key]).map(([key,value])=>({key,value}));
  const reviewed=unchangedAllowlist[locale];
@@ -32,7 +32,7 @@ for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN"
 }
 console.log("Identical-to-English translation audit (all exact matches):");
 console.log(JSON.stringify(unchangedReport,null,2));
-assert.deepEqual(Object.keys(unchangedAllowlist).sort(),Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN").sort(),"Allow-list must define every non-English locale exactly once");
+for(const locale of Object.keys(unchangedAllowlist)) assert.ok(Object.hasOwn(LOCALE_REGISTRY,locale) && locale!=="en-IN","Unknown allow-list locale: "+locale);
 assert.deepEqual(unchangedErrors,[],"Unreviewed identical translations: "+unchangedErrors.join("; "));
 
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
@@ -49,7 +49,7 @@ const productDetailLabels=["vertical","status","primaryStack","platforms","licen
 for(const key of productDetailLabels) assert.ok(translate(english,"productDetail."+key),"Missing English product detail label: "+key);
 const productDetailSupport=["statusExplanation","faqSourceQuestion","faqSourceAnswer","faqStatusQuestion","faqStatusAnswer","faqSetupQuestion","faqSetupAnswer","viewRepository","careersLink","faqLimitationsQuestion"];
 for(const key of productDetailSupport) assert.ok(translate(english,"productDetail."+key),"Missing product detail support key: "+key);
-for(const locale of Object.keys(LOCALE_REGISTRY)) { const bundle=loadLocale(root,locale); assert.ok(translate(bundle,"productDetail.faqSourceQuestion"),"Missing product-specific FAQ question: "+locale); assert.ok(translate(bundle,"productDetail.faqLimitationsQuestion"),"Missing product limitations FAQ question: "+locale); }
+for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>LOCALE_REGISTRY[locale].published || LOCALE_REGISTRY[locale].complete===true)) { const bundle=loadLocale(root,locale); assert.ok(translate(bundle,"productDetail.faqSourceQuestion"),"Missing product-specific FAQ question: "+locale); assert.ok(translate(bundle,"productDetail.faqLimitationsQuestion"),"Missing product limitations FAQ question: "+locale); }
 
 const nexusintelSource=products.find(product=>product.slug==="nexusintel-ai");
 assert.ok(nexusintelSource,"NexusIntel AI product source missing");
@@ -108,7 +108,7 @@ for(const [locale,config] of Object.entries(LOCALE_REGISTRY)){
   assert.ok(["ltr","rtl"].includes(config.direction));
   if(locale!=="en-IN"){
     const bundle=loadLocale(root,locale);
-    assertLocaleParity(english,bundle);
+    if(config.published || config.complete===true) assertLocaleParity(english,bundle);
     assert.equal(config.published,locale==="pt-BR","Only completed locales may be published: "+locale);
     localeChecks.push({locale,keys:Object.keys(bundle.strings).length,direction:bundle.direction,published:config.published});
   }

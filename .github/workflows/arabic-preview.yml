@@ -1,0 +1,36 @@
+name: Arabic locale preview
+on:
+  push:
+    branches: [feat/arabic-locale]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Process image assets required by the site builder
+        run: npm run images:process
+      - name: Verify unpublished Arabic registration
+        run: |
+          node --input-type=module <<'EOF'
+          import { LOCALE_REGISTRY } from './scripts/i18n.mjs';
+          const ar=LOCALE_REGISTRY.ar;
+          if(!ar || ar.prefix!=='ar' || ar.direction!=='rtl' || ar.published!==false) throw Error('Invalid Arabic registration');
+          console.log('Arabic registered, unpublished; preview build pending translation bundle.');
+          EOF
+      - name: Build isolated Arabic home scaffold
+        run: I18N_PREVIEW_LOCALE=ar node scripts/build.mjs
+      - name: Verify preview output
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const html=fs.readFileSync('ar/index.html','utf8');
+          if(!/<html[^>]*lang="ar"/.test(html)||!/<html[^>]*dir="rtl"/.test(html)) throw Error('Arabic preview missing lang or dir');
+          console.log('Arabic home scaffold generated; translations incomplete.');
+          EOF
