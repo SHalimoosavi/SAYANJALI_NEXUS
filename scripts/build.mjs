@@ -102,7 +102,8 @@ function shell(path,title,desc,content,extra=[]){
  const footerMarkup='<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="'+abs("/")+'">'+brandLockup(SITE_URL,brandManifest)+'<span>SAYANJALI NEXUS<small>PRIVATE LIMITED</small></span></a><p>'+esc(site.footer)+'</p><p><em>'+esc(site.footerQuote)+'</em></p></div><div><h3>'+esc(tr("footer.company"))+'</h3>'+linkList(footer.slice(0,7))+'</div><div><h3>'+esc(tr("footer.resources"))+'</h3>'+linkList(footer.slice(7,14))+'</div><div><h3>'+esc(tr("footer.policies"))+'</h3>'+linkList(footer.slice(14))+'</div></div><div class="footer-bottom"><span>'+esc(site.copyright)+'</span><span>'+esc(site.location)+'</span></div><p class="last-updated">'+esc(tr("common.lastUpdated",{date:verificationDate}))+'</p></div></footer>';
  const body='<a class="skip-link" href="#main">'+esc(tr("common.skipToContent"))+'</a>'+header+breadcrumb(path,pageTitle)+'<main id="main">'+content+'</main>'+footerMarkup+'<script src="'+abs("assets/site.js")+'" defer></script>';
  const localizedHead=head.replace('content="en_IN"','content="'+locale.locale.replace("-","_")+'"');
- return pageTemplate.replace("{{lang}}",locale.locale).replace("{{head}}",localizedHead).replace("{{body}}",body);
+ const rendered=pageTemplate.replace("{{lang}}",locale.locale).replace("{{head}}",localizedHead).replace("{{body}}",body);
+ return locale.direction==="rtl"?rendered.replace("<html ","<html dir=\"rtl\" "):rendered;
 }
 function hero(kicker,title,lead,actions=""){return '<section class="hero"><div class="wrap"><p class="eyebrow">'+esc(kicker)+'</p><h1>'+title+'</h1><p class="lead">'+esc(lead)+'</p>'+actions+'</div></section>';}
 function section(title,body,alt=false){return '<section class="section'+(alt?' alt':'')+'"><div class="wrap"><div class="section-head"><h2>'+title+'</h2></div>'+body+'</div></section>';}
