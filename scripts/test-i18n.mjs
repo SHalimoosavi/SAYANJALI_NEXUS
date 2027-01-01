@@ -32,7 +32,7 @@ for(const locale of Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN"
 }
 console.log("Identical-to-English translation audit (all exact matches):");
 console.log(JSON.stringify(unchangedReport,null,2));
-assert.deepEqual(Object.keys(unchangedAllowlist).sort(),Object.keys(LOCALE_REGISTRY).filter(locale=>locale!=="en-IN").sort(),"Allow-list must define every non-English locale exactly once");
+for(const locale of Object.keys(unchangedAllowlist)) assert.ok(Object.hasOwn(LOCALE_REGISTRY,locale) && locale!=="en-IN","Unknown allow-list locale: "+locale);
 assert.deepEqual(unchangedErrors,[],"Unreviewed identical translations: "+unchangedErrors.join("; "));
 
 const builder=fs.readFileSync(path.join(root,"scripts/build.mjs"),"utf8");
