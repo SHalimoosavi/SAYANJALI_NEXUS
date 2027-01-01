@@ -20,13 +20,13 @@ jobs:
       - run: npm run images:process
       - run: node scripts/build.mjs
       - run: git fetch origin main:refs/remotes/origin/main
-      - run: node scripts/check-main-output-parity.mjs
       - run: |
           npm install --no-save playwright @axe-core/playwright
           npx playwright install --with-deps chromium
       - run: node scripts/browser-contrast.mjs
       - run: I18N_PREVIEW_LOCALE=ar node scripts/build.mjs
       - run: SCREENSHOT_LOCALE=ar node scripts/browser-contrast.mjs
+      - run: node scripts/check-main-output-parity.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
