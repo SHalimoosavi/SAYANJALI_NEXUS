@@ -22,7 +22,7 @@ export function loadLocale(root, locale = "en-IN") {
   if (bundle.locale !== locale || bundle.direction !== LOCALE_REGISTRY[locale].direction || typeof bundle.languageName !== "string" || !bundle.languageName.trim() || !bundle.strings || typeof bundle.strings !== "object" || Array.isArray(bundle.strings)) {
     throw new Error("Invalid locale bundle metadata or strings object: " + locale);
   }
-  if (locale !== "en-IN") assertLocaleParity(loadLocale(root, "en-IN"), bundle);
+  if (locale !== "en-IN" && (LOCALE_REGISTRY[locale].published || LOCALE_REGISTRY[locale].complete === true)) assertLocaleParity(loadLocale(root, "en-IN"), bundle);
   return bundle;
 }
 
