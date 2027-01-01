@@ -85,3 +85,23 @@
 
 /* Match the live founder portrait backdrop through transparent pixels. */
 .team-grid:has(.team-card:only-child) .team-portrait{background:rgb(10,10,10)}
+
+/* Status and role badges: white on a flame gradient, readable on light cards. */
+.badge{color:#fff;background:linear-gradient(90deg,#c2410c,#b91c1c);border:1px solid #f59e0b;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+
+/* Menu button icon was white on a white header. */
+.menu-toggle{color:#062b5b;border-color:rgba(6,43,91,.35)}
+
+/* Language selector. */
+.language-selector{display:flex;flex-wrap:wrap;gap:.5rem;padding-block:.25rem .75rem}
+.language-selector a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 1rem;border:1px solid rgba(6,43,91,.25);border-radius:999px;background:#fff;color:#062b5b;font:600 .85rem/1.2 var(--sans);text-decoration:none}
+.language-selector a:hover{border-color:#c2410c;color:#b93800}
+html[lang="en-IN"] .language-selector a[lang="en-IN"],
+html[lang="pt-BR"] .language-selector a[lang="pt-BR"],
+html[lang="es"] .language-selector a[lang="es"],
+html[lang="fr"] .language-selector a[lang="fr"],
+html[lang="de"] .language-selector a[lang="de"],
+html[lang="ar"] .language-selector a[lang="ar"],
+html[lang="ur"] .language-selector a[lang="ur"],
+html[lang="hi"] .language-selector a[lang="hi"],
+html[lang="te"] .language-selector a[lang="te"]{background:#062b5b;border-color:#062b5b;color:#fff}
