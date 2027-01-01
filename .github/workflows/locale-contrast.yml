@@ -11,12 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci
       - run: npm run images:process
       - run: node scripts/build.mjs
+      - run: git fetch origin main:refs/remotes/origin/main
+      - run: node scripts/check-main-output-parity.mjs
       - run: |
           npm install --no-save playwright @axe-core/playwright
           npx playwright install --with-deps chromium
