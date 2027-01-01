@@ -1,0 +1,30 @@
+name: Locale contrast browser checks
+on:
+  push:
+    branches: [feat/arabic-locale]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run images:process
+      - run: node scripts/build.mjs
+      - run: |
+          npm install --no-save playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - run: node scripts/browser-contrast.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: locale-contrast-screenshots
+          path: artifacts/contrast/
+          if-no-files-found: warn
+          retention-days: 14
