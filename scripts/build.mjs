@@ -27,7 +27,7 @@ const previewMode=Boolean(previewLocale);
 const routePrefix=previewMode?"/"+LOCALE_REGISTRY[previewLocale].prefix:"";
 const locale=loadLocale(root,previewLocale||"en-IN");
 const tr=(key,values)=>translate(locale,key,values);
-const loc=(key,fallback)=>previewMode?tr(key):fallback;
+const loc=(key,fallback)=>previewMode?(locale.previewFallback && !Object.hasOwn(locale.strings,key) && !Object.hasOwn(locale.previewFallback,key)?fallback:tr(key)):fallback;
 const verificationDate=previewMode?new Intl.DateTimeFormat(locale.locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(site.verifiedDate+"T00:00:00Z")):"27 December 2026";
 const verificationLabel=previewMode?loc("page.common.verified","Verification")+" "+verificationDate:site.verificationLabel;
 const leadershipFaq=["location","hyder","ceo","founder"].map(id=>({question:tr("faq.leadership."+id+".question"),answer:tr("faq.leadership."+id+".answer")}));
