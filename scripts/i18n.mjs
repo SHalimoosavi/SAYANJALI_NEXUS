@@ -23,12 +23,14 @@ export function loadLocale(root, locale = "en-IN") {
     throw new Error("Invalid locale bundle metadata or strings object: " + locale);
   }
   if (locale !== "en-IN" && (LOCALE_REGISTRY[locale].published || LOCALE_REGISTRY[locale].complete === true)) assertLocaleParity(loadLocale(root, "en-IN"), bundle);
+  // Unpublished previews may be partial; retain English only as a visible scaffold.
+  if (!LOCALE_REGISTRY[locale].published && LOCALE_REGISTRY[locale].complete !== true) bundle.previewFallback = loadLocale(root, "en-IN").strings;
   return bundle;
 }
 
 export function translate(bundle, key, values = {}) {
-  if (!Object.hasOwn(bundle.strings, key)) throw new Error("Missing translation key [" + bundle.locale + "]: " + key);
-  let value = bundle.strings[key];
+  if (!Object.hasOwn(bundle.strings, key) && !Object.hasOwn(bundle.previewFallback || {}, key)) throw new Error("Missing translation key [" + bundle.locale + "]: " + key);
+  let value = Object.hasOwn(bundle.strings, key) ? bundle.strings[key] : bundle.previewFallback[key];
   if (typeof value !== "string" || !value.trim()) throw new Error("Empty or non-string translation [" + bundle.locale + "]: " + key);
   value = value.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) => {
     if (!Object.hasOwn(values, name)) throw new Error("Missing interpolation value {" + name + "} for " + key);
