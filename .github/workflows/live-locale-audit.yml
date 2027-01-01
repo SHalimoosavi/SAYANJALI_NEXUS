@@ -1,0 +1,49 @@
+name: Live locale audit
+on:
+  push:
+    branches: [fix/pt-br-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check deployed pages without submitting forms
+        run: |
+          node --input-type=module <<'EOF'
+          import { chromium } from 'playwright';
+          const base='https://shalimoosavi.github.io/SAYANJALI_NEXUS/';
+          const job='careers/remote-freelance-business-development-lead-generation-associate/';
+          const browser=await chromium.launch();
+          try {
+            for(const route of ['pt-br/','pt-br/'+job]){
+              const page=await browser.newPage();
+              const response=await page.goto(base+route);
+              if(response.status()!==200) throw Error(route+' HTTP '+response.status());
+              if(await page.locator('html').getAttribute('lang')!=='pt-BR') throw Error(route+' wrong lang');
+              const links=await page.locator('link[rel=alternate][hreflang]').evaluateAll(xs=>xs.map(x=>x.hreflang));
+              for(const lang of ['en-IN','pt-BR','x-default']) if(!links.includes(lang)) throw Error(route+' missing '+lang);
+              if(!(await page.locator('body').innerText()).includes('Índia')) throw Error(route+' missing Índia');
+              if((await page.locator('body').innerText()).includes('em India')) throw Error(route+' untranslated country');
+              const english=page.locator('a[lang="en-IN"]').first();
+              if(!await english.count()) throw Error(route+' missing English selector');
+              await english.click();
+              await page.waitForLoadState('domcontentloaded');
+              if(await page.locator('html').getAttribute('lang')!=='en-IN') throw Error('selector did not switch');
+              await page.close();
+            }
+            const sitemap=await fetch(base+'sitemap.xml');
+            if(!sitemap.ok) throw Error('sitemap HTTP '+sitemap.status);
+            const xml=await sitemap.text();
+            if(!xml.includes('pt-br/')||!xml.includes(job)) throw Error('sitemap missing localized routes');
+            const missing=await fetch(base+'pt-br/nonexistent-audit-page/');
+            if(missing.status!==404) throw Error('404 status '+missing.status);
+            if(!(await missing.text()).includes('pt-BR')) throw Error('404 missing locale marker');
+          } finally { await browser.close(); }
+          EOF
