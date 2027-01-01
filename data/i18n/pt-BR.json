@@ -902,7 +902,7 @@
     "localized.careers.faqA1No": "O modelo de trabalho é informado em cada anúncio de vaga.",
     "localized.careers.faqA2Yes": "{compensation}",
     "localized.careers.faqA2No": "As condições de remuneração, quando aplicáveis, são informadas em cada anúncio de vaga.",
-    "localized.careers.faqA3Yes": "Candidatos qualificados que estejam em {country} podem se candidatar. {qualifications}",
+    "localized.careers.faqA3Yes": "Candidatos qualificados que estejam {country} podem se candidatar. {qualifications}",
     "localized.careers.faqA3No": "Os requisitos dos candidatos são informados em cada anúncio de vaga.",
     "localized.careers.faqA4Configured": "O sistema tenta enviar uma confirmação por e-mail após o recebimento da candidatura. A equipe analisa as candidaturas e entra em contato quando houver uma próxima etapa adequada.",
     "localized.careers.faqA4Offline": "As candidaturas online ainda não estão configuradas. Envie seu currículo e os dados da candidatura para {email}. A equipe analisa as candidaturas e entra em contato quando houver uma próxima etapa adequada.",
