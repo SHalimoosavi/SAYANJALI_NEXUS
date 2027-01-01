@@ -22,9 +22,9 @@ director.name=shabber.displayName;director.title=shabber.title;director.alt="Por
 site.founderQuoteBy=founder.name+", "+founder.title;
 const SITE_URL=site.siteUrl, date=site.verifiedDate;
 const previewLocale=process.env.I18N_PREVIEW_LOCALE||"";
-if(previewLocale&&previewLocale!=="pt-BR")throw new Error("Only pt-BR is enabled for the isolated i18n preview build");
-const previewMode=previewLocale==="pt-BR";
-const routePrefix=previewMode?"/pt-br":"";
+if(previewLocale&&!["pt-BR","ar"].includes(previewLocale))throw new Error("Unsupported preview locale");
+const previewMode=Boolean(previewLocale);
+const routePrefix=previewMode?"/"+LOCALE_REGISTRY[previewLocale].prefix:"";
 const locale=loadLocale(root,previewLocale||"en-IN");
 const tr=(key,values)=>translate(locale,key,values);
 const loc=(key,fallback)=>previewMode?tr(key):fallback;
@@ -224,6 +224,7 @@ Object.assign(out,buildGlobalOperationsPages({site,SITE_URL,abs,globalOps,seo:gl
 return out;}
 for(const job of jobs){for(const key of ["id","slug","title","description","datePosted","validThrough","employmentType","status","metaTitle","metaDescription","applicantCountry","jobLocationType"])if(!job[key])throw new Error("JobPosting "+(job.id||"unknown")+" missing "+key);if(!/^\d{4}-\d{2}-\d{2}$/.test(job.datePosted)||!/^\d{4}-\d{2}-\d{2}$/.test(job.validThrough))throw new Error("JobPosting dates must use YYYY-MM-DD: "+job.id);if(Date.parse(job.validThrough+"T23:59:59Z")<Date.now())throw new Error("Expired JobPosting: "+job.id);if(job.employmentType!=="CONTRACTOR")throw new Error("Unexpected employment type: "+job.id);if(job.metaTitle.length>60||job.metaDescription.length<140||job.metaDescription.length>155)throw new Error("Invalid JobPosting SEO metadata: "+job.id);}
 const built=pages({primaryPagesOnly:previewMode});
+if(previewLocale==="ar")for(const route of Object.keys(built))if(route!=="/")delete built[route];
 if(previewMode){
  const requestedCareerPage=process.env.I18N_PREVIEW_CAREERS_PAGE||"";
  if(requestedCareerPage==="careers"||requestedCareerPage==="job"){
@@ -259,7 +260,8 @@ if(previewMode){
 }else for(const [route,html] of Object.entries(buildCareersPages({site,jobs,careersConfig,founder,founderManifest,brandManifest})))built[route]=addSelector(html,route);
 if(!previewMode)for(const job of jobs){const html=built["/careers/"+job.slug+"/"];const marker='<script type="application/ld+json">';const start=html?html.indexOf(marker):-1;const end=start<0?-1:html.indexOf("</script>",start);if(start<0||end<0)throw new Error("JobPosting JSON-LD missing: "+job.id);const graph=JSON.parse(html.slice(start+marker.length,end))["@graph"];const posting=graph.find(x=>x["@type"]==="JobPosting");if(!posting)throw new Error("JobPosting schema missing: "+job.id);for(const key of ["title","description","datePosted","validThrough","employmentType","hiringOrganization","jobLocationType","applicantLocationRequirements","identifier","directApply"])if(posting[key]===undefined||posting[key]===null||posting[key]==="")throw new Error("JobPosting "+job.id+" missing schema field "+key);if(Date.parse(posting.validThrough+"T23:59:59Z")<Date.now())throw new Error("Expired JobPosting schema: "+job.id);if(posting.baseSalary!==undefined)throw new Error("Do not publish an unverified baseSalary: "+job.id);}
 
-for(const [route,html] of Object.entries(built)){const rel=previewMode?path.join("pt-br",route==="/"?"index.html":route.slice(1)+"index.html"):(route==="/"?"index.html":route.slice(1)+"index.html");const dest=path.join(root,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);}
+for(const [route,html] of Object.entries(built)){const rel=previewMode?path.join(LOCALE_REGISTRY[previewLocale].prefix,route==="/"?"index.html":route.slice(1)+"index.html"):(route==="/"?"index.html":route.slice(1)+"index.html");const dest=path.join(root,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);}
+if(previewLocale==="ar"){console.log("Arabic home scaffold only");process.exit(0);}
 if(previewMode){
  const sitemapPath=path.join(root,"sitemap.xml");
  let sitemap=fs.readFileSync(sitemapPath,"utf8");
