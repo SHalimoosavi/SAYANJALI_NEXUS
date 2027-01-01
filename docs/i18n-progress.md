@@ -314,3 +314,14 @@ The current implementation is still a partial extraction milestone, not a produc
 - All translations remain machine-drafted and require native-language review. No localized routes have been generated or published.
 - CI evidence at this checkpoint: latest i18n build/check run [52391166023](https://github.com/SHalimoosavi/SAYANJALI_NEXUS/actions/runs/52391166023) was queued when checked. Earlier queued runs exist from the rapid per-locale content commits; no green result is claimed for this checkpoint.
 - Current branch head at this checkpoint: `58d93e83851ef45d5ff9f3f3307df977e8c71f23`. PR #19 remains draft, open and unmerged.
+
+
+## Current roadmap — supersedes historical checkpoints
+
+Published: en-IN, pt-BR. Planned delivery order: es, fr, de, ar, ur, hi, te. One draft PR per language; start the next only after the current language is green. All translations are machine-drafted, not native-reviewed. No merge, deployment or live form submission.
+
+- Shared groundwork (PR #22): registry-driven build, selector, hreflang, sitemap, validators and tests; reusable RTL for ar and ur. Adding a locale should require only a bundle and registry entry. Prove byte-identical en-IN and pt-BR output against main. Incomplete locales remain published:false.
+- Each language: 56 pages plus 404, form and browser messages, leftover-English check, browser tests at 320/375/768/1024/1440, and published-language parity. Partial bundles do not count as completed pages.
+- es, fr, de, ar, ur, hi, te: 0/56 verified complete each; 404 and form/browser coverage not verified. All remain unpublished.
+- PR #21: pt-BR country correction; full review and current-head CI verification pending.
+- Arabic preview run 53096791651 failed because image processing was missing before build (team-image-manifest.json). Commit 1e1f11e2a6fc6724a5475d971180d520d82daddb added image processing to the preview workflow. Verify the new run before claiming success.
