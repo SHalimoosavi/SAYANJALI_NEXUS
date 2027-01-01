@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Process image assets required by the site builder
+        run: npm run images:process
       - name: Verify unpublished Arabic registration
         run: |
           node --input-type=module <<'EOF'
