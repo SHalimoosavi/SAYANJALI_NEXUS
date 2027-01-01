@@ -103,6 +103,8 @@ console.log(JSON.stringify({locale:"pt-BR",pageCount:pages.length,viewports:resu
     await page.goto(site+from);
     const link=page.locator('.language-selector a[lang="'+lang+'"]');
     if(!await link.count()){failures.push(label+": no selector link");continue;}
+    const selector=page.locator(".language-selector details");
+    if(!await selector.evaluate(el=>el.open))await selector.locator("summary").click();
     if(!await link.first().isVisible()){failures.push(label+": link not visible");continue;}
     await link.first().click();
     await page.waitForLoadState();
