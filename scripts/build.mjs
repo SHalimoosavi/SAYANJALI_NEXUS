@@ -271,14 +271,21 @@ if(previewMode){
  if(!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'))sitemap=sitemap.replace('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"','xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml"');
  const published=Object.entries(LOCALE_REGISTRY).filter(([,config])=>config.published);
  for(const route of Object.keys(built)){
-  const englishUrl=SITE_URL+route.replace(/^\\/+/, "");
-  const urls=published.map(([code,config])=>({code,url:SITE_URL+(config.prefix?config.prefix+"/":"")+route.replace(/^\\/+/, "")}));
+  const clean=route.startsWith("/")?route.slice(1):route;
+  const englishUrl=SITE_URL+clean;
+  const urls=published.map(([code,config])=>({code,url:SITE_URL+(config.prefix?config.prefix+"/":"")+clean}));
   const links=urls.map(({code,url})=>'<xhtml:link rel="alternate" hreflang="'+esc(code)+'" href="'+esc(url)+'"/>').join("")+'<xhtml:link rel="alternate" hreflang="x-default" href="'+esc(englishUrl)+'"/>';
   for(const {url} of urls){
    const loc='<loc>'+url+'</loc>';
-   const escaped=loc.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
-   if(!sitemap.includes(loc))sitemap=sitemap.replace('</urlset>','  <url>'+loc+'<lastmod>'+date+'</lastmod>'+links+'</url>\\n</urlset>');
-   else if(!sitemap.includes(loc+'<lastmod>'+date+'</lastmod>'+links))sitemap=sitemap.replace(new RegExp(escaped+"(<lastmod>[^<]*</lastmod>)?"),match=>match+links);
+   const pos=sitemap.indexOf(loc);
+   if(pos<0){sitemap=sitemap.replace('</urlset>','  <url>'+loc+'<lastmod>'+date+'</lastmod>'+links+'</url>\n</urlset>');continue;}
+   const close=sitemap.indexOf('</url>',pos);
+   const entry=sitemap.slice(pos,close);
+   if(!entry.includes('hreflang=')){
+    const last=entry.indexOf('</lastmod>');
+    const at=last>=0?pos+last+'</lastmod>'.length:pos+loc.length;
+    sitemap=sitemap.slice(0,at)+links+sitemap.slice(at);
+   }
   }
  }
  fs.writeFileSync(sitemapPath,sitemap);
