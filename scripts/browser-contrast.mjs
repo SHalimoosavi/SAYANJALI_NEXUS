@@ -16,7 +16,8 @@ const browser=await chromium.launch();let failed=false;
 fs.mkdirSync('artifacts/contrast',{recursive:true});
 try{
  for(const width of [320,375,768,1024,1440]){
-  const page=await browser.newPage({viewport:{width,height:900}});
+  const context=await browser.newContext({viewport:{width,height:900}});
+  const page=await context.newPage();
   const locale=process.env.SCREENSHOT_LOCALE||'en';
   await page.goto('http://127.0.0.1:4174/SAYANJALI_NEXUS/'+(locale==='ar'?'ar/':''),{waitUntil:'networkidle'});
   if([375,1440].includes(width)){
@@ -37,7 +38,7 @@ try{
    const incomplete=result.incomplete.filter(v=>v.id==='color-contrast');
    if(incomplete.length)console.warn(width,state,'Manual contrast review needed',JSON.stringify(incomplete.map(v=>v.nodes.map(n=>n.target))));
   }
-  await page.close();
+  await context.close();
  }
 }finally{await browser.close();server.close();}
 if(failed)process.exitCode=1;
