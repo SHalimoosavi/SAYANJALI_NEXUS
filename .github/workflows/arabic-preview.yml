@@ -22,3 +22,13 @@ jobs:
           if(!ar || ar.prefix!=='ar' || ar.direction!=='rtl' || ar.published!==false) throw Error('Invalid Arabic registration');
           console.log('Arabic registered, unpublished; preview build pending translation bundle.');
           EOF
+      - name: Build isolated Arabic home scaffold
+        run: I18N_PREVIEW_LOCALE=ar node scripts/build.mjs
+      - name: Verify preview output
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const html=fs.readFileSync('ar/index.html','utf8');
+          if(!/<html[^>]*lang="ar"/.test(html)||!/<html[^>]*dir="rtl"/.test(html)) throw Error('Arabic preview missing lang or dir');
+          console.log('Arabic home scaffold generated; translations incomplete.');
+          EOF
