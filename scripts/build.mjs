@@ -269,12 +269,17 @@ if(previewMode){
  const sitemapPath=path.join(root,"sitemap.xml");
  let sitemap=fs.readFileSync(sitemapPath,"utf8");
  if(!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'))sitemap=sitemap.replace('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"','xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+ const published=Object.entries(LOCALE_REGISTRY).filter(([,config])=>config.published);
  for(const route of Object.keys(built)){
-  const englishUrl=SITE_URL+route.replace(/^\/+/, ""),portugueseUrl=SITE_URL+"pt-br/"+route.replace(/^\/+/, "");
-  const links='<xhtml:link rel="alternate" hreflang="en-IN" href="'+englishUrl+'"/><xhtml:link rel="alternate" hreflang="pt-BR" href="'+portugueseUrl+'"/><xhtml:link rel="alternate" hreflang="x-default" href="'+englishUrl+'"/>';
-  const englishLoc='<loc>'+englishUrl+'</loc>';
-  if(sitemap.includes(englishLoc)&&!sitemap.includes('<xhtml:link rel="alternate" hreflang="pt-BR" href="'+portugueseUrl+'"/>'))sitemap=sitemap.replace(new RegExp(englishLoc.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(<lastmod>[^<]*</lastmod>)?"),match=>match+links);
-  if(!sitemap.includes('<loc>'+portugueseUrl+'</loc>'))sitemap=sitemap.replace('</urlset>','  <url><loc>'+portugueseUrl+'</loc><lastmod>'+date+'</lastmod>'+links+'</url>\n</urlset>');
+  const englishUrl=SITE_URL+route.replace(/^\\/+/, "");
+  const urls=published.map(([code,config])=>({code,url:SITE_URL+(config.prefix?config.prefix+"/":"")+route.replace(/^\\/+/, "")}));
+  const links=urls.map(({code,url})=>'<xhtml:link rel="alternate" hreflang="'+esc(code)+'" href="'+esc(url)+'"/>').join("")+'<xhtml:link rel="alternate" hreflang="x-default" href="'+esc(englishUrl)+'"/>';
+  for(const {url} of urls){
+   const loc='<loc>'+url+'</loc>';
+   const escaped=loc.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+   if(!sitemap.includes(loc))sitemap=sitemap.replace('</urlset>','  <url>'+loc+'<lastmod>'+date+'</lastmod>'+links+'</url>\\n</urlset>');
+   else if(!sitemap.includes(loc+'<lastmod>'+date+'</lastmod>'+links))sitemap=sitemap.replace(new RegExp(escaped+"(<lastmod>[^<]*</lastmod>)?"),match=>match+links);
+  }
  }
  fs.writeFileSync(sitemapPath,sitemap);
  console.log("Built isolated pt-BR preview: "+Object.keys(built).length+" HTML pages; localized sitemap entries added.");
