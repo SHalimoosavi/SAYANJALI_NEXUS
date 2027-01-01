@@ -17,11 +17,20 @@ fs.mkdirSync('artifacts/contrast',{recursive:true});
 try{
  for(const width of [320,375,768,1024,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
-  await page.goto('http://127.0.0.1:4174/SAYANJALI_NEXUS/',{waitUntil:'networkidle'});
+  const locale=process.env.SCREENSHOT_LOCALE||'en';
+  await page.goto('http://127.0.0.1:4174/SAYANJALI_NEXUS/'+(locale==='ar'?'ar/':''),{waitUntil:'networkidle'});
+  if([375,1440].includes(width)){
+   const selector=page.locator('.language-selector details');
+   if(await selector.count()!==1)throw new Error('Expected one language selector');
+   await page.screenshot({path:'artifacts/contrast/selector-'+locale+'-'+width+'-closed.png'});
+   await selector.locator('summary').click();
+   await page.screenshot({path:'artifacts/contrast/selector-'+locale+'-'+width+'-open.png'});
+   await selector.locator('summary').click();
+  }
   for(const state of ['default','selector','menu']){
    if(state==='selector'){const s=page.locator('.language-selector summary');if(await s.count())await s.click();}
    if(state==='menu'){const m=page.locator('.menu-toggle');if(await m.isVisible())await m.click();}
-   await page.screenshot({path:'artifacts/contrast/'+width+'-'+state+'.png',fullPage:true});
+   await page.screenshot({path:'artifacts/contrast/'+locale+'-'+width+'-'+state+'.png',fullPage:true});
    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
    const violations=result.violations.filter(v=>v.id==='color-contrast'||v.id==='svg-img-alt'||v.id==='button-name'||v.id==='link-name');
    if(violations.length){failed=true;console.error(width,state,JSON.stringify(violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));}
