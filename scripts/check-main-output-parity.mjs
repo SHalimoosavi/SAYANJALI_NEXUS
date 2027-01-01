@@ -1,16 +1,22 @@
 import fs from 'node:fs';
-import {execFileSync} from 'node:child_process';
-// Compare generated published pages with the checked-out main revision.
-// Only the selector and alternate-language annotations are excluded.
-const base=process.env.I18N_BASE_REF||'origin/main';
-const normalize=s=>s.replace(/<nav class="language-selector[^"]*"[^>]*>[\s\S]*?<\/nav>/g,'').replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g,'');
-const files=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).split('\n').filter(p=>p.endsWith('.html')&&(p==='index.html'||p==='404.html'||p.endsWith('/index.html'))&&!p.startsWith('node_modules/'));
-let failures=0,checked=0;
-for(const p of files){
- if(!fs.existsSync(p)){console.error('Missing generated page:',p);failures++;continue;}
- const before=execFileSync('git',['show',base+':'+p],{encoding:'utf8',maxBuffer:20*1024*1024});
- const after=fs.readFileSync(p,'utf8');checked++;
- if(normalize(before)!==normalize(after)){console.error('Output differs beyond selector/hreflang:',p);failures++;}
+import path from 'node:path';
+const baseline=process.argv[2];
+if(!baseline)throw Error('Usage: check-main-output-parity.mjs <built-main-directory>');
+const normalize=s=>s.replace(/<nav class="language-selector(?: wrap)?"[^>]*>[\s\S]*?<\/nav>/g,'').replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g,'').replace(/<script>(?:(?!<\/script>)[\s\S])*?location\.pathname\.includes\("\/pt-br\/"\)(?:(?!<\/script>)[\s\S])*?<\/script>/g,'');
+function inventory(root,rel=''){
+ const out=[];
+ for(const e of fs.readdirSync(path.join(root,rel),{withFileTypes:true})){
+  const p=rel?rel+'/'+e.name:e.name;
+  if(e.isDirectory()){if(!['.git','node_modules','_site','source-assets','pt-br','ar','templates'].includes(e.name))out.push(...inventory(root,p));}
+  else if(p.endsWith('.html'))out.push(p);
+ }
+ return out.sort();
 }
-console.log('Compared',checked,'main HTML files; differences:',failures);
-if(!checked||failures)process.exitCode=1;
+const a=inventory(baseline),b=inventory('.');let failures=0;
+for(const p of new Set([...a,...b])){
+ if(!a.includes(p)||!b.includes(p)){console.log('Inventory mismatch:',p);failures++;continue;}
+ const x=normalize(fs.readFileSync(path.join(baseline,p),'utf8')),y=normalize(fs.readFileSync(p,'utf8'));
+ if(x!==y){let i=0;while(i<x.length&&x[i]===y[i])i++;console.log('Content mismatch:',p,'at',i,'main:',JSON.stringify(x.slice(Math.max(0,i-80),i+250)),'branch:',JSON.stringify(y.slice(Math.max(0,i-80),i+250)));failures++;}
+}
+console.log('Compared',a.length,'built main HTML files; differences:',failures);
+if(!a.length||failures)process.exitCode=1;
