@@ -7,6 +7,7 @@ export const LOCALE_REGISTRY = Object.freeze({
   "es": { prefix: "es", direction: "ltr", published: false, label: "Español" },
   "fr": { prefix: "fr", direction: "ltr", published: false, label: "Français" },
   "de": { prefix: "de", direction: "ltr", published: false, label: "Deutsch" },
+  "ar": { prefix: "ar", direction: "rtl", published: false, label: "العربية" },
   "ur": { prefix: "ur", direction: "rtl", published: false, label: "اردو" },
   "hi": { prefix: "hi", direction: "ltr", published: false, label: "हिन्दी" },
   "te": { prefix: "te", direction: "ltr", published: false, label: "తెలుగు" }
