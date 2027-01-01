@@ -1,0 +1,24 @@
+name: Arabic locale preview
+on:
+  push:
+    branches: [feat/arabic-locale]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Verify unpublished Arabic registration
+        run: |
+          node --input-type=module <<'EOF'
+          import { LOCALE_REGISTRY } from './scripts/i18n.mjs';
+          const ar=LOCALE_REGISTRY.ar;
+          if(!ar || ar.prefix!=='ar' || ar.direction!=='rtl' || ar.published!==false) throw Error('Invalid Arabic registration');
+          console.log('Arabic registered, unpublished; preview build pending translation bundle.');
+          EOF
