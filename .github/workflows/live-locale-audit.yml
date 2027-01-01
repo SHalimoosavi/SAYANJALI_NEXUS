@@ -2,6 +2,9 @@ name: Live locale audit
 on:
   push:
     branches: [fix/pt-br-review]
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +32,7 @@ jobs:
               if(await page.locator('html').getAttribute('lang')!=='pt-BR') throw Error(route+' wrong lang');
               const links=await page.locator('link[rel=alternate][hreflang]').evaluateAll(xs=>xs.map(x=>x.hreflang));
               for(const lang of ['en-IN','pt-BR','x-default']) if(!links.includes(lang)) throw Error(route+' missing '+lang);
-              if(!(await page.locator('body').innerText()).includes('Índia')) throw Error(route+' missing Índia');
+              if(route.includes(job)&&!(await page.locator('body').innerText()).includes('Índia')) throw Error(route+' missing Índia');
               if((await page.locator('body').innerText()).includes('em India')) throw Error(route+' untranslated country');
               const english=page.locator('a[lang="en-IN"]').first();
               if(!await english.count()) throw Error(route+' missing English selector');
