@@ -115,3 +115,5 @@ html[lang="te"] .language-selector a[lang="te"]{background:#062b5b;border-color:
 .language-selector :focus-visible,.menu-toggle:focus-visible{outline:3px solid #c2410c;outline-offset:3px}
 [dir="rtl"] .language-selector{direction:rtl;text-align:start}
 .language-selector a{unicode-bidi:isolate}
+
+.language-selector details{margin:0;padding:0;background:none;border:0;box-shadow:none}
