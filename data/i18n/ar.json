@@ -14,8 +14,8 @@
     "nav.founderTeam": "المؤسس والفريق",
     "nav.contact": "اتصل بنا",
     "nav.home": "الرئيسية",
-    "nav.toggle": "Toggle navigation",
-    "common.skipToContent": "Skip to content",
+    "nav.toggle": "فتح قائمة التنقل",
+    "common.skipToContent": "انتقل إلى المحتوى",
     "common.lastUpdated": "Last updated: {date}",
     "footer.company": "Company",
     "footer.resources": "Resources",
@@ -39,7 +39,7 @@
     "footer.privacy": "Privacy",
     "footer.terms": "Terms",
     "footer.security": "Security",
-    "common.language": "Language",
+    "common.language": "اللغة",
     "common.pageNotFound": "This page could not be found.",
     "common.goHome": "Go to homepage",
     "common.browseProducts": "Browse products",
@@ -408,6 +408,11 @@
     "meta.generic.globalOperations.description": "Eight outsourcing services from Hyderabad, India: data processing, virtual assistance, lead research, customer support, CRM, documentation and IT support.",
     "team.ausaja-abbas.alt": "Portrait of Ausaja Abbas, Director and Real Estate Head of SAYANJALI NEXUS",
     "page.common.locationShort": "Hyderabad, India",
-    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. All Rights Reserved."
+    "footer.copyright": "© 2026 SAYANJALI NEXUS PRIVATE LIMITED. All Rights Reserved.",
+    "localized.hyder.kicker": "القيادة",
+    "localized.hyder.lead": "حيدر علي خان هو المؤسس المشارك والرئيس التنفيذي لشركة SAYANJALI NEXUS PRIVATE LIMITED، وهي شركة تقنية مقرها حيدر آباد، تيلانغانا، الهند.",
+    "localized.hyder.section": "نبذة عن المؤسس المشارك والرئيس التنفيذي",
+    "localized.hyder.roleSummary": "يقود العمليات والموارد البشرية والتمويل واستراتيجية التسويق ونمو الأعمال، ويوجه التوسع والشراكات العالمية عبر القطاعات.",
+    "localized.hyder.teamLink": "المؤسس والفريق"
   }
 }
