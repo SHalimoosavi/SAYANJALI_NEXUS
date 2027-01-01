@@ -117,3 +117,11 @@ html[lang="te"] .language-selector a[lang="te"]{background:#062b5b;border-color:
 .language-selector a{unicode-bidi:isolate}
 
 .language-selector details{margin:0;padding:0;background:none;border:0;box-shadow:none}
+
+/* Shared RTL layout: preserve source order and use logical alignment. */
+[dir="rtl"] .language-selector .language-options{justify-content:flex-start}
+[dir="rtl"] .language-selector summary{text-align:start}
+[dir="rtl"] .language-selector summary::marker{direction:rtl}
+[dir="rtl"] .ops-process-steps li{border-left:1px solid rgba(192,192,192,.38);border-right:4px solid var(--gold)}
+[dir="rtl"] .ops-art-note{border-left:0;padding-left:0;border-inline-start:3px solid var(--gold);padding-inline-start:.8rem}
+[dir="rtl"] .team-details,[dir="rtl"] .ops-hero-copy{text-align:start}
